@@ -1,0 +1,16 @@
+{
+    "name": "2025-03-certifications",
+    "ecosystem": "pypi",
+    "category": "malicious",
+    "abuse_categories": [
+        "revshell"
+    ],
+    "packages": [
+        "certifications",
+        "enquiry-exam"
+    ],
+    "created_at": "2025-03-05",
+    "ioc": [],
+    "references": [],
+    "description": "Package contains a reverse shell."
+}

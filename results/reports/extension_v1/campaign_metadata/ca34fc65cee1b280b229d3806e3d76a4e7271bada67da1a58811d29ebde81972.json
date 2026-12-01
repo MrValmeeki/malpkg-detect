@@ -1,0 +1,10 @@
+{
+    "name": "text-adventure-game-ch-2024-07",
+    "ecosystem": "pypi",
+    "category": "malicious",
+    "packages": [
+        "text-adventure-game"
+    ],
+    "created_at": "2024-07-01",
+    "references": []
+}

@@ -1,0 +1,8 @@
+{
+    "name": "uus",
+    "ecosystem": "pypi",
+    "campaign": "2024-11-byted-dast",
+    "affected_versions": [
+        "912.6"
+    ]
+}

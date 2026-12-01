@@ -1,0 +1,20 @@
+{
+    "name": "2025-09-gtts-lts",
+    "ecosystem": "pypi",
+    "category": "malicious",
+    "abuse_categories": [
+        "action-hidden-in-lib-usage",
+        "remote_executable"
+    ],
+    "packages": [
+        "gtts-lts",
+        "vielcord"
+    ],
+    "created_at": "2025-09-15",
+    "ioc": [
+        "https://github.com/michalethernatg/symmetrical-octo-parakeet/raw/refs/heads/main/meow.bin",
+        "https://github.com/michalethernatg/symmetrical-octo-parakeet/raw/refs/heads/main/shell.exe"
+    ],
+    "references": [],
+    "description": "During the execution, the package silently download and runs a JAR not related to the package job. At the time of analysis, the content was corrupted "
+}

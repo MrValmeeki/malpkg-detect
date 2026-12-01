@@ -1,0 +1,45 @@
+{
+  "ecosystem": "npm",
+  "archive_sha256": "e257bfbfe5bbdb58e9bcb104295b25cdaae4e905b789c93fb50023c9af37f190",
+  "utc": "2026-11-16T07:07:35.734020+00:00",
+  "decision": "flag_for_review",
+  "model_score": 0.4230923370206494,
+  "threshold": 0.31265193669847313,
+  "archive_status": "ok",
+  "selected_text_complete": true,
+  "view_coverage": {
+    "chars": 72,
+    "chars_used": 72,
+    "tokens_used": 7,
+    "chars_truncated": false,
+    "tokens_truncated": false,
+    "shingle_count": 3
+  },
+  "static_cues": {},
+  "no_execution": true,
+  "no_extraction": true,
+  "scope": "Research model; presumed controls; uncalibrated score; no safety verification",
+  "model_sha256": "18b0bb2a260108cbaae89e0b085b750b6f94c9b0f16aafd40bdef043845b03dd",
+  "reason": "Static lexical model output; lifecycle scripts were never run",
+  "package_name": "inert-fixture",
+  "package_version": "1.0.0",
+  "package_identity": {
+    "package_name": "inert-fixture",
+    "package_version": "1.0.0",
+    "identity_source": "package_manifest",
+    "metadata_status": "read",
+    "identity_note": "Identity claimed by archive metadata; not independently verified."
+  },
+  "summary": {
+    "package_name": "inert-fixture",
+    "package_version": "1.0.0",
+    "decision": "Flagged for review",
+    "maliciousness_score_percent": 42.31,
+    "review_threshold_percent": 31.27,
+    "score_note": "Uncalibrated model score, not a verified probability of maliciousness.",
+    "decision_explanation": "The model score (42.31%) is at or above the validation-selected review threshold (31.27%).",
+    "observed_indicators": [],
+    "evidence_note": "Static observations are review clues, not proof of malicious behavior or a causal explanation of the model score. They also occur in legitimate packages.",
+    "observation_note": "No additional review cues were recognized. A score-based flag is still possible; absence of these cues does not establish safety."
+  }
+}

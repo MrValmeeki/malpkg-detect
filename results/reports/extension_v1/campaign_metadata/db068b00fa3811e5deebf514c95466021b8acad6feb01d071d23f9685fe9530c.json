@@ -1,0 +1,16 @@
+{
+    "name": "zencleaner",
+    "ecosystem": "pypi",
+    "campaign": "GENERIC-other-risky",
+    "affected_versions": [
+        "1.0.0",
+        "1.0.1",
+        "1.0.2",
+        "1.0.3",
+        "1.0.3.1",
+        "1.0.4",
+        "1.0.5"
+    ],
+    "campaign_assigned_at": "2026-10-02T15:44:13.449441+00:00",
+    "campaign_data_modified_at": "2026-11-11T12:17:19.625038+00:00"
+}

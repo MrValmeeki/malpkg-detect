@@ -1,0 +1,11 @@
+{
+    "name": "TEST-PACKAGES",
+    "ecosystem": "pypi",
+    "category": "pentest",
+    "packages": [
+        "evil-package"
+    ],
+    "created_at": "2024-07-24",
+    "ioc": [],
+    "references": []
+}

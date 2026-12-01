@@ -1,0 +1,8 @@
+{
+    "name": "sajadnewenc",
+    "ecosystem": "pypi",
+    "campaign": "2025-01-Sajode",
+    "affected_versions": [
+        "1"
+    ]
+}

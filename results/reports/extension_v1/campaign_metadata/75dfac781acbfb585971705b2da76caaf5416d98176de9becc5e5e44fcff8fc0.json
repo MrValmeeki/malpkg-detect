@@ -1,0 +1,14 @@
+{
+    "name": "baidu-readver",
+    "ecosystem": "pypi",
+    "category": "malicious",
+    "abuse_categories": [
+        "basic_exfiltration"
+    ],
+    "packages": [
+        "importlib-metadate",
+        "nt4padyp3"
+    ],
+    "created_at": "2024-06-28",
+    "references": []
+}

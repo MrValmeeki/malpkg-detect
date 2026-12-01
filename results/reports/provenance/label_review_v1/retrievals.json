@@ -1,0 +1,947 @@
+[
+  {
+    "url": "https://api.osv.dev/v1/querybatch",
+    "method": "POST",
+    "utc": "2026-11-11T11:22:54.017426+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/flagsmith-flag-engine/3.3.2/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.019490+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/trame-server/3.0.3/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.020121+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/termcolor/3.0.0/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.020504+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/hindsight-client/0.7.0/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.021614+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/complexipy/1.2.0/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.021742+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/alibabacloud-tea-util/0.3.8/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.022440+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/django-admin-inline-paginator/0.4.0/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.022632+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/configobj/5.0.8/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.027054+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/stream-zip/0.0.61/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.027894+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/pyinstaller-hooks-contrib/2023.3/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.028629+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/pytest-random-order/1.1.1/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.029336+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/azure-monitor-opentelemetry/1.8.1/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.029992+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/py-spy/0.4.1/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.030428+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/dep-logic/0.0.4/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.031754+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/vegafusion/1.4.5/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.032498+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/tencentcloud-sdk-python-common/3.0.1466/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.033116+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/simpleeval/1.0.1/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.033514+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/opentelemetry-instrumentation-google-genai/0.0.1.dev0/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.034589+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/datadog-api-client/2.9.0/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.034858+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/jupyter-events/0.9.0/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.035831+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/ncclient/0.6.19/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.037066+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/oracledb/3.4.2/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.037577+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/uptime-kuma-api/0.9.0/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.038258+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/cucumber-tag-expressions/9.0.0/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.038689+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/dspy/2.5.42/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.039574+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/darkdetect/0.8.0/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.040258+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/mux-python/3.8.0/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.041209+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/livekit-plugins-turn-detector/1.6.0rc1/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.041667+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/crawlee/1.7.2b2/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.042291+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/opentelemetry-instrumentation-tortoiseorm/0.50b0/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.042920+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/langchain-openai/0.1.17/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.043617+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/hl7apy/1.3.5/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.043821+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/lithic/0.53.0/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.044007+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/setuptools/75.0.0/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.044177+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/mypy-boto3-cognito-idp/1.34.128/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.045987+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/aws-lambda-typing/2.16.2/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.046484+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/azure-mgmt-maps/3.0.0b1/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.046647+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/imageio/2.32.0/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.047416+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/pympler/1.1/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.048309+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/mistral-vibe/2.14.0/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.048740+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/patch-ng/1.19.1/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.049243+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/sqlalchemy-spanner/1.17.3/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.049685+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/dbt-clickhouse/1.9.1/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.050321+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/dbt-adapters/1.16.4/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.050849+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/speechbrain/1.1.0/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.051254+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/google-cloud-spanner/3.42.0/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.052487+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/textual-serve/1.0.2/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.053007+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/py-deviceid/0.1.1/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.053507+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/jupyter-console/6.6.1/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.054562+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/pulumi-postgresql/3.17.0a1768284554/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.054765+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/pyvisa-py/0.7.2/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.055294+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/cem/1.1.0/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.055750+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/pyannoteai-sdk/0.1.0/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.057089+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/cmd2/2.4.3/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.057627+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/hunter/3.9.0/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.058335+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/solders/0.14.3/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.058994+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/anywidget/0.11.0/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.059333+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/inquirer/3.1.3/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.060354+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/opentelemetry-instrumentation-langchain/0.3.0/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.060951+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/dagster-webserver/1.12.16rc1/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.061618+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/types-html5lib/1.1.11.5/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.062500+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/mixpanel/5.1.0/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.063136+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/typedload/2.39/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.063733+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/django-structlog/9.0.1.dev1/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.064791+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/azure-mgmt-powerbiembedded/3.0.0/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.065384+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/cuda-pathfinder/0.0.0/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.065978+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/supabase/2.3.2/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.066843+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/patchelf/0.17.2.4/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.067467+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/minio/7.2.8/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.068213+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/slack-sdk/3.39.0/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.068848+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/mlflow-skinny/3.7.0rc0/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.069440+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/cmsis-pack-manager/0.5.0/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.070029+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/deep-translator/1.11.0/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.071155+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/telesignenterprise/4.0.1/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.071851+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/quart/0.19.0/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.072411+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/domdf-python-tools/3.7.0/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.073079+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/google-cloud-datastore/2.24.0/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.073541+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/tom-swe/1.0.1/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.074071+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/voichatlib/0.1.3/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.074733+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/oblivion-agent/2.9.0/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.076363+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/shadowpay/1.0.0/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.076955+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/trello-api-wrapper/0.0.5/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.077942+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/jphrase/0.0.0/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.078603+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/huan/0.2.0/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.079184+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/circuitpython-max734x/0.1.1/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.080086+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/novaxvoice/0.1.0/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.080981+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/pybascule/1.0.0/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.081196+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/image-dataset-converter-imgstats/0.0.2/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.082891+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/wstd2daisy/0.5.0/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.083551+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/fabra-ai/2.2.5/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.084082+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/spryx-iam/0.1.1/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.085259+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/framesdkpy/0.3.0/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.085651+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/sigmerge/0.1.0/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.086707+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/trixellookupclient/0.0.0/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.087350+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/deepstrf/0.1.0/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.088045+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/iflow-mcp-log-analyzer-mcp/0.1.8/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.088886+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/medicalsphere-hopper/0.4.1/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.091063+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/vbbinarylensing/3.5.0/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.091880+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/case-cli/0.1.0/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.092678+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/tool-calling-llm/0.0.8/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.093529+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/crlite-status/0.0.8/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.094335+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/yeaz/1.0.3/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.095216+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/serial-motor-control/0.1.0/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.096507+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/veda-lib/0.0.5/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.096768+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/p7zip/1.0.1/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.098391+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/pyimgbb/0.3.0a0/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.099278+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/saluki/0.0.2/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.100177+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/pymaskinporten/1.1.1/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.100985+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/clickhouse-pool/0.6.0/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.102063+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/lightgpt/0.1.0/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.103194+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/web-scraper-utils/0.0.1/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.104034+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/city-macro-data/0.1.0/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.105090+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/pylogging-ext/0.2.1/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.105926+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/airforce1/0.0.0/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.107135+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/djangophone/0.1.0/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.108064+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/django-auto-graphql/0.1.0/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.109386+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/cm-cluster-on-demand-oci/11.0.1.2/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.110198+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/nilmtk-s14pe/0.4.0.dev1/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.111185+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/drf-orderwcast/1.0.6/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.111964+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/speech-services-v3-1/1.0.0/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.112838+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/twse-api-sdk/0.1.0/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.113085+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/ax-devil-mqtt/0.1.1/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.114380+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/ai-ttsc/0.0.1/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.115823+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/pdex/0.1.2/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.116974+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/mecs/1.0.2/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.117871+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/flaminkit/0.0.1/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.118694+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/ecogenome/1.0.0/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.119310+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/bep-carta-django-util/0.0.1.dev1726094324/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.120999+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/graphql-dataclass/1.0.6/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.121776+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/minblepy/18/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.122032+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/ax520tool/0.1a0/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.123793+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/narecli/0.2.7/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.124675+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/apperror-py/0.0.1/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.125561+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  },
+  {
+    "url": "https://pypi.org/pypi/casseroles-cli/1.2.7/json",
+    "method": "GET",
+    "utc": "2026-11-11T11:22:54.126912+00:00",
+    "status": "unavailable",
+    "error_type": "ConnectionError"
+  }
+]

@@ -1,0 +1,55 @@
+{
+    "schema_version": "1.7.4",
+    "id": "pypi/2025-02-tiksing/singtok",
+    "published": "2025-02-18T20:50:57Z",
+    "modified": "2025-02-18T20:50:57Z",
+    "summary": "Malicious code in singtok (PyPI)",
+    "details": "Importing the module starts Obfuscated code that downloads a well-recognized malware. In the further variations, the code that download and starts the malicious code is now a little more hidden in the functionality and starts after presenting some allegedly expected activity\n\n\n---\n\nCategory: MALICIOUS - The campaign has clearly malicious intent, like infostealers.\n\n\nCampaign: 2025-02-tiksing \n\n\nReasons (based on the campaign):\n\n\n - Downloads and executes a remote executable.\n\n\n - obfuscation\n\n\n - malware\n\n",
+    "affected": [
+        {
+            "package": {
+                "name": "singtok",
+                "ecosystem": "PyPI"
+            },
+            "versions": [
+                "0.0.1",
+                "0.0.3",
+                "0.0.4"
+            ]
+        }
+    ],
+    "references": [
+        {
+            "type": "EVIDENCE",
+            "url": "https://www.virustotal.com/gui/file/c79b02b155cc374c36acec0550ce3f66dc139eb7fa2bf84c7f9f8bcf45526be9"
+        },
+        {
+            "type": "WEB",
+            "url": "https://bad-packages.kam193.eu/pypi/package/singtok"
+        }
+    ],
+    "credits": [
+        {
+            "name": "Kamil Ma\u0144kowski (kam193)",
+            "contact": [
+                "https://github.com/kam193",
+                "https://bad-packages.kam193.eu/"
+            ],
+            "type": "ANALYST"
+        }
+    ],
+    "database_specific": {
+        "iocs": {
+            "domains": [
+                "kuruptd.ink"
+            ],
+            "urls": [
+                "https://kuruptd.ink/fiaegjnkaegjhiageaij0geajb8387r5315gvvassdgvaknldv7at6.php",
+                "https://shorturl.at/pL5qZ"
+            ],
+            "ips": [
+                "185.118.79.24"
+            ]
+        }
+    }
+}

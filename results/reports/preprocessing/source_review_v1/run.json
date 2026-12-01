@@ -1,0 +1,70 @@
+{
+  "status": "complete",
+  "utc_started": "2026-11-05T09:16:23.154598+00:00",
+  "command": [
+    "/home/atharv/malpkg-detect/.venv/bin/python",
+    "extract/review_sources.py",
+    "--output",
+    "reports/preprocessing/source_review_v1"
+  ],
+  "inspection_version": "source-inspection-v1",
+  "python": "3.10.12 (main, Aug 31 2026, 10:18:17) [GCC 11.4.0]",
+  "pandas": "2.3.3",
+  "seed": null,
+  "input_sha256": {
+    "reports/preprocessing/group_review_v2/run.json": "c205cfb52b08c625cfc981d3536cadf9aa1f5562b2b6bbf9234f67d71a5abcad",
+    "reports/preprocessing/group_review_v2/record_review_index.csv": "d4cce1ed0c19af6a3638440942347ab636c3f6c2d1dfa07471999705192583dc",
+    "reports/preprocessing/group_review_v2/duplicate_review.csv": "c9fc7dd604015a77a924cd706f89d810e0512656b91649ac321376b81d8a2d38",
+    "reports/preprocessing/static_v3_final/run.json": "49f6b7d4b9a01cb4f795cccc6f2399ac2759456eba0d8db51a3ceb0ea30451d5",
+    "reports/preprocessing/static_v3_final/members.csv": "6207c2d241e1a1877779e0dd4ddf03402b7d8c2d6155482a1348b7fc552796c1"
+  },
+  "code_sha256": {
+    "extract/review_sources.py": "0cbbbb5ec2ea9bd7e3f08b11c33a0b3fc0ac0209ebaa457034469a137cedeeb6",
+    "extract/inspect_source.py": "6d3d0ae5db17e133955a86c1bf133cc8d424ebe764f9eb3a6462342cda13b845",
+    "extract/bounded_reader.py": "6536e9bd224f582ff593c1d318377732a639ea17a22720fa388a6195b65ee5c6"
+  },
+  "archive_limits": {
+    "archive_bytes": 5000000,
+    "file_bytes": 300000,
+    "text_bytes": 3000000,
+    "expanded_bytes": 30000000,
+    "members": 5000,
+    "directory_bytes": 2000000,
+    "name_chars": 1024,
+    "compression_ratio": 200,
+    "wall_seconds": 15,
+    "cpu_seconds": 10,
+    "memory_bytes": 536870912
+  },
+  "inspection_limits": {
+    "chars_per_view": 100000,
+    "tokens_per_view": 10000,
+    "shingle_width": 5,
+    "ast_nodes_per_file": 100000,
+    "signals_per_file": 100,
+    "max_sample": 100,
+    "max_per_fingerprint": 12
+  },
+  "selection": "lexical first per canonical-name/c80 cell; earliest/median/latest component and control records",
+  "no_execution": true,
+  "no_extraction": true,
+  "no_payload_persistence": true,
+  "no_payload_decoding": true,
+  "no_training": true,
+  "no_campaign_labels": true,
+  "inspected_records": 51,
+  "targets": 19,
+  "failed_records": [],
+  "input_hashes_unchanged": true,
+  "sampled_archive_hashes_unchanged": true,
+  "output_sha256": {
+    "archive_inspection.csv": "70e69fcffdd45e0fed2f851a05ed7aaf2dd8fc2f5b280e02f7d9fb4dda4b952f",
+    "file_inspection.csv": "f80433a5200c6a02ce446db344152813fb7ce3337bee903837222219b623de15",
+    "sampled_pairwise.csv": "c1720a41bd38c41cd6dcca4f380ba1f7bf22709561df1bc70dd69ff3b8560f3e",
+    "selection.csv": "5b42377280a33c0f0c070261a48c62daba73cba54217ec5ba98329eddca8e44b",
+    "signal_evidence.csv": "0e699a7a9b6452da91e2e7c40afb0b7f1d5eee625816acc3bb0f2d89d6f612bf",
+    "target_summary.csv": "0377b7913be744796946c1ea548c0bcc227fa2a4a7f4b646530e19239ae9c8ee",
+    "view_coverage.csv": "6e77ed11aa4d3e421fc181b24bd486a06f6ce74fb925ae2ae9311e74ad7f2c15"
+  },
+  "utc_finished": "2026-11-05T09:16:26.486903+00:00"
+}

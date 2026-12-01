@@ -1,0 +1,33 @@
+{
+    "name": "GENERIC-empty-dependency-confusion",
+    "ecosystem": "pypi",
+    "category": "spam",
+    "abuse_categories": [
+        "dependency-confusion",
+        "typosquatting"
+    ],
+    "packages": [
+        "airtest-hunter",
+        "brainpp",
+        "calvin-env",
+        "datadog-agent-metrics",
+        "datadog-docker-daemon",
+        "datadog-kubernetes",
+        "datadog-ntp",
+        "hunter-cli",
+        "lc-agent",
+        "lc-agent-aiq",
+        "lc-agent-rag-modifiers",
+        "libprotobufffff",
+        "livekit-plugins-camb",
+        "modelopt-launcher",
+        "process-stats-exporter",
+        "snowflake-ml",
+        "szn-a1-dnsmanagement",
+        "tensorflow-utils"
+    ],
+    "created_at": "2026-04-29",
+    "ioc": [],
+    "references": [],
+    "description": "Clear dependency confusion / typosquatting against non-PyPI packages without any code inside."
+}

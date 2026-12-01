@@ -1,0 +1,28 @@
+{
+  "status": "complete",
+  "utc": "2026-11-11T13:16:17.056092+00:00",
+  "input_sha256": {
+    "eval/report_extension.py": "dbdbc2b448a6a7d0081690346da25964fe207e94dd3b27d20ab235983e51a4b6",
+    "results/extension_v1/run.json": "937aac6dd4e1fe83a81e3c9c61365e955f6ddd25d2478f08aa72f9dec65606fc",
+    "results/extension_v1/metrics.csv": "1cfc0084564d67f682dfbe6606dac5b268bd9bf37b662ff3ee7dd59ecf77aaa1",
+    "results/extension_v1/scenarios.csv": "9d5e5b99ccb920377589a2bafff050da73273885ca8c868e3669c1d60239d69d",
+    "reports/extension_v1/experiment_inputs_v2/splits.csv": "cf3475f1fdb87c6f4ce54b8dce2c7b38a705a9beee54a8cf3008ae94596da40f",
+    "reports/extension_v1/preprocessing_v2/coverage.csv": "322c2f53b432b01c0d5cbb01da584bc7ff60be91c4c7475a96cd67242a3f5a10"
+  },
+  "paper_sha256": "2d1eccea5c3dc5fc14ea3c89368bf02b9cf7b8efe50471e3048d251afdf58c12",
+  "output_sha256": {
+    "learning_curves.pdf": "89c66773fec4e86dee0b8e971562f2340347b99b494036c913aceed592e00193",
+    "labels_to_target.csv": "cd9c3520bb614c65f9d298951abfd4fb7d7d6fa08ed9ccc72e2127556929422f",
+    "curve_areas.csv": "8f1c9791184bf4d442351a367fc7f6806611a8c4fbb5deabd598b330549abd50",
+    "learning_curves.png": "aae59c8253da3709094c9c3f4e59f79efc999ab45764f3b4bf4585bd93282c05",
+    "coverage_by_stratum.csv": "510d10503776e281279cacea5216aef16904f34d45d5867bc2343e633a2950eb",
+    "learning_curves.svg": "da3beee8d2916b80dc8d18d0e14f3f710550e535a2db9fbebdfa338edc6da32c",
+    "paired_campaign_differences.csv": "3df9d1712a798cb49d641c3eb1d57d905b78cf94328f3f955b19461d5ba001f7",
+    "final_comparison.csv": "908b00d4ad3b9259ce6750d93315e02f9ef14fe9891b2db0938dfb7fc2cd90a2",
+    "prevalence_controls.csv": "d06b7501ffdf3d2d506d2d9b4e5e8090ae043865f12ce0776cf144b25b65d3e0",
+    "REPORT.md": "16678a012a8b320a8885e1935f7fc39ca2567101817ace84b85e5b36124f528c",
+    "per_experiment_final.csv": "9b2e0c0452391bf98023d284643279e8b3b6f1c4dfdad62dfc9acc18434d70ac",
+    "metrics_with_fpr_bounds.csv": "294e2a2f07c4a28b8166130ac9260d8ec06fcd7e67c19f04339ba2b4bfe33b51",
+    "macro_learning_curves.csv": "38d0fe3eff51947de0c64f27e6a04bf1ab3baa93997f4cad777d4e2d9b1b2516"
+  }
+}

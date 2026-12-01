@@ -1,0 +1,9 @@
+{
+    "name": "szn-search-mlops-common",
+    "ecosystem": "pypi",
+    "campaign": "GENERIC-standard-pypi-install-pentest",
+    "affected_versions": [
+        "0.0.78",
+        "0.0.79"
+    ]
+}

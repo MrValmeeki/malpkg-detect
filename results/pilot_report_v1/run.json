@@ -1,0 +1,38 @@
+{
+  "status": "complete",
+  "utc": "2026-11-11T11:34:59.905378+00:00",
+  "command": [
+    "/home/atharv/malpkg-detect/.venv/bin/python",
+    "eval/report_pilot.py",
+    "--run",
+    "results/pilot_v1",
+    "--splits",
+    "reports/experiments/pilot_splits_v1",
+    "--output",
+    "results/pilot_report_v1"
+  ],
+  "input_and_code_sha256": {
+    "results/pilot_v1/run.json": "757f9a900d9f0ad38468c99e9de468029e10d6ef9e29971050e1b6c0195abd75",
+    "results/pilot_v1/metrics.csv": "c115236ff1916a8889fdad2ab3149f603ad763c89c63a61719ea6e7e190a2531",
+    "results/pilot_v1/queries.csv": "6bc778d9c199055ff7d23b7eee4fde00f6200bc9b0f9ea6ebe1e3c62ebc80fb6",
+    "reports/experiments/pilot_splits_v1/splits.csv": "c5cb37c8723670f0d897a0fd24963f5b5d381ff4bc96772814fe872417900976",
+    "eval/report_pilot.py": "0821e00d0ac9276fbaf41ad1790d713acdd52c25ec0194f14f97b2b703e5a3f6"
+  },
+  "output_sha256": {
+    "learning_curves.pdf": "5eebef84317428f7a1b417d2a577fff40a7fc4a53c611605487e42906164a21e",
+    "query_yield.csv": "c6c8db22a8f31fd447d04f294cd9be46c6b5d765a7c39bed98bdc7161ffd2bb7",
+    "macro_metrics.csv": "4aeaf539c5db0968c99c795b9d4fbdae3a7fe3435ba2651904b215e123cd0bbc",
+    "constant_predictor_controls.csv": "50affd219331f9a001a13e2bbb18df960ab774ca96dd5d5ef0599b4e6fdee909",
+    "paired_differences.csv": "33ba073b3728a26fd4f114336eee80e29eadcf603f0610af582bf2f2122aec5a",
+    "labels_to_target.csv": "d9ad1a59877fdd946212522fee932b1977cb7270206922e626b185af4a905b01",
+    "per_target_curves.svg": "c03fd4653fc72c8f4487f819ca86d1951a41d1ecc13208942b640ce090cc7182",
+    "learning_curves.png": "f18ea82dd445ecbb36cfdc13ae6049aeb1246aa523d5d414bee7c4f0d2a90383",
+    "per_target_curves.pdf": "83cfa30260f3755746d1460a6683d160333199391b521a20fd6f786d7f1b169d",
+    "learning_curves.svg": "5fccbe81effc283161509f584e992a2d00a2871f548b056a30b0e9f8393191dd",
+    "per_target_curves.png": "8d043e21529c57950cbc7a9167e6ca1b82b3b18af162f45f5dd380ea15e3dad0",
+    "REPORT.md": "25aea1c71a8d4a301a74347eeb4c5c04be0e155b2c7f41342d8a924186344ea4",
+    "learning_curve_areas.csv": "78b26ca9384534f0b3d7f8298f6d41d3c119bf7987aa13b046723b9734d75013",
+    "metrics_with_fpr_bounds.csv": "f4ebde9d999b00af70c7b3c0eb02ee874640d56af4c568e4b7c7ac68b2bb1c55",
+    "per_target_final.csv": "aba34a3faf6c0758f955ed85099e9ea112b3b2df2546ad685bc9b3f008e35c60"
+  }
+}

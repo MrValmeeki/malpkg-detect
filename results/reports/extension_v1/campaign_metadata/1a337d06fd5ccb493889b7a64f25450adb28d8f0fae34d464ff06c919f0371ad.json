@@ -1,0 +1,12 @@
+{
+    "name": "tiktok-session-lite-sdk",
+    "ecosystem": "pypi",
+    "campaign": "2024-08-byted-22.ax",
+    "affected_versions": [
+        "0.8.6",
+        "1.8.5",
+        "1.8.6",
+        "2.8.5",
+        "2.8.6"
+    ]
+}

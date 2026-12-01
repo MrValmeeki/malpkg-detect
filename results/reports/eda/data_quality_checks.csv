@@ -1,0 +1,32 @@
+check,passed,detail
+pypi_inventory:unique_paths,True,2530
+pypi_inventory:no_exact_duplicate_rows,True,0
+pypi_inventory:valid_dates,True,Syntactic validity only; date semantics differ across classes
+readability:unique_paths,True,2530
+readability:no_exact_duplicate_rows,True,0
+clusters:unique_paths,True,2458
+clusters:no_exact_duplicate_rows,True,0
+clusters:valid_dates,True,Syntactic validity only; date semantics differ across classes
+benign_inventory:unique_paths,True,134
+benign_inventory:no_exact_duplicate_rows,True,0
+benign_inventory:valid_dates,True,Syntactic validity only; date semantics differ across classes
+readability_path_set,True,Inventory versus readability
+cluster_filter_membership,True,status=ok and n_chars>0
+cluster_metadata:category,True,Compare retained inventory metadata
+cluster_metadata:package,True,Compare retained inventory metadata
+cluster_metadata:version,True,Compare retained inventory metadata
+cluster_metadata:layout,True,Compare retained inventory metadata
+cluster_metadata:date,True,Compare retained inventory metadata
+cluster_metadata:size_kb,True,Compare retained inventory metadata
+exclusion_count,True,72
+no_readable_but_absent,True,"{'skipped_large': 44, 'zero_readable_characters': 28}"
+existing_exclusion_report,True,Compare exact excluded paths
+archive_sizes,True,Compared against CSV size_kb
+raw_pypi_coverage,True,2530
+benign_directory_coverage,True,134
+malicious_manifest_support,True,"{'listed_all_versions_malicious': 2502, 'listed_affected_version': 28}"
+input_unchanged:data/pypi_inventory.csv,True,
+input_unchanged:data/readability.csv,True,
+input_unchanged:data/clusters.csv,True,
+input_unchanged:data/benign_inventory.csv,True,
+input_unchanged:reports/provenance/pypi_manifest_6bb9b630.json,True,

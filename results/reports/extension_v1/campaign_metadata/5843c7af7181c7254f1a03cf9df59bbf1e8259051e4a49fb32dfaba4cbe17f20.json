@@ -1,0 +1,13 @@
+{
+    "name": "donutautosellsrc",
+    "ecosystem": "pypi",
+    "campaign": "2026-09-donutautosellsrc",
+    "description": "During installation package fetches code hidden in an image containing a Python application with a native extension module. This module holds an obfuscated infostealer which collects sensitive data and exfiltrates them to a C2 server retrieved from transaction history in the Polygon blockchain.",
+    "affected_versions": [
+        "0.3.7",
+        "0.3.8",
+        "0.3.9"
+    ],
+    "campaign_assigned_at": "2026-09-27T00:09:55.669560+00:00",
+    "campaign_data_modified_at": "2026-09-27T00:15:18.839927+00:00"
+}

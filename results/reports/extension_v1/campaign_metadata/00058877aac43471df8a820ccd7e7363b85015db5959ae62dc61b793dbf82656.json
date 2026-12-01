@@ -1,0 +1,12 @@
+{
+    "name": "hugginglega",
+    "ecosystem": "pypi",
+    "campaign": "2024-12-hugginglega ",
+    "affected_versions": [
+        "1.0",
+        "1.1",
+        "1.2",
+        "1.3",
+        "2.0"
+    ]
+}

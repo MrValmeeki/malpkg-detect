@@ -1,0 +1,55 @@
+{
+  "status": "complete",
+  "started_utc": "2026-11-05T04:29:08.359797+00:00",
+  "policy_version": "static-reader-v1",
+  "limits": {
+    "archive_bytes": 5000000,
+    "file_bytes": 300000,
+    "text_bytes": 3000000,
+    "expanded_bytes": 30000000,
+    "members": 5000,
+    "directory_bytes": 2000000,
+    "name_chars": 1024,
+    "compression_ratio": 200,
+    "wall_seconds": 15,
+    "cpu_seconds": 10,
+    "memory_bytes": 536870912
+  },
+  "seed": null,
+  "deterministic_selection": "archive member order; whole-file skips",
+  "command": [
+    "/home/atharv/malpkg-detect/.venv/bin/python",
+    "extract/preprocess_static.py",
+    "--output",
+    "reports/preprocessing/static_v1_validated"
+  ],
+  "python": "3.10.12",
+  "input_csv_sha256": {
+    "data/pypi_inventory.csv": "49942992ff7e0fb1de6258b4368a9940de753763030c8556b432a9492b68d7c6",
+    "data/benign_inventory.csv": "a3245970679c4be0a9c52602acd8a6eb8bd1dd6295d40a49eb9aa54434807d71"
+  },
+  "audit_archive_manifest_sha256": "ec2abc4ba0246b3c24c44bd4446f3c85c44906f23aa064918856f626f4afb010",
+  "code_sha256": {
+    "extract/preprocess_static.py": "34cd315c19a8d3f491c9a3fb3172d812bce244daa1315597130e4c9d2b2e3718",
+    "extract/bounded_reader.py": "6700c04e34ee1da80b15dc8b60dff9fbff1c246eb5a40cefcbb5f44046842b50"
+  },
+  "no_package_execution": true,
+  "no_extraction": true,
+  "no_training": true,
+  "source_csvs_unchanged": true,
+  "archive_hashes_unchanged": true,
+  "finished_utc": "2026-11-05T04:31:35.312087+00:00",
+  "rows": 2664,
+  "member_rows": 73303,
+  "status_counts": {
+    "ok": 2617,
+    "limit": 47
+  },
+  "output_sha256": {
+    "content_duplicate_groups.csv": "e35a2010401304729f2ac822501b113871d31798eeb782d29f9da78eafa02e8e",
+    "coverage.csv": "c8c159d9dc01498732fe1ed9c0ce2d3f351330c4b9fbc5d1e215923e09313bb4",
+    "coverage_summary.csv": "2afdfba49240f0a5fe05249f1b3174aae0a4c2fd247b874ef827342f0a26a302",
+    "members.csv": "6207c2d241e1a1877779e0dd4ddf03402b7d8c2d6155482a1348b7fc552796c1",
+    "shared_file_hashes.csv": "745dc9c95eebd8689f78bcc0e0d57ec7beaa0fd1a5bae7e3fe0ca5cd307db612"
+  }
+}

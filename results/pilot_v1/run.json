@@ -1,0 +1,44 @@
+{
+  "status": "complete",
+  "command": [
+    "/home/atharv/malpkg-detect/.venv/bin/python",
+    "eval/run_pilot.py",
+    "--splits",
+    "reports/experiments/pilot_splits_v1",
+    "--output",
+    "results/pilot_v1"
+  ],
+  "utc_started": "2026-11-11T11:30:56.049119+00:00",
+  "input_and_code_sha256": {
+    "reports/experiments/pilot_splits_v1/run.json": "6c9608da49ee70ee9275ea487151223091789fc053761071a773a77455fc3b9c",
+    "reports/experiments/pilot_splits_v1/splits.csv": "c5cb37c8723670f0d897a0fd24963f5b5d381ff4bc96772814fe872417900976",
+    "reports/experiments/pilot_splits_v1/protocol.json": "c4720d4c96db213c5f62fae6d5ef23b3c8d5c5b07b152a7825509a667a5e00f5",
+    "reports/preprocessing/similarity_review_v1/run.json": "2ec977f34a86ef1b7f943bc0268620ca4173dd8c995f6715f17897c4962f30ed",
+    "reports/preprocessing/similarity_review_v1/signatures.jsonl.gz": "623001247a9d0a72c4e0df8676c365bc43c5761fa9d1d4688f134acca0c55b72",
+    "models/pilot.py": "0705056a68fa98bee787a1dde51806cc65613ce013ea962eb95f3fea1bb8b47b",
+    "eval/run_pilot.py": "9ed98b6052b6b5f910a373122dfd91dbc1d9ade23c6f9dec29219d45fb781559",
+    "eval/prepare_pilot.py": "da96d284807095ca3d497b5c472a4e4331159afa74a722ef3f4bfa332be57446"
+  },
+  "sklearn": "1.7.2",
+  "numpy": "2.2.6",
+  "python": "3.10.12 (main, Aug 31 2026, 10:18:17) [GCC 11.4.0]",
+  "retrospective_only": true,
+  "threads": 1,
+  "no_sample_execution": true,
+  "configurations": 690,
+  "target_groups": [
+    "r00013",
+    "r00022",
+    "r00289"
+  ],
+  "output_sha256": {
+    "historical_model.json": "8e7dc3ac7ef7ba2ac16d110d77da986e78ea21db5e9854c1a490be0381fa7929",
+    "protocol.json": "c4720d4c96db213c5f62fae6d5ef23b3c8d5c5b07b152a7825509a667a5e00f5",
+    "historical_model.npz": "f60d802b705b627262e326824d7508418a014a8f6da17b497d9c72b4c7b1ac95",
+    "queries.csv": "6bc778d9c199055ff7d23b7eee4fde00f6200bc9b0f9ea6ebe1e3c62ebc80fb6",
+    "progress.log": "8143fd1be696eee085294f368b9f2c7fee11d450813bb81d0f6c1cb11c1015ab",
+    "predictions.csv": "73e41f0bd7c2285bf4ebf5668c7972c3843991ebdfa07add7b66530ac736a7b4",
+    "metrics.csv": "c115236ff1916a8889fdad2ab3149f603ad763c89c63a61719ea6e7e190a2531"
+  },
+  "utc_finished": "2026-11-11T11:31:16.650128+00:00"
+}

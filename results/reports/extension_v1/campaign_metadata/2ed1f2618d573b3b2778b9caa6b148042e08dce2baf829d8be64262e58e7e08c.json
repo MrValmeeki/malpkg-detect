@@ -1,0 +1,48 @@
+{
+    "schema_version": "1.7.4",
+    "id": "pypi/2025-04-kql/kql",
+    "published": "2025-04-04T12:32:09Z",
+    "modified": "2025-04-04T12:32:09Z",
+    "summary": "Highly suspicious code in kql (PyPI)",
+    "details": "Importing the module overwrite the default requests methods and stdout objects. Later usage of overwritten methods will modify provided data by adding comments to Telegram messages. No known usage\n\n\n---\n\nCategory: HIGHLY_SUSPICIOUS - Packages that are likely malicious, but due to the obfuscation level, lack of time or clear indicators it's hard to say what exactly they do; the highest risk of false positives.\n\n\nCampaign: 2025-04-kql\n\n\nReasons (based on the campaign):\n\n\n - iritating-computer-activity\n\n",
+    "affected": [
+        {
+            "package": {
+                "name": "kql",
+                "ecosystem": "PyPI"
+            },
+            "versions": [
+                "0.1.0",
+                "1.0.1",
+                "1.0.2",
+                "1.0.3",
+                "1.1.5",
+                "1.1.6",
+                "1.1.9",
+                "1.2.4",
+                "1.2.7",
+                "1.2.8",
+                "1.2.9",
+                "1.2.10",
+                "1.2.11",
+                "1.2.12"
+            ]
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://bad-packages.kam193.eu/pypi/package/kql"
+        }
+    ],
+    "credits": [
+        {
+            "name": "Kamil Ma\u0144kowski (kam193)",
+            "contact": [
+                "https://github.com/kam193",
+                "https://bad-packages.kam193.eu/"
+            ],
+            "type": "REPORTER"
+        }
+    ]
+}

@@ -1,0 +1,10 @@
+{
+    "name": "discordmessager",
+    "ecosystem": "pypi",
+    "campaign": "2024-10-discordmessager",
+    "affected_versions": [
+        "0.1",
+        "0.2",
+        "0.3"
+    ]
+}

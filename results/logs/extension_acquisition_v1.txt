@@ -1,0 +1,33 @@
+Acquired attempt 100/2274
+Acquired attempt 200/2274
+Acquired attempt 300/2274
+Acquired attempt 400/2274
+Acquired attempt 500/2274
+Acquired attempt 600/2274
+Acquired attempt 700/2274
+Acquired attempt 800/2274
+Acquired attempt 900/2274
+Acquired attempt 1000/2274
+Acquired attempt 1100/2274
+Acquired attempt 1200/2274
+Acquired attempt 1300/2274
+Acquired attempt 1400/2274
+Acquired attempt 1500/2274
+Acquired attempt 1600/2274
+Acquired attempt 1700/2274
+Acquired attempt 1800/2274
+Acquired attempt 1900/2274
+Acquired attempt 2000/2274
+Acquired attempt 2100/2274
+Acquired attempt 2200/2274
+Acquired attempt 2274/2274
+ecosystem  label  status                            
+npm        0      downloaded                            407
+                  excluded_known_report                  12
+                  no_eligible_release_in_frozen_year    358
+                  retrieval_error                        23
+           1      downloaded                            220
+                  retrieval_error                        54
+pypi       0      downloaded                            605
+                  no_eligible_release_in_frozen_year    591
+                  retrieval_error                         4

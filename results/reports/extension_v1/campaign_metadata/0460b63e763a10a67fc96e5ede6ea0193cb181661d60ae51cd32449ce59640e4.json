@@ -1,0 +1,15 @@
+{
+    "name": "foxpipe",
+    "ecosystem": "pypi",
+    "campaign": "GENERIC-other-risky",
+    "description": "Double-use tool that can be used for data exfiltration, but not malicious on its own.",
+    "affected_versions": [
+        "1.9.0",
+        "2.0.0",
+        "2.0.1",
+        "2.1.0",
+        "2.1.1"
+    ],
+    "campaign_assigned_at": "2026-04-20T08:33:33.447360+00:00",
+    "campaign_data_modified_at": "2026-10-10T12:10:18.719248+00:00"
+}

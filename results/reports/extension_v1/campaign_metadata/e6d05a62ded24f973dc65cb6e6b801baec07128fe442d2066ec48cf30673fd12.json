@@ -1,0 +1,9 @@
+{
+    "name": "oe-extract-idss",
+    "ecosystem": "pypi",
+    "campaign": "GENERIC-standard-pypi-install-pentest",
+    "affected_versions": [
+        "1.5.2",
+        "1.5.3"
+    ]
+}

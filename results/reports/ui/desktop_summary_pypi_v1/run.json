@@ -1,0 +1,18 @@
+{
+  "status": "complete",
+  "utc": "2026-11-16T07:07:00.577744+00:00",
+  "events": [
+    "file_picker_scan_and_json_export",
+    "plain_language_summary_and_raw_json",
+    "screenshot_unavailable_OSError",
+    "empty_python_abstention"
+  ],
+  "errors": [],
+  "ecosystem": "pypi",
+  "real_display": true,
+  "real_worker": true,
+  "dialogs": "deterministic file paths injected; real buttons and event loop invoked",
+  "app_sha256": "64632a4aa503c5a58b7a644eefae57c52427041576390646e6be44f4ba049bc9",
+  "presentation_helper_sha256": "d4dcf1d218e739c424c7528141fad17ae849f44b98a095824047841a4bf73552",
+  "npm_inference_sha256": "1b3bca53f4cefb2a8d4cea862ef8b6ee51537d6dad3b8d66d3662bf7ddede7b2"
+}

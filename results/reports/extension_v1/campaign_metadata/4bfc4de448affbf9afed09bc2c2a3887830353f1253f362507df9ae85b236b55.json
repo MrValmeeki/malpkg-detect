@@ -1,0 +1,8 @@
+{
+    "name": "azure-projects",
+    "ecosystem": "pypi",
+    "campaign": "GENERIC-simple-tests",
+    "affected_versions": [
+        "0.1a0"
+    ]
+}

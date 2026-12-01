@@ -1,0 +1,5 @@
+dataset,rows,columns,unique_packages,unique_package_version_pairs,earliest_date,latest_date,rows_with_invalid_or_missing_date
+malicious_inventory,2530,7,1832.0,2520.0,2022-11-03,2026-06-08,0.0
+clusters,2458,13,1808.0,2448.0,2022-11-03,2026-06-08,0.0
+readability,2530,5,,,,,
+benign_inventory,134,6,134.0,134.0,2022-11-01,2026-06-30,0.0

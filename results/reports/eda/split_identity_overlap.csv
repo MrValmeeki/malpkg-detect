@@ -1,0 +1,4 @@
+split,seed,train,test,shared_normalized_packages,shared_c80
+random_70_30,0,1720,738,146,207
+discovery_time_2024,0,1407,1051,1,5
+c80_group_shuffle,0,1357,1101,32,0

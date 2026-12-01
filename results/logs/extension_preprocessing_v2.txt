@@ -1,0 +1,23 @@
+Inspected new archive 100/1575
+Inspected new archive 200/1575
+Inspected new archive 300/1575
+Inspected new archive 400/1575
+Inspected new archive 500/1575
+Inspected new archive 600/1575
+Inspected new archive 700/1575
+Inspected new archive 800/1575
+Inspected new archive 900/1575
+Inspected new archive 1000/1575
+Inspected new archive 1100/1575
+Inspected new archive 1200/1575
+Inspected new archive 1300/1575
+Inspected new archive 1400/1575
+Inspected new archive 1500/1575
+Inspected new archive 1575/1575
+ecosystem  label  eligible
+npm        0      False       182
+                  True        225
+           1      False        67
+                  True        153
+pypi       0      False       383
+                  True        565

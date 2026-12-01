@@ -1,0 +1,8 @@
+{
+    "name": "python-project-wntliogu",
+    "ecosystem": "pypi",
+    "campaign": "GENERIC-simple-tests",
+    "affected_versions": [
+        "0.1.0"
+    ]
+}

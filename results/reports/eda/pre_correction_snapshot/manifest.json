@@ -1,0 +1,38 @@
+[
+  {
+    "path": "notebooks/01_dataset_audit.ipynb",
+    "sha256": "622280bad2bb8f2e6ca210b88c866adf9f25119055780b1ea7da10d7aa464d3f"
+  },
+  {
+    "path": "reports/eda/monthly_collection_counts.csv",
+    "sha256": "2e8cb38e95ea5d45d2e3b16c8b1dfdc62ec289965bf6ef0ffc206e5fc7aed497"
+  },
+  {
+    "path": "reports/eda/inventory_excluded_from_clusters.csv",
+    "sha256": "bff36c73bd1faefad7cfd230b22db45f6e64e87ec7f69a8f3ba29b31bf48566a"
+  },
+  {
+    "path": "reports/eda/data_quality_summary.csv",
+    "sha256": "53d6c5a8db7f5e796dd2a7c1deeabd691e1a10cb06093fa62643a0c1c77ace17"
+  },
+  {
+    "path": "reports/eda/dataset_summary.csv",
+    "sha256": "1aa0f87bb94c6cd8ce77ed3d7f404fef86a404dace15d97a75e4c176a6e067a2"
+  },
+  {
+    "path": "results/figures/readability_status.png",
+    "sha256": "24a050ee7526e80af07eea152618d14da56ae4e014019ff0cf84a78d698002b5"
+  },
+  {
+    "path": "results/figures/monthly_collection_counts.png",
+    "sha256": "a6f2eb58b15426b2ec691010b360be16d6cbe50539fb35858af43e7af6ef0696"
+  },
+  {
+    "path": "results/figures/benign_archive_sizes.png",
+    "sha256": "7fb96e1a86a0ce44bd84b363d1b8c2f6a1ada87ce7aafed4ec6b5e774a122862"
+  },
+  {
+    "path": "results/figures/malicious_archive_sizes.png",
+    "sha256": "e629353a38d8b84e95f9e88a79c114f285b7a292d32773dc5f19fc5d7f11b656"
+  }
+]

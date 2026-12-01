@@ -1,0 +1,26 @@
+{
+    "name": "2024-08-byted-22.ax",
+    "ecosystem": "pypi",
+    "category": "probably_pentest",
+    "abuse_categories": [
+        "basic_exfiltration"
+    ],
+    "packages": [
+        "audit-themis-i18n",
+        "byted-rtc-robot-api-v2",
+        "byted-tbs",
+        "byterec-models",
+        "kmvn-ekjvnbwkhjbewv",
+        "subsys-counter",
+        "tiktok-session-lite-sdk",
+        "ttat-api",
+        "ttat-api-test"
+    ],
+    "created_at": "2024-08-22",
+    "ioc": [
+        "zkecscnceogkcofvfnoqhyc1gg3hf6aqe.22.ax",
+        "serverinspector@wearehackerone.com"
+    ],
+    "references": [],
+    "description": "Collects basic information about the system, most probably a pentest or bug bounty."
+}

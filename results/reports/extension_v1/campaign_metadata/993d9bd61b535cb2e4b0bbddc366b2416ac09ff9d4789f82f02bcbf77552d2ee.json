@@ -1,0 +1,44 @@
+{
+    "schema_version": "1.7.4",
+    "id": "pypi/2024-12-httpfluent/threadfluent",
+    "published": "2024-12-14T16:26:57Z",
+    "modified": "2024-12-14T16:26:57Z",
+    "summary": "Malicious code in threadfluent (PyPI)",
+    "details": "The package contains highly obfuscated content, that install another, downloaded from a remote location obfuscated script in the installation path of the 'requests' package, and marks it as a hidden system file. In addition, another file contains a code that imitates doing some meaningful activity.\n\nLater attempts hide the malicious code in a separated package, downloaded from Test PyPI.\n\n\n---\n\nCategory: MALICIOUS - The campaign has clearly malicious intent, like infostealers.\n\n\nCampaign: 2024-12-httpfluent\n\n\nReasons (based on the campaign):\n\n\n - obfuscation\n\n\n - modify-system-without-consent\n\n\n - Downloads and executes a remote malicious script.\n\n",
+    "affected": [
+        {
+            "package": {
+                "name": "threadfluent",
+                "ecosystem": "PyPI"
+            },
+            "versions": [
+                "0.1"
+            ]
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://bad-packages.kam193.eu/pypi/package/threadfluent"
+        }
+    ],
+    "credits": [
+        {
+            "name": "Kamil Ma\u0144kowski (kam193)",
+            "contact": [
+                "https://github.com/kam193",
+                "https://bad-packages.kam193.eu/"
+            ],
+            "type": "REPORTER"
+        }
+    ],
+    "database_specific": {
+        "iocs": {
+            "urls": [
+                "https://raw.githubusercontent.com/Red-haired-shanks-1337/repuests/refs/heads/main/puts.py",
+                "https://test.pypi.org/simple/httpfluent/",
+                "https://github.com/Red-haired-shanks-1337/Rwoka/raw/main/v0.1.0/httpfluent-0.1.tar.gz"
+            ]
+        }
+    }
+}

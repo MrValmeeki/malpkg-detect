@@ -1,0 +1,10 @@
+{
+    "name": "mmcd",
+    "ecosystem": "pypi",
+    "campaign": "2025-03-mmcd",
+    "affected_versions": [
+        "0.0.1",
+        "0.1.0"
+    ],
+    "campaign_data_modified_at": "2026-03-15T21:31:50.512890+00:00"
+}

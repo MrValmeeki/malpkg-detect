@@ -1,0 +1,12 @@
+{
+    "name": "2024-07-adfboba",
+    "ecosystem": "pypi",
+    "category": "malicious",
+    "packages": [
+        "deepseek-api",
+        "hugchats",
+        "openai-py3"
+    ],
+    "created_at": "2024-07-09",
+    "references": []
+}

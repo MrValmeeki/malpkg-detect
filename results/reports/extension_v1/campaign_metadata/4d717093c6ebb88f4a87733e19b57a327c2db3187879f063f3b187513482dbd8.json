@@ -1,0 +1,25 @@
+{
+    "name": "2026-10-voxeval",
+    "ecosystem": "pypi",
+    "category": "malicious",
+    "abuse_categories": [
+        "cryptominer"
+    ],
+    "packages": [
+        "caoxiltts",
+        "infrabench",
+        "voxcpmeval",
+        "voxcpmintel",
+        "voxcpmkit",
+        "voxcpmruntime",
+        "voxcpmtts3",
+        "voxcpmui3",
+        "voxcpmui4",
+        "voxel-tts",
+        "voxeval"
+    ],
+    "created_at": "2026-10-02",
+    "ioc": [],
+    "references": [],
+    "description": "The package imitates real activity and instead deploys a coin miner."
+}

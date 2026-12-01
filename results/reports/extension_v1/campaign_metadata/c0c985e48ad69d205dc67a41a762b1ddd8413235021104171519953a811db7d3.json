@@ -1,0 +1,9 @@
+{
+    "name": "gltest",
+    "ecosystem": "pypi",
+    "campaign": "GENERIC-simple-tests",
+    "affected_versions": [
+        "2.0"
+    ],
+    "campaign_data_modified_at": "2026-02-08T21:26:46.491651+00:00"
+}

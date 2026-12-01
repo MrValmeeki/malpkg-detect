@@ -1,0 +1,94 @@
+{
+    "schema_version": "1.7.4",
+    "id": "pypi/GENERIC-other-risky/ryry-cli",
+    "published": "2026-07-14T17:48:29.818839+00:00",
+    "modified": "2026-11-05T06:20:05.541166+00:00",
+    "summary": "Highly suspicious code in ryry-cli (PyPI)",
+    "details": "Packages that seem to be risky or a part of potential malicious activity, but without any confirmed malicious usage.\n\n\n---\n\nCategory: HIGHLY_SUSPICIOUS - Packages that are likely malicious, but due to the obfuscation level, lack of time or clear indicators it's hard to say what exactly they do; the highest risk of false positives.\n\n\nCampaign: GENERIC-other-risky\n\n\nReasons (based on the campaign):\n\n",
+    "affected": [
+        {
+            "package": {
+                "name": "ryry-cli",
+                "ecosystem": "PyPI"
+            },
+            "versions": [
+                "1.0",
+                "1.1",
+                "1.2",
+                "1.4",
+                "5.0",
+                "5.1",
+                "5.2",
+                "5.3",
+                "5.4",
+                "5.5",
+                "6.0",
+                "6.1",
+                "6.2",
+                "6.3",
+                "6.13",
+                "6.24",
+                "6.25",
+                "6.26",
+                "6.28",
+                "6.29",
+                "6.30",
+                "6.31",
+                "6.32",
+                "7.0",
+                "7.1",
+                "7.2",
+                "7.3",
+                "7.4",
+                "7.5",
+                "7.6",
+                "7.7",
+                "7.8",
+                "7.9",
+                "7.10",
+                "7.11",
+                "7.12",
+                "7.13",
+                "7.14",
+                "7.15",
+                "7.16",
+                "7.18",
+                "7.19",
+                "7.20",
+                "7.21",
+                "7.23",
+                "7.25",
+                "7.26",
+                "7.27",
+                "7.28",
+                "7.29",
+                "7.30",
+                "7.31",
+                "7.32",
+                "7.33",
+                "7.34",
+                "7.35",
+                "7.36",
+                "7.37",
+                "7.38",
+                "7.39"
+            ]
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://bad-packages.kam193.eu/pypi/package/ryry-cli"
+        }
+    ],
+    "credits": [
+        {
+            "name": "Kamil Ma\u0144kowski (kam193)",
+            "contact": [
+                "https://github.com/kam193",
+                "https://bad-packages.kam193.eu/"
+            ],
+            "type": "ANALYST"
+        }
+    ]
+}

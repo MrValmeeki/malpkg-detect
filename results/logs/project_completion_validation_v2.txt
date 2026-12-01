@@ -1,0 +1,66 @@
+test_archive_and_expansion_limits (test_bounded_reader.ReaderTests) ... ok
+test_concatenated_tar_members_are_not_silently_omitted (test_bounded_reader.ReaderTests) ... ok
+test_corrupt_tar_header_is_not_skipped_as_padding (test_bounded_reader.ReaderTests) ... ok
+test_corrupt_zip_member_does_not_produce_complete_fingerprint (test_bounded_reader.ReaderTests) ... ok
+test_decoding_counts_only_inserted_replacement_characters (test_bounded_reader.ReaderTests) ... ok
+test_file_and_total_text_limits (test_bounded_reader.ReaderTests) ... ok
+test_fingerprints_ignore_wrapper_and_order_but_preserve_multiplicity (test_bounded_reader.ReaderTests) ... ok
+test_magic_detection_and_truncated_gzip (test_bounded_reader.ReaderTests) ... ok
+test_member_and_directory_preflight_limits (test_bounded_reader.ReaderTests) ... ok
+test_no_text_and_unsupported_formats (test_bounded_reader.ReaderTests) ... ok
+test_password_protected_zip (test_bounded_reader.ReaderTests) ... ok
+test_tar_member_count_and_long_names (test_bounded_reader.ReaderTests) ... ok
+test_traversal_duplicate_and_special_members (test_bounded_reader.ReaderTests) ... ok
+test_worker_isolation_and_parent_timeout (test_bounded_reader.ReaderTests) ... ok
+test_zip_embedded_nul_is_not_silently_shortened (test_bounded_reader.ReaderTests) ... ok
+test_zip_symlink (test_bounded_reader.ReaderTests) ... ok
+test_zip_tar_parity_and_inert_payload (test_bounded_reader.ReaderTests) ... ok
+test_audit_checks_and_artifact_hashes (test_data_quality_audit.AuditRegressionTests) ... ok
+test_existing_outputs_are_protected (test_data_quality_audit.AuditRegressionTests) ... ok
+test_monthly_index_alignment (test_data_quality_audit.AuditRegressionTests) ... ok
+test_notebook_outputs_and_totals (test_data_quality_audit.AuditRegressionTests) ... ok
+test_raw_archive_integrity (test_data_quality_audit.AuditRegressionTests) ... ok
+test_artifact_evidence_requires_exact_hash_and_date (test_pilot.PilotTests) ... ok
+test_features_binary_collisions_explicit_and_idf_training_only (test_pilot.PilotTests) ... ok
+test_numeric_model_roundtrip_matches_sklearn_without_pickle (test_pilot.PilotTests) ... ok
+test_oracle_charges_all_labels_and_rejects_repeated_or_foreign_ids (test_pilot.PilotTests) ... ok
+test_real_manifests_enforce_leakage_and_periods (test_pilot.PilotTests) ... ok
+test_selector_uses_only_features_and_ids_and_diversity_covers_new_direction (test_pilot.PilotTests) ... ok
+test_threshold_never_exceeds_validation_fpr_and_metrics_denominators (test_pilot.PilotTests) ... ok
+test_all_metrics_recompute_and_query_history_never_touches_evaluation (test_pilot_outputs.PilotOutputTests) ... ok
+test_app_abstains_on_partial_or_truncated_observation (test_pilot_outputs.PilotOutputTests) ... ok
+test_app_static_scan_never_executes_and_abstains_on_no_python (test_pilot_outputs.PilotOutputTests) ... ok
+test_experiment_hashes_and_configuration_count (test_pilot_outputs.PilotOutputTests) ... ok
+test_gui_headless_failure_is_explained_and_cli_output_is_protected (test_pilot_outputs.PilotOutputTests) ... ok
+test_distinct_key_names_are_namespaced (test_review_groups.GroupingTests) ... ok
+test_excluded_bridge_preserves_full_corpus_constraints (test_review_groups.GroupingTests) ... ok
+test_literal_identification_requires_exact_hash (test_review_groups.GroupingTests) ... ok
+test_missing_labels_do_not_merge_unknown_records (test_review_groups.GroupingTests) ... ok
+test_partial_empty_and_failed_fingerprints_do_not_create_edges (test_review_groups.GroupingTests) ... ok
+test_review_input_and_output_integrity (test_review_groups.GroupingTests) ... ok
+test_saved_groups_preserve_identity_and_cohort_constraints (test_review_groups.GroupingTests) ... ok
+test_transitive_identity_and_content_constraints (test_review_groups.GroupingTests) ... ok
+test_bridge_detection_cycles_chains_and_isolates (test_similarity_review.SimilarityTests) ... ok
+test_corpus_outputs_integrity_and_coverage (test_similarity_review.SimilarityTests) ... ok
+test_existing_output_is_protected (test_similarity_review.SimilarityTests) ... ok
+test_intersections_above_byte_range_do_not_overflow (test_similarity_review.SimilarityTests) ... ok
+test_large_chain_uses_no_python_recursion (test_similarity_review.SimilarityTests) ... ok
+test_sparse_matches_exhaustive_including_empty_and_duplicate_tokens (test_similarity_review.SimilarityTests) ... ok
+test_alias_calls_are_syntax_only (test_source_inspection.SourceInspectionTests) ... ok
+test_comments_and_quoted_calls_are_not_actual_call_nodes (test_source_inspection.SourceInspectionTests) ... ok
+test_driver_refuses_existing_output (test_source_inspection.SourceInspectionTests) ... ok
+test_encoded_literals_are_not_evaluated (test_source_inspection.SourceInspectionTests) ... ok
+test_final_evidence_hashes_and_baseline_content_consistency (test_source_inspection.SourceInspectionTests) ... /usr/lib/python3.10/unittest/case.py:1109: PerformanceWarning: indexing past lexsort depth may impact performance.
+  if member not in container:
+ok
+test_isolated_worker_never_runs_archived_code (test_source_inspection.SourceInspectionTests) ... ok
+test_parse_failures_and_signal_caps_are_explicit (test_source_inspection.SourceInspectionTests) ... ok
+test_selection_is_stable_and_never_uses_partial_candidates (test_source_inspection.SourceInspectionTests) ... ok
+test_signature_prefix_limits_and_missing_similarity (test_source_inspection.SourceInspectionTests) ... ok
+test_coverage_hashes_and_fingerprints (test_static_pipeline_outputs.PipelineOutputTests) ... ok
+test_driver_refuses_existing_output (test_static_pipeline_outputs.PipelineOutputTests) ... ok
+
+----------------------------------------------------------------------
+Ran 59 tests in 7.255s
+
+OK

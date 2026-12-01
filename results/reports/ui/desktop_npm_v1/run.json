@@ -1,0 +1,15 @@
+{
+  "status": "complete",
+  "utc": "2026-11-11T13:14:15.531703+00:00",
+  "events": [
+    "file_picker_scan_and_json_export",
+    "screenshot_unavailable_OSError",
+    "empty_python_abstention"
+  ],
+  "errors": [],
+  "ecosystem": "npm",
+  "real_display": true,
+  "real_worker": true,
+  "dialogs": "deterministic file paths injected; real buttons and event loop invoked",
+  "app_sha256": "05582c24f5088314140dca5c848bfc706d4a71a56d42f5c21470ff6e05fdf65d"
+}

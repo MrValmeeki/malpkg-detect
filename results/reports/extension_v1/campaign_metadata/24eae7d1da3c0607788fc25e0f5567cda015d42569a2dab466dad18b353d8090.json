@@ -1,0 +1,19 @@
+{
+    "name": "2024-11-backwwii",
+    "ecosystem": "pypi",
+    "category": "malicious",
+    "abuse_categories": [
+        "clones_real_package",
+        "remote_executable"
+    ],
+    "packages": [
+        "backwwi",
+        "backwwii"
+    ],
+    "created_at": "2024-11-12",
+    "ioc": [
+        "89.23.113.83"
+    ],
+    "references": [],
+    "description": "When importing the module, the obfuscated code downloads and runs a remote executable "
+}

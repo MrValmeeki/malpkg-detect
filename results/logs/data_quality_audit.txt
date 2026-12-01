@@ -1,0 +1,8 @@
+UTC: 2026-11-05T04:06:56.307987+00:00
+Invocation: /home/atharv/malpkg-detect/.venv/bin/python extract/audit_data_quality.py --overwrite-derived
+No package code executed; no models trained; raw inputs preserved.
+Rows: malicious=2530, clusters=2458, readability=2530, benign=134
+Exclusions: {'skipped_large': 44, 'zero_readable_characters': 28}
+Duplicate package/unknown-version rows: 20; known versions: 0
+Checks: 31; failed: 0
+Outputs: reports/eda/*.csv, reports/eda/data_quality_run.json

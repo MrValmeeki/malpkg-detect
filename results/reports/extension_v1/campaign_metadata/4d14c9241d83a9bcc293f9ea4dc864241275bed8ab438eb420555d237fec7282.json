@@ -1,0 +1,10 @@
+{
+    "name": "google-cloud-datacatalog-lineage-producer-client",
+    "ecosystem": "pypi",
+    "campaign": "GENERIC-standard-pypi-install-pentest",
+    "affected_versions": [
+        "9999",
+        "99999999"
+    ],
+    "campaign_data_modified_at": "2026-09-18T15:04:57.904525+00:00"
+}

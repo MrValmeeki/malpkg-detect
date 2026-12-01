@@ -1,0 +1,13 @@
+{
+    "name": "2024-07-kiwi-infostealer",
+    "ecosystem": "pypi",
+    "category": "malicious",
+    "abuse_categories": [
+        "infostealer"
+    ],
+    "packages": [
+        "pystlete"
+    ],
+    "created_at": "2024-07-09",
+    "references": []
+}

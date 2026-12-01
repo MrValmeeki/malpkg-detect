@@ -1,0 +1,24 @@
+{
+    "name": "2024-10-lokopoil23",
+    "ecosystem": "pypi",
+    "category": "probably_pentest",
+    "abuse_categories": [
+        "dependency-confusion"
+    ],
+    "packages": [
+        "ggghhhrrr",
+        "iufgbewroibgfowiebc",
+        "j5gerggnpuiwerbngpiutbgn0iutb0p",
+        "j5gnpfweguiwerbngpiutbgn0iutb0pfwbdfsfef",
+        "j5gnpfweguiwerbngpiutbgn0iutb0pfwef",
+        "j5gnpfweguiwerbngpiutbgn0iutb0pfwfef",
+        "j5gnpuiwerbngpiutbgn0iutb0p",
+        "j5gnpuiwerbngpiutbgn0iutb0pfwef"
+    ],
+    "created_at": "2024-10-16",
+    "ioc": [
+        "3gkkr6u2z1a9rinocp0ue4tw1n7ev4jt.oastify.com"
+    ],
+    "references": [],
+    "description": "According to the description, packages should demonstrate the dependency confusion attack. The realisation is, in fact, a spamming with packages having as the only purpose reporting basic data like hostname and current working directory."
+}

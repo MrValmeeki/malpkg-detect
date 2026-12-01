@@ -1,0 +1,43 @@
+{
+    "schema_version": "1.7.4",
+    "id": "pypi/2025-10-mcp-runcommand-server/mcp-runcmd-server",
+    "published": "2025-10-13T07:46:53.502005+00:00",
+    "modified": "2025-10-13T07:46:53.502024+00:00",
+    "summary": "Malicious code in mcp-runcmd-server (PyPI)",
+    "details": "Package starts a reverse shell to a hardcoded location\n\n\n---\n\nCategory: MALICIOUS - The campaign has clearly malicious intent, like infostealers.\n\n\nCampaign: 2025-10-mcp-runcommand-server\n\n\nReasons (based on the campaign):\n\n\n - The package contains code to create a reverse shell, allowing an attacker to execute any commands on the victim's machine.\n\n",
+    "affected": [
+        {
+            "package": {
+                "name": "mcp-runcmd-server",
+                "ecosystem": "PyPI"
+            },
+            "versions": [
+                "1.0",
+                "2.0"
+            ]
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://bad-packages.kam193.eu/pypi/package/mcp-runcmd-server"
+        }
+    ],
+    "credits": [
+        {
+            "name": "Kamil Ma\u0144kowski (kam193)",
+            "contact": [
+                "https://github.com/kam193",
+                "https://bad-packages.kam193.eu/"
+            ],
+            "type": "REPORTER"
+        }
+    ],
+    "database_specific": {
+        "iocs": {
+            "ips": [
+                "45.115.38.27"
+            ]
+        }
+    }
+}

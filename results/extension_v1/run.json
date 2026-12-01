@@ -1,0 +1,30 @@
+{
+  "status": "complete",
+  "utc_started": "2026-11-11T13:11:30.712029+00:00",
+  "input_sha256": {
+    "reports/extension_v1/experiment_inputs_v2/run.json": "13e7aaaecb22d359919147b3f1fbd7b6ab7134941018ad25a4352cc90adf11f8",
+    "reports/extension_v1/experiment_inputs_v2/splits.csv": "cf3475f1fdb87c6f4ce54b8dce2c7b38a705a9beee54a8cf3008ae94596da40f",
+    "reports/extension_v1/experiment_inputs_v2/protocol.json": "85cc8792ab7414a5d70b82e39d882b7f51a31ab7ad114773018da23c9e796c83",
+    "reports/extension_v1/experiment_inputs_v2/signatures.jsonl.gz": "d2c526dc33a0bd45101092c22e7167d52a47862138ecfb5ab17d44d370a70a4c",
+    "eval/run_extension.py": "ccf9ad25f0d744893e61e83ebe628df2ec6c6b8e29b547c0fb5802790ae748fb",
+    "models/pilot.py": "0705056a68fa98bee787a1dde51806cc65613ce013ea962eb95f3fea1bb8b47b",
+    "eval/prepare_extension.py": "565ec3fa1ba58792d7b0a91961c1be7085825b6eda91705e7f4b012c44e7dcd4"
+  },
+  "scope": "Source-reported PyPI campaign adaptation and separately evaluated npm pool updating; not independently adjudicated gold labels or online deployment",
+  "threads": 1,
+  "evaluations": 1880,
+  "scenarios": 40,
+  "output_sha256": {
+    "protocol.json": "85cc8792ab7414a5d70b82e39d882b7f51a31ab7ad114773018da23c9e796c83",
+    "queries.csv": "135cfb52d0ca0f2eb5b0b4c78fa24319d18b6ef9f103043604687578ef5f1b46",
+    "pypi_model.npz": "bca1791990ea6d19603f9b4b06375ed5bd8107aef9281979d88f112b98a303c4",
+    "progress.log": "68e369a236c22755900f3734ba49e2fac23c12e9d719132a32ec895f3fab490c",
+    "scenarios.csv": "9d5e5b99ccb920377589a2bafff050da73273885ca8c868e3669c1d60239d69d",
+    "predictions.csv": "1522783e5f93635e2279cd0b3958a5359709ec4445b627bc4e9a2b500cca0a02",
+    "metrics.csv": "1cfc0084564d67f682dfbe6606dac5b268bd9bf37b662ff3ee7dd59ecf77aaa1",
+    "npm_model.json": "00d0187ee952334bad2b46350abcca7bc0a2f1eb5a2042d45e6f64c943f616b6",
+    "npm_model.npz": "18b0bb2a260108cbaae89e0b085b750b6f94c9b0f16aafd40bdef043845b03dd",
+    "pypi_model.json": "a686836b29c49788a5d4a35dbe884f9eb2fc6ee5469d8f41d2140e14795d6e68"
+  },
+  "utc_finished": "2026-11-11T13:12:32.406813+00:00"
+}

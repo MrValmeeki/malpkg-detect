@@ -1,0 +1,36 @@
+{
+  "status": "complete",
+  "command": [
+    "/home/atharv/malpkg-detect/.venv/bin/python",
+    "eval/prepare_pilot.py",
+    "--output",
+    "reports/experiments/pilot_splits_v1"
+  ],
+  "utc": "2026-11-11T11:28:18.399368+00:00",
+  "input_and_code_sha256": {
+    "reports/experiments/PILOT_PROTOCOL.json": "c4720d4c96db213c5f62fae6d5ef23b3c8d5c5b07b152a7825509a667a5e00f5",
+    "reports/preprocessing/group_review_v2/record_review_index.csv": "d4cce1ed0c19af6a3638440942347ab636c3f6c2d1dfa07471999705192583dc",
+    "reports/preprocessing/group_review_v2/run.json": "c205cfb52b08c625cfc981d3536cadf9aa1f5562b2b6bbf9234f67d71a5abcad",
+    "reports/preprocessing/similarity_review_v1/run.json": "2ec977f34a86ef1b7f943bc0268620ca4173dd8c995f6715f17897c4962f30ed",
+    "reports/preprocessing/similarity_review_v1/view_coverage.csv": "d259f9eb74f549604337a9c82274b535a09176a09e089d4681008d13b7f3921c",
+    "reports/preprocessing/similarity_review_v1/mixed_edges.csv": "3d6d5e4ae53db415a55dfa738ffa5a0454c71477ab2311571471282b12fad449",
+    "reports/preprocessing/similarity_review_v1/python_edges.csv": "ce078f72b97d9284ee3906fc9be7c94cf171b1de5560211b1d2cf7c4d04a6a47",
+    "reports/provenance/label_review_v2/run.json": "0e42c656f328a54b4b07c67f76d32cbce66956c027238ee1099991cf08ae597f",
+    "reports/provenance/label_review_v2/negative_evidence.csv": "ed9e2b52f3333a5ac22627c9ef69866b93face523e6f17eb0605ec60c704b86f",
+    "eval/prepare_pilot.py": "da96d284807095ca3d497b5c472a4e4331159afa74a722ef3f4bfa332be57446",
+    "models/pilot.py": "0705056a68fa98bee787a1dde51806cc65613ce013ea962eb95f3fea1bb8b47b"
+  },
+  "target_groups": [
+    "r00013",
+    "r00022",
+    "r00289"
+  ],
+  "no_training": true,
+  "retrospective_only": true,
+  "output_sha256": {
+    "protocol.json": "c4720d4c96db213c5f62fae6d5ef23b3c8d5c5b07b152a7825509a667a5e00f5",
+    "split_summary.csv": "46be3e49f69049c0bd824ec41a36299da42588533848d8d6a9eddf9f5ab6a549",
+    "target_feasibility.csv": "cfe34073700d542dfc17a992a865bacc387aaa6717db313b2e0fa22722165f37",
+    "splits.csv": "c5cb37c8723670f0d897a0fd24963f5b5d381ff4bc96772814fe872417900976"
+  }
+}

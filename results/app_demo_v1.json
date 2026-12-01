@@ -1,0 +1,26 @@
+{
+  "archive_sha256": "a7a8ffa0cac150e9f43f8aaf072310355e95002c9d485fcdfa4560477b871237",
+  "utc": "2026-11-11T11:39:49.602824+00:00",
+  "archive_status": "ok",
+  "selected_text_complete": true,
+  "decision": "no_flag_in_observed_python",
+  "model_score": 0.018687810980380835,
+  "threshold": 0.8156445795171593,
+  "reason": "Static model output only; neither result verifies package safety or behavior",
+  "scope": "Research pilot; presumed-negative labels; score is uncalibrated",
+  "view_coverage": {
+    "chars": 4197,
+    "chars_used": 4197,
+    "tokens_used": 494,
+    "chars_truncated": false,
+    "tokens_truncated": false,
+    "shingle_count": 480
+  },
+  "static_cues": {
+    "packaging_setup_api": 1,
+    "url_literal": 4
+  },
+  "no_execution": true,
+  "no_extraction": true,
+  "model_sha256": "f60d802b705b627262e326824d7508418a014a8f6da17b497d9c72b4c7b1ac95"
+}

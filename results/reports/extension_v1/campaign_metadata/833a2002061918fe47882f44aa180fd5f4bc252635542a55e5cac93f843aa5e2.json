@@ -1,0 +1,16 @@
+{
+    "name": "2024-11-predic",
+    "ecosystem": "pypi",
+    "category": "malicious",
+    "abuse_categories": [
+        "revshell"
+    ],
+    "packages": [
+        "reverse4343",
+        "reverse434343"
+    ],
+    "created_at": "2024-11-14",
+    "ioc": [],
+    "references": [],
+    "description": "The package contains only a reverse shell started on installation "
+}

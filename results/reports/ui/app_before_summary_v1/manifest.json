@@ -1,0 +1,8 @@
+{
+  "purpose": "Exact application source for historical desktop evidence, preserved before summary enhancement",
+  "sha256": {
+    "cli/detect.py": "05582c24f5088314140dca5c848bfc706d4a71a56d42f5c21470ff6e05fdf65d",
+    "cli/detect_npm.py": "e54780114eec35ae5c018fd8fdb505731d533f78f7e0f7fea6f894c164896f6d",
+    "tests/desktop_smoke.py": "cbade931162067b598be14bdce6e004f55a3812af31dba695d0745bc028e0c47"
+  }
+}

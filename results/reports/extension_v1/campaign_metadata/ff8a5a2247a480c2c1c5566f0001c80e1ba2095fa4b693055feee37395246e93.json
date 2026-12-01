@@ -1,0 +1,22 @@
+{
+    "name": "dhpy24th3n3",
+    "ecosystem": "pypi",
+    "campaign": "GENERIC-other-risky",
+    "description": "Probably just a CTF package",
+    "affected_versions": [
+        "0.0.1",
+        "0.0.2",
+        "0.0.4",
+        "0.0.5",
+        "0.0.6",
+        "0.0.7",
+        "0.0.8",
+        "0.0.9",
+        "0.0.10",
+        "0.0.11",
+        "0.0.12",
+        "0.0.13"
+    ],
+    "campaign_assigned_at": "2026-01-06T12:30:04.954897+00:00",
+    "campaign_data_modified_at": "2026-01-06T13:10:38.168440+00:00"
+}

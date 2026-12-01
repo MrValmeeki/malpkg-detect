@@ -1,0 +1,26 @@
+{
+    "name": "2025-03-blackwolf",
+    "ecosystem": "pypi",
+    "category": "malicious",
+    "abuse_categories": [
+        "exfiltration_generic",
+        "override_install",
+        "remote_script"
+    ],
+    "packages": [
+        "bbllaacckkwwoollff",
+        "bbllaacckkwwoollff-6ad8f762-1a91-45d7-a9c5-356bd858356a",
+        "bbllaacckkwwoollff6ad8f751",
+        "bbllaacckkwwoollff6ad8f752",
+        "bbllaacckkwwoollff6ad8f753",
+        "bbllaacckkwwoollff6ad8f762",
+        "f2d5cfdc642c3d4",
+        "f2d5cfdc642c3d5"
+    ],
+    "created_at": "2025-03-24",
+    "ioc": [
+        "blackwolf.obs.cn-north-4.myhuaweicloud.com"
+    ],
+    "references": [],
+    "description": "During installation, the code either exfiltrate some information about the system or download and execute remote code"
+}

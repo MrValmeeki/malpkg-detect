@@ -1,0 +1,8 @@
+Historical controls attempted 100/400
+Historical controls attempted 200/400
+Historical controls attempted 300/400
+Historical controls attempted 400/400
+status
+downloaded           343
+no_eligible_sdist     45
+retrieval_error       12

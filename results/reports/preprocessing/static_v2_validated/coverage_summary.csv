@@ -1,0 +1,10 @@
+dataset,category,status,stop_reason,selected_text_complete,rows
+malicious,compromised_lib,limit,archive_bytes,False,14
+malicious,compromised_lib,ok,,False,9
+malicious,compromised_lib,ok,,True,5
+malicious,malicious_intent,limit,archive_bytes,False,30
+malicious,malicious_intent,limit,declared_expanded_bytes,False,3
+malicious,malicious_intent,ok,,False,78
+malicious,malicious_intent,ok,,True,2391
+presumed_benign,,ok,,False,15
+presumed_benign,,ok,,True,119

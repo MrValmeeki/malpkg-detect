@@ -1,0 +1,13 @@
+Recorded validation, 2026-11-16
+Command: .venv/bin/python -B -m unittest discover -s tests -v
+Exit status: 0
+Ran 80 tests in 17.928s
+OK, no skips
+
+Desktop commands both exited 0:
+.venv/bin/python -B tests/desktop_smoke.py --output reports/ui/desktop_summary_pypi_v1 --ecosystem pypi
+.venv/bin/python -B tests/desktop_smoke.py --output reports/ui/desktop_summary_npm_v1 --ecosystem npm
+
+Both real Tk runs verified summary/raw JSON tabs, report export and empty-code abstention. Injected dialog paths; screenshots unavailable (OSError).
+
+Actual Adanbu 92.6 CLI scan returned flag_for_review (exit 1, expected verdict code), score 0.45867751302242726, threshold 0.3411168961662727. Metadata name: Adanbu. Score unchanged from pre-enhancement scan.

@@ -1,0 +1,42 @@
+{
+    "schema_version": "1.7.4",
+    "id": "pypi/2024-08-old-susp-binod-wallpaper/binod-desk",
+    "published": "2024-08-26T17:35:21Z",
+    "modified": "2026-01-17T07:32:31.837985+00:00",
+    "summary": "Spam code in binod-desk (PyPI)",
+    "details": "Packages do nothing behind changing the background to a specific image.\n\n\n---\n\nCategory: SPAM - advertisements, spam packages etc.\n\n\nCampaign: 2024-08-old-susp-binod-wallpaper\n\n\nReasons (based on the campaign):\n\n\n - modify-system-without-consent\n\n",
+    "affected": [
+        {
+            "package": {
+                "name": "binod-desk",
+                "ecosystem": "PyPI"
+            },
+            "versions": [
+                "1.0.2"
+            ]
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://bad-packages.kam193.eu/pypi/package/binod-desk"
+        }
+    ],
+    "credits": [
+        {
+            "name": "Kamil Ma\u0144kowski (kam193)",
+            "contact": [
+                "https://github.com/kam193",
+                "https://bad-packages.kam193.eu/"
+            ],
+            "type": "ANALYST"
+        }
+    ],
+    "database_specific": {
+        "iocs": {
+            "urls": [
+                "https://i.ibb.co/QktFXHD/binod.png"
+            ]
+        }
+    }
+}

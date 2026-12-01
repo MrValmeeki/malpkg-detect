@@ -1,0 +1,15 @@
+{
+  "status": "complete",
+  "utc": "2026-11-11T12:49:43.780431+00:00",
+  "rows": 402,
+  "matched": 389,
+  "independent_public_availability_verified": false,
+  "input_sha256": {
+    "reports/extension_v1/campaign_review/campaign_annotations.csv": "10d1b9c9f39c08648cb1651cbd74d93641c7e9faf88c0ab4638bd7281e9b55d8",
+    "reports/extension_v1/kam193_revision.json": "abd19ebf81af1f186d93b524c0f3bf85ad0a8e763ce525ba2b6c27d0414020d2",
+    "extract/reconstruct_availability.py": "892f2e3cd1d5fe003248b4680215f19dd1a7b992fa756b91e9fb589368a61e6e"
+  },
+  "output_sha256": {
+    "campaign_assignment_history.csv": "ec039b07e39ea3d450a0af9da1cfb9deac35877cac158ccbfc6746a5181f3944"
+  }
+}

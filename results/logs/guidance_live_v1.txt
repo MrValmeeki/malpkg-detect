@@ -1,0 +1,87 @@
+safe-scan: resolving 2 package(s) on pypi; nothing is installed or executed during the scan.
+safe-scan: 2 package(s) to scan.
+========================================================================
+[six]
+Package: six (version 1.17.0)
+Ecosystem: pypi
+Identity: Identity claimed by archive metadata; not independently verified.
+
+Result: No flag in observed code
+Maliciousness model score: 3.05%
+Review threshold: 34.11%
+Uncalibrated model score, not a verified probability of maliciousness.
+
+Why this result:
+The model score (3.05%) is below the validation-selected review threshold (34.11%). This does not establish that the package is safe.
+
+What this means: Low concern
+Well below the review threshold. Nothing in the code stood out to the model.
+3.05% is a model score, not a 3.05% chance of malware. The model never outputs exactly 0%, so a small non-zero score is normal for clean packages.
+In testing, most packages scoring this far below the threshold were clean, though a few malicious ones also scored this low. This is not a safety guarantee.
+What to do:
+- It is reasonable to install it with normal care.
+- Check that the name is spelled exactly as intended. Look-alike names are a common attack.
+- Prefer packages that are well known, widely used and actively maintained.
+Review clues: Dynamic-code APIs (1), Dynamic-import APIs (3), Packaging setup call (1), URL string literals (3)
+------------------------------------------------------------------------
+[tzdata]
+Package: tzdata (version 2026.6)
+Ecosystem: pypi
+Identity: Identity claimed by archive metadata; not independently verified.
+
+Result: No flag in observed code
+Maliciousness model score: 20.81%
+Review threshold: 34.11%
+Uncalibrated model score, not a verified probability of maliciousness.
+
+Why this result:
+The model score (20.81%) is below the validation-selected review threshold (34.11%). This does not establish that the package is safe.
+
+What this means: Close to the threshold
+Not flagged, but the score is close to the review threshold.
+20.81% is a model score, not a 20.81% chance of malware. The model never outputs exactly 0%, so a small non-zero score is normal for clean packages.
+In testing, most malicious PyPI packages that the model missed scored in this range.
+What to do:
+- Look at the review clues before installing.
+- Install it only if you trust the source, for example a well-known, actively maintained package.
+- If unsure, check the package page: author, release history and download counts.
+- Check that the name is spelled exactly as intended. Look-alike names are a common attack.
+Review clues: URL string literals (2)
+------------------------------------------------------------------------
+Overall: No flag in the observed code (safety NOT verified)
+Look first: tzdata scored close to the review threshold. Check those before installing.
+Scope: 2 named package(s) and 0 registry-declared dependencies (extras, optional and peer dependencies excluded). Scores are uncalibrated.
+========================================================================
+exit=0
+safe-scan: resolving 1 package(s) on npm; nothing is installed or executed during the scan.
+safe-scan: 1 package(s) to scan.
+========================================================================
+[ms]
+Package: ms (version 2.1.3)
+Ecosystem: npm
+Identity: Identity claimed by archive metadata; not independently verified.
+
+Result: Flagged for review
+Maliciousness model score: 35.45%
+Review threshold: 31.27%
+Uncalibrated model score, not a verified probability of maliciousness.
+
+Why this result:
+The model score (35.45%) is at or above the validation-selected review threshold (31.27%).
+
+What this means: Review before installing
+Flagged: the score is at or above the review threshold.
+35.45% is a model score, not a 35.45% chance of malware. The model never outputs exactly 0%, so a small non-zero score is normal for clean packages.
+What to do:
+- Do not install it until you or someone you trust has reviewed it.
+- Look at the review clues and the package page: author, release history, download counts.
+- Clean packages are sometimes flagged too, so a flag is a reason to look, not proof of malware.
+Review clues: none recognized
+------------------------------------------------------------------------
+Overall: FLAGGED FOR REVIEW: at least one package scored at or above its threshold
+Scope: 1 named package(s) and 0 registry-declared dependencies (extras, optional and peer dependencies excluded). Scores are uncalibrated.
+========================================================================
+exit=1
+Ran 98 tests in 21.261s
+
+OK

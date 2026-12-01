@@ -1,0 +1,29 @@
+{
+  "status": "complete",
+  "seed": 20261111,
+  "revision": "6bb9b6307576c3a987f26ed301358dbab8216589",
+  "utc": "2026-11-11T13:00:24.225021+00:00",
+  "attempts": 2274,
+  "acquired": 1232,
+  "no_install": true,
+  "no_execution": true,
+  "negative_clean_labels_verified": false,
+  "max_archive_bytes": 5000000,
+  "code_sha256": "d8367507a0dca1c72cbefec5a8eb49e230441e3e8a9e541baf520e1230e12af3",
+  "output_sha256": {
+    "inventory.csv": "c6f7d9b33a0512d680b4c9be60f0d9e14cbc74c959a1adb9045f811a614ec7b8",
+    "candidates.json": "30102683dbe7e0bdb106054933491466fdc794462056371520a8393bd1b5f2bc",
+    "npm_malicious_manifest.json": "b8ba7de0eaa9835ee9aefcf5a3a92dda29578dfca7662416c1242267ee6f9613",
+    "pypi_malicious_manifest.json": "9fe6fd1181c68ecf0fad4c24f044fee28ad9910fc2b440912a4555c2398c9706",
+    "npm_population_6.json": "f91cf8ccb7e17d9d3565feb645fb7eaf0a571db5b7759fddaefa2d903097f12d",
+    "npm_population_1.json": "74b24a56daa7e05044fb9b8e8c40ed0911f0a0e876cfcad5efc21a4b6b94ac95",
+    "npm_population_0.json": "e9a2575b72f3e29a66a3f6295417abc5dd340ceea4da11bd8c16e7bbcba96707",
+    "pypi_population.json": "3e958a64ebe1de0b6a4ab4c6b465d481f350fd1dfa926c639add36eb34dabc1e",
+    "npm_population_2.json": "66b7c024985a7ea61992dd0ff8ab38b25376a8e2fcca65711b4032c53256f874",
+    "npm_population_4.json": "8edfc143a524d590323dd33ebb0a2e8293e2a031df339eedef864091c92aae8c",
+    "npm_population_7.json": "e74d963bc2cbb4ef6f52fa2eba749785acb7f27b1a42a0a500364b9036797355",
+    "npm_population_5.json": "42c8e82f84a84ee8c7264b5abd9c4a959386ea58add1c3501d6558aa4a069c75",
+    "attempts.csv": "ec9643852307b09ccd3b34c5de36383e86174ada79a2050819a7745bc81795ee",
+    "npm_population_3.json": "310d03c8b0cf7ee536985922e8e09db37e18bd5a320e7cc5883a2af3a2b76085"
+  }
+}

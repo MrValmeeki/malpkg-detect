@@ -1,0 +1,19 @@
+{
+  "status": "complete",
+  "utc": "2026-11-11T12:44:38.793790+00:00",
+  "revision": "f025ac124cc85f80b3a10f9fd32bd51216994ca6",
+  "source_reconciliation_only": true,
+  "confirmed_ground_truth": false,
+  "input_sha256": {
+    "reports/extension_v1/campaign_files.json": "cfb3510d1970c3450b519f17c611af349e5ba22d8d2ca0c70d99b90dffafddfe",
+    "reports/extension_v1/campaign_first_additions.log": "e67244699e9fb8582f254c29d90c7c61d4665011df9ccdfcc435d1f4366324d3",
+    "reports/extension_v1/kam193_revision.json": "abd19ebf81af1f186d93b524c0f3bf85ad0a8e763ce525ba2b6c27d0414020d2",
+    "reports/preprocessing/group_review_v2/record_review_index.csv": "d4cce1ed0c19af6a3638440942347ab636c3f6c2d1dfa07471999705192583dc",
+    "extract/reconcile_campaigns.py": "6d3176a36c88fbc70e20eaf531b3dcb84d9500d5d462ecf7329b06df7f82bfe4"
+  },
+  "output_sha256": {
+    "historical_evidence.csv": "33e43a0fa120034e70f228c0e7f8ae91e71de932c25d33818e53844e32e2a944",
+    "campaign_annotations.csv": "10d1b9c9f39c08648cb1651cbd74d93641c7e9faf88c0ab4638bd7281e9b55d8",
+    "campaign_summary.csv": "631902436e6acadfce385aeb60a4256f7550cc919e9878675cdcc3cf7eea6eba"
+  }
+}

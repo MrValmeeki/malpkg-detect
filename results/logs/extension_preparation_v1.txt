@@ -1,0 +1,12 @@
+Grouped npm: 627 records
+Grouped pypi: 3612 records
+Traceback (most recent call last):
+  File "/home/atharv/malpkg-detect/eval/prepare_extension.py", line 234, in <module>
+    main()
+  File "/home/atharv/malpkg-detect/eval/prepare_extension.py", line 208, in main
+    save(frame, 'pypi:' + target, seed, component)
+  File "/home/atharv/malpkg-detect/eval/prepare_extension.py", line 164, in save
+    validate(frame, target_component)
+  File "/home/atharv/malpkg-detect/eval/prepare_extension.py", line 65, in validate
+    raise ValueError('Partition lacks both classes: ' + partition)
+ValueError: Partition lacks both classes: validation

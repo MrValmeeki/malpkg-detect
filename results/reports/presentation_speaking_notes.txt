@@ -1,0 +1,95 @@
+PRESENTATION SPEAKING NOTES — 10 SLIDES
+Based on the expanded study completed on 11 November 2026.
+Use these as talking points; you do not need to read every table entry aloud.
+
+SLIDE 1 — TITLE AND RESEARCH QUESTION
+Good morning. Our project studies malicious-package detection in PyPI, the Python
+package ecosystem, and npm, the JavaScript package ecosystem. Our main question
+is whether a detector can adapt to emerging threats using fewer newly labeled
+examples. We have implemented the data pipeline, retrospective active-learning
+experiments, and a local detection application. I will explain our progress,
+results, and the limitations that still need further research.
+
+SLIDE 2 — PROBLEM, OBJECTIVES, AND PROGRESS
+Developers depend on external software packages, so malicious packages can become
+a software supply-chain risk. New threats appear over time, while expert labeling
+takes effort. Our objectives were to inspect packages without executing them,
+prepare reliable evaluation data, compare ways of selecting examples for labeling,
+and build a working prototype. These implementation stages are complete, although
+independent scientific validation is still ongoing.
+
+SLIDE 3 — DATASET AND PREPROCESSING
+We began with 2,530 malicious PyPI records and 134 presumed-benign controls.
+We later acquired another 1,575 archive records across PyPI and npm, including
+historical controls. Of those new records, 943 met the preprocessing eligibility
+rules. We checked integrity hashes, readable-code coverage, duplicates, and package
+identities. Presumed benign means we have supporting evidence, but not a guarantee
+that every control is clean.
+
+SLIDE 4 — SYSTEM ARCHITECTURE
+The system reads selected archive contents under resource limits without running
+package code. It converts code into short sequences of five tokens and hashes
+them into numerical features. IDF weighting reduces the influence of common
+features and is fitted only on training data. A logistic classifier produces a
+score. The application flags the package for review, produces no flag, or abstains
+when there is insufficient usable code. No flag does not mean guaranteed safety.
+
+SLIDE 5 — MODELS AND ACTIVE-LEARNING STRATEGIES
+Our main classifier uses logistic loss and stochastic gradient descent. We also
+included Naive Bayes as a baseline. We compared random selection, uncertainty
+selection, diversity selection, and a hybrid. The idea is to choose which examples
+to label next rather than label everything. We evaluated added-label budgets from
+zero to 50, in steps of five, alongside a frozen model and an all-pool reference.
+
+SLIDE 6 — EXPERIMENTAL DESIGN AND LEAKAGE CONTROLS
+For PyPI, we evaluated seven externally source-reported campaigns with five seeds
+each, using historical and later-period partitions. npm used five separate grouped
+scenarios; we do not claim verified npm campaign adaptation. We kept evaluation
+sets fixed and prevented forbidden package-identity overlap. The study contains
+40 scenarios, 1,880 evaluation configurations, and 8,000 simulated query events.
+Those events are not 8,000 unique packages manually labeled by us.
+
+SLIDE 7 — PYPI RESULTS
+At 50 added labels, diversity achieved mean target-campaign recall of 99.30%,
+compared with 75.96% for random selection. Its false-positive rate was 4.13%.
+The important distinction is that 99.30% is recall on the target campaigns, not
+accuracy across all packages. Diversity's overall malicious recall was 81.18%.
+The result supports diversity in this particular experimental setting, not a
+universal claim that it is always the best strategy.
+
+SLIDE 8 — NPM RESULTS
+The npm results showed a different ordering. Random selection reached 68.42%
+malicious recall, compared with 64.17% for the frozen baseline. However, the
+false-positive rate increased from 6.90% to 10.65%. Naive Bayes was also competitive.
+This shows why we must consider false alarms as well as recall. The best querying
+strategy can depend on the dataset and evaluation conditions.
+
+SLIDE 9 — APPLICATION, TESTING, AND DELIVERABLES
+We built desktop and command-line interfaces with a PyPI/npm selector, archive
+scanning, coverage information, and JSON export. The application abstains on
+incomplete or unusable observations. The latest recorded validation passed all
+71 automated tests, including experiment accounting, artifact integrity, and
+desktop workflow checks. We also produced reproducible scripts, learning curves,
+research reports, and an extended paper draft. These tests verify implementation,
+but do not independently prove every dataset label.
+
+SLIDE 10 — LIMITATIONS, NEXT STEPS, AND CONCLUSION
+Controls remain presumed benign, campaign labels are source-reported, and
+historical availability still involves assumptions. Negative evaluation sets are
+small: 54 controls per PyPI scenario and 31–32 per npm scenario. We therefore cannot
+claim a low deployment false-positive rate. Next steps are independent label
+review, broader controls, stronger historical evidence, and future-data evaluation.
+Our implementation and retrospective experiments are complete; stronger scientific
+validation remains ongoing. Thank you. I am happy to take questions.
+
+QUICK REMINDERS
+- Recall: how many malicious evaluation examples were detected.
+- False-positive rate: how many presumed-benign evaluation examples were flagged.
+- Abstention: the system declines to decide because observation is insufficient.
+- Never say "99.30% accuracy," "all controls are clean," or "production-ready."
+- Do not claim a measured percentage of labeling effort saved; that is not established.
+
+FACT CHECK SOURCES
+results/extension_report_v1/REPORT.md
+results/extension_report_v1/final_comparison.csv
+results/logs/extension_validation_v1.txt

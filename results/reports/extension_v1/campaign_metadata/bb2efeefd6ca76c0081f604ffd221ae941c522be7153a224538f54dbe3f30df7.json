@@ -1,0 +1,19 @@
+{
+    "name": "2024-12-genz-translator",
+    "ecosystem": "pypi",
+    "category": "malicious",
+    "abuse_categories": [
+        "override_install",
+        "revshell"
+    ],
+    "packages": [
+        "genz-translator"
+    ],
+    "created_at": "2024-12-03",
+    "ioc": [
+        "covenant.thinkgreencorp.net",
+        "servers.genzrulez.com"
+    ],
+    "references": [],
+    "description": "Installing the package installs a reverse shell. As the mentioned domain doesn't seem to exist, it may be a test designed for an internal usage"
+}

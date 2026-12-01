@@ -1,0 +1,37 @@
+{
+    "name": "2024-10-fake-usreagent",
+    "ecosystem": "pypi",
+    "category": "malicious",
+    "abuse_categories": [
+        "action-hidden-in-lib-usage",
+        "clipboard_stealing",
+        "clones_real_package",
+        "files_exfiltration",
+        "infostealer",
+        "obfuscation"
+    ],
+    "packages": [
+        "agent-user-generate",
+        "crypto-format-checking",
+        "crypto-regex-checker",
+        "crypto-regex-gener",
+        "fake-usreagent",
+        "gen-user-random-agent",
+        "sol-regex-gener",
+        "ua-agent-generator",
+        "user-gen-agent-random",
+        "user-rand-agnt-user",
+        "user-random-agent-user",
+        "useregent-generator"
+    ],
+    "created_at": "2024-10-07",
+    "ioc": [
+        "ethscanold.com",
+        "https://ethscanold.com/ex_ewq1/2e.exe",
+        "https://ethscanold.com/ex_ewq1/cdr2.exe",
+        "https://ethscanold.com/r.php",
+        "crypto-api.net"
+    ],
+    "references": [],
+    "description": "Inside the library there is a part running code hidden in the attached image, which then exfiltrate user-provided data, downloads and install next stage code, exfiltrate TXT files and finally installs infostealers - Lumma and a custom one. Arround L110"
+}

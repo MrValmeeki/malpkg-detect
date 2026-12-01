@@ -1,0 +1,20 @@
+{
+    "name": "2025-11-BLACK-ZER-0",
+    "ecosystem": "pypi",
+    "category": "highly_suspicious",
+    "abuse_categories": [
+        "obfuscation"
+    ],
+    "packages": [
+        "fire-eye-bcs",
+        "fire-eye-main",
+        "fireeye-bcs",
+        "fireeye-main",
+        "para-m-scope",
+        "robust-black-zer-0"
+    ],
+    "created_at": "2025-11-18",
+    "ioc": [],
+    "references": [],
+    "description": "Obfuscated scripts hiding hacking tools"
+}

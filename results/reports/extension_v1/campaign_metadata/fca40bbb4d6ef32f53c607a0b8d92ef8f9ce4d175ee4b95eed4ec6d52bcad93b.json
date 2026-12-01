@@ -1,0 +1,11 @@
+{
+    "name": "sendtowev",
+    "ecosystem": "pypi",
+    "campaign": "2024-09-cstealer",
+    "affected_versions": [
+        "0.1",
+        "0.2",
+        "0.3",
+        "0.4"
+    ]
+}

@@ -1,0 +1,11 @@
+ecosystem,label,stratum,eligible,records
+npm,0,current_registry_search_challenge,False,182
+npm,0,current_registry_search_challenge,True,225
+npm,1,compromised_lib,False,43
+npm,1,compromised_lib,True,4
+npm,1,malicious_intent,False,24
+npm,1,malicious_intent,True,149
+pypi,0,current_popularity_challenge,False,318
+pypi,0,current_popularity_challenge,True,287
+pypi,0,independent_2023_random_benchmark_control,False,65
+pypi,0,independent_2023_random_benchmark_control,True,278

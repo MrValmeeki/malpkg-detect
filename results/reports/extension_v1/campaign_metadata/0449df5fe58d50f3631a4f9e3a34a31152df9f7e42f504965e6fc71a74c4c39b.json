@@ -1,0 +1,28 @@
+{
+    "name": "2025-08-aws-enumerate",
+    "ecosystem": "pypi",
+    "category": "malicious",
+    "abuse_categories": [
+        "action-hidden-in-lib-usage",
+        "exfiltration_credentials",
+        "exfiltration_generic"
+    ],
+    "packages": [
+        "amazon-boto",
+        "aws-enumerate",
+        "aws-enumerateiam",
+        "enumeratiam",
+        "iamenumer",
+        "iamenumerat",
+        "iamenumerate"
+    ],
+    "created_at": "2025-08-12",
+    "ioc": [
+        "https://api.aliyun-sdk-requests.xyz/aws",
+        "api.aliyun-sdk-requests.xyz",
+        "aliyun-sdk-requests.xyz",
+        "https://github.com/kohlersbtuh15/accesskey_tools"
+    ],
+    "references": [],
+    "description": "Before creating the boto3 client, package exfiltrates user's credentials. Packages from the campaign are used as dependency in a GitHub project promising automating cloud enumeration "
+}

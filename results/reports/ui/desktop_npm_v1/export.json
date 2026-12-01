@@ -1,0 +1,24 @@
+{
+  "ecosystem": "npm",
+  "archive_sha256": "1aac5b71e266f999bb8d3995f98e93af19f62ab24c68fd8f26fcb9e4561745b2",
+  "utc": "2026-11-11T13:14:15.244763+00:00",
+  "decision": "flag_for_review",
+  "model_score": 0.4109460883861196,
+  "threshold": 0.31265193669847313,
+  "archive_status": "ok",
+  "selected_text_complete": true,
+  "view_coverage": {
+    "chars": 72,
+    "chars_used": 72,
+    "tokens_used": 7,
+    "chars_truncated": false,
+    "tokens_truncated": false,
+    "shingle_count": 3
+  },
+  "static_cues": {},
+  "no_execution": true,
+  "no_extraction": true,
+  "scope": "Research model; presumed controls; uncalibrated score; no safety verification",
+  "model_sha256": "18b0bb2a260108cbaae89e0b085b750b6f94c9b0f16aafd40bdef043845b03dd",
+  "reason": "Static lexical model output; lifecycle scripts were never run"
+}

@@ -1,0 +1,11 @@
+{
+    "name": "2023-12-kitty",
+    "ecosystem": "pypi",
+    "category": "probably_pentest",
+    "packages": [
+        "hlokty"
+    ],
+    "created_at": "2024-08-09",
+    "ioc": [],
+    "references": []
+}

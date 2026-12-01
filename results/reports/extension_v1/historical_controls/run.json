@@ -1,0 +1,16 @@
+{
+  "status": "complete",
+  "source_commit": "f01e5116537dc44277bcc5f1283125c030f6c1ab",
+  "publication_url": "https://www.chainguard.dev/unchained/taming-bad-python-packages-assessing-python-malware-detectors-with-a-benchmark-dataset",
+  "independent_publication_date": "2023-08-23",
+  "historical_hash_identity_unverified": true,
+  "acquired": 343,
+  "utc": "2026-11-11T12:57:12.857846+00:00",
+  "code_sha256": "38ad336f383385f1d631f0f8ea6a851ef782864bc0062b3ee2b8866a7a656949",
+  "output_sha256": {
+    "inventory.csv": "1cd5582f79bbe5efa4290fdde6a416f28a64212c60d0af7dd91c25ea7c440865",
+    "candidates.json": "2a79a2ecefa4ff54236d61cb04daf2950fbbcd44e308e654718eaf93355972fa",
+    "attempts.csv": "ccbd8be87e21675b1a3a95f038830baeed9d0bc4495b157bce06142f6a772720",
+    "source_random_controls.csv": "c1aa4bdc0f659947f511cb3c62284ad64f85108ca8adc605c6b547ab13c56c7d"
+  }
+}

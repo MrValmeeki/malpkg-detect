@@ -1,0 +1,72 @@
+{
+  "status": "complete",
+  "utc": "2026-11-05T08:52:39.522215+00:00",
+  "command": [
+    "/home/atharv/malpkg-detect/.venv/bin/python",
+    "extract/review_groups.py",
+    "--output",
+    "reports/preprocessing/group_review_v2"
+  ],
+  "python": "3.10.12 (main, Aug 31 2026, 10:18:17) [GCC 11.4.0]",
+  "pandas": "2.3.3",
+  "input_sha256": {
+    "reports/preprocessing/static_v3_final/run.json": "49f6b7d4b9a01cb4f795cccc6f2399ac2759456eba0d8db51a3ceb0ea30451d5",
+    "reports/preprocessing/static_v3_final/coverage.csv": "9ad36d623c97ab269986cae109f37b2a2cc5280d3fe235214ba9cf1d34c4ec60",
+    "reports/preprocessing/static_v3_final/members.csv": "6207c2d241e1a1877779e0dd4ddf03402b7d8c2d6155482a1348b7fc552796c1",
+    "reports/preprocessing/static_v3_final/content_duplicate_groups.csv": "e35a2010401304729f2ac822501b113871d31798eeb782d29f9da78eafa02e8e",
+    "data/clusters.csv": "ef73c51f4312634ec30895eec1f97414ecd26c4f8a29884a18a8fbfb1f4e54c9"
+  },
+  "code_sha256": "42f73d6101bfa50ab4b275e9d38a0efb24365dde9ad25b439b2c7550531983ae",
+  "seed": null,
+  "rules": {
+    "identity": [
+      "normalized_package"
+    ],
+    "identity_source": [
+      "normalized_package",
+      "source_content_sha256"
+    ],
+    "identity_source_python_diagnostic": [
+      "normalized_package",
+      "source_content_sha256",
+      "python_content_sha256"
+    ],
+    "identity_source_c70": [
+      "normalized_package",
+      "source_content_sha256",
+      "c70"
+    ],
+    "identity_source_c80": [
+      "normalized_package",
+      "source_content_sha256",
+      "c80"
+    ],
+    "identity_source_c90": [
+      "normalized_package",
+      "source_content_sha256",
+      "c90"
+    ],
+    "identity_source_c95": [
+      "normalized_package",
+      "source_content_sha256",
+      "c95"
+    ]
+  },
+  "grouping_scope": "all records first, then cohort restriction",
+  "fingerprint_edge_policy": "complete ok positive source/python text only",
+  "similarity_policy": "existing malicious-only cluster labels; no similarities recomputed",
+  "output_sha256": {
+    "duplicate_review.csv": "c9fc7dd604015a77a924cd706f89d810e0512656b91649ac321376b81d8a2d38",
+    "package_cluster_fragmentation.csv": "de1e3bfd19890c4881e81836c7bbf9ed0e58d1073de1209b8e9cd3e1d8b51b4e",
+    "cross_class_shared_files.csv": "d22ef22cc40e63990f274e65cc37471111a03d2da7854bc66bda58dda8875e02",
+    "group_sensitivity.csv": "a86c640ca8293eeff372fc1895b595db6d540dbb9add777b7462324d57ee1882",
+    "candidate_assignments.csv": "09fc7a2e922eaa68cde5810719fd5f112d680ed8c00051e7f9276590ca8a8d15",
+    "candidate_group_details.csv": "216aa58ce68a27a03c61cc0479fb84262aee577acd9dfcbd759858ab68db9dc6",
+    "discovery_cutoff_diagnostics.csv": "044f9d98aae15e5159e446668531085545d15e76946ea6fd9bf7bb6ad9fef63b",
+    "record_review_index.csv": "d4cce1ed0c19af6a3638440942347ab636c3f6c2d1dfa07471999705192583dc",
+    "coverage_decisions.csv": "906df4a7b065a71ee4140223aa6b260b4bfd0631cb5d4c92552dede9fae17dc4"
+  },
+  "no_archive_reads": true,
+  "no_training": true,
+  "no_final_splits": true
+}

@@ -1,0 +1,42 @@
+{
+    "schema_version": "1.7.4",
+    "id": "pypi/2025-09-consolecolornew/consolergbcolor",
+    "published": "2025-09-15T21:10:55.162747+00:00",
+    "modified": "2025-09-15T21:10:55.162836+00:00",
+    "summary": "Malicious code in consolergbcolor (PyPI)",
+    "details": "If used, the code attempts to take a photo using the computer's camera and exfiltrates it\n\n\n---\n\nCategory: MALICIOUS - The campaign has clearly malicious intent, like infostealers.\n\n\nCampaign: 2025-09-consolecolornew\n\n\nReasons (based on the campaign):\n\n\n - exfiltration-generic\n\n\n - action-hidden-in-lib-usage\n\n\n - other\n\n",
+    "affected": [
+        {
+            "package": {
+                "name": "consolergbcolor",
+                "ecosystem": "PyPI"
+            },
+            "versions": [
+                "0.0.1"
+            ]
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://bad-packages.kam193.eu/pypi/package/consolergbcolor"
+        }
+    ],
+    "credits": [
+        {
+            "name": "Kamil Ma\u0144kowski (kam193)",
+            "contact": [
+                "https://github.com/kam193",
+                "https://bad-packages.kam193.eu/"
+            ],
+            "type": "REPORTER"
+        }
+    ],
+    "database_specific": {
+        "iocs": {
+            "urls": [
+                "https://pastebin.com/raw/qpfHsfvR"
+            ]
+        }
+    }
+}

@@ -1,0 +1,12 @@
+{
+    "name": "spider-ai",
+    "ecosystem": "pypi",
+    "campaign": "2024-09-spider-ai",
+    "affected_versions": [
+        "0.1",
+        "0.3",
+        "0.4",
+        "1.0",
+        "1.1"
+    ]
+}

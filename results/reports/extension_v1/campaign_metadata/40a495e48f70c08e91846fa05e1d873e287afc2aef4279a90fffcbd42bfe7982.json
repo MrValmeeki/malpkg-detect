@@ -1,0 +1,24 @@
+{
+    "name": "2026-07-kimichat",
+    "ecosystem": "pypi",
+    "category": "malicious",
+    "abuse_categories": [
+        "cryptominer"
+    ],
+    "packages": [
+        "animated-octo-spoon",
+        "automatic-octo-invention",
+        "fluffy-octo-broccoli",
+        "kimichat",
+        "kimitalk",
+        "nemopush",
+        "reimagined-broccoli",
+        "vantrala"
+    ],
+    "created_at": "2026-07-20",
+    "ioc": [],
+    "references": [
+        "https://github.com/newbroughblueogwin/automatic-octo-invention"
+    ],
+    "description": "In this campaign, packages use names similar to popular services (e.g. Kimi AI) to deploy cryptominer. "
+}

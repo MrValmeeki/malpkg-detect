@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Scan a package release before your package manager installs it. See cli/safe_scan.py.
+set -euo pipefail
+project_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+exec "$project_dir/.venv/bin/python" -B "$project_dir/cli/safe_scan.py" "$@"

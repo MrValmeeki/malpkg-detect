@@ -1,0 +1,21 @@
+{
+    "name": "2024-10-devilninja",
+    "ecosystem": "pypi",
+    "category": "highly_suspicious",
+    "abuse_categories": [
+        "obfuscation"
+    ],
+    "packages": [
+        "base4",
+        "devdec",
+        "devilfree",
+        "devilpy",
+        "leveup",
+        "nasrpy",
+        "sxz"
+    ],
+    "created_at": "2024-11-05",
+    "ioc": [],
+    "references": [],
+    "description": "Highly obfuscated packages, containing an encoded zip file with executables. Behaviour unknown."
+}

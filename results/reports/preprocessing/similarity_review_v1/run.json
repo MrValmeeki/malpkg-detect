@@ -1,0 +1,48 @@
+{
+  "status": "complete",
+  "command": [
+    "/home/atharv/malpkg-detect/.venv/bin/python",
+    "extract/review_similarity.py",
+    "--output",
+    "reports/preprocessing/similarity_review_v1"
+  ],
+  "seed": null,
+  "utc_started": "2026-11-11T11:12:18.419742+00:00",
+  "input_and_code_sha256": {
+    "reports/preprocessing/group_review_v2/run.json": "c205cfb52b08c625cfc981d3536cadf9aa1f5562b2b6bbf9234f67d71a5abcad",
+    "reports/preprocessing/group_review_v2/record_review_index.csv": "d4cce1ed0c19af6a3638440942347ab636c3f6c2d1dfa07471999705192583dc",
+    "reports/preprocessing/static_v3_final/run.json": "49f6b7d4b9a01cb4f795cccc6f2399ac2759456eba0d8db51a3ceb0ea30451d5",
+    "extract/review_similarity.py": "5c95c3937731f84a9c06105ea07be8231650d50557388b630ace4e13c4a8eccb",
+    "extract/inspect_source.py": "6d3d0ae5db17e133955a86c1bf133cc8d424ebe764f9eb3a6462342cda13b845",
+    "extract/review_sources.py": "0cbbbb5ec2ea9bd7e3f08b11c33a0b3fc0ac0209ebaa457034469a137cedeeb6",
+    "extract/bounded_reader.py": "6536e9bd224f582ff593c1d318377732a639ea17a22720fa388a6195b65ee5c6"
+  },
+  "python": "3.10.12 (main, Aug 31 2026, 10:18:17) [GCC 11.4.0]",
+  "numpy": "2.2.6",
+  "pandas": "2.3.3",
+  "thresholds": [
+    0.5,
+    0.8,
+    0.95
+  ],
+  "block_size": 32,
+  "chars_per_view": 100000,
+  "tokens_per_view": 10000,
+  "shingle_width": 5,
+  "graph_policy": "complete archive selected text; untruncated nonempty view only",
+  "no_training": true,
+  "no_campaign_labels": true,
+  "records": 2664,
+  "archive_hashes_unchanged": true,
+  "output_sha256": {
+    "python_edges.csv": "ce078f72b97d9284ee3906fc9be7c94cf171b1de5560211b1d2cf7c4d04a6a47",
+    "bridges.csv": "4be0b0e43c05733e928ca30229634586cdb611348d85b410873f21c18bc5ef1f",
+    "mixed_edges.csv": "3d6d5e4ae53db415a55dfa738ffa5a0454c71477ab2311571471282b12fad449",
+    "archive_coverage.csv": "31758812e6419beb31eb5b37c5092fb2f1f0df44acbbc2a7bbef6ac840d86187",
+    "python_without_setup_edges.csv": "051f4b6d26649b6c5155ede6029b6f1e3f5975f7983aeeda189a4332451953b7",
+    "signatures.jsonl.gz": "623001247a9d0a72c4e0df8676c365bc43c5761fa9d1d4688f134acca0c55b72",
+    "components.csv": "633778a2a202552d44238d7437c746b3e99b1da3d2bbcd438f250df35062ad1a",
+    "view_coverage.csv": "d259f9eb74f549604337a9c82274b535a09176a09e089d4681008d13b7f3921c"
+  },
+  "utc_finished": "2026-11-11T11:16:20.381007+00:00"
+}

@@ -1,0 +1,12 @@
+{
+  "status": "complete",
+  "utc": "2026-11-11T13:14:12.445924+00:00",
+  "source_run_sha256": "937aac6dd4e1fe83a81e3c9c61365e955f6ddd25d2478f08aa72f9dec65606fc",
+  "code_sha256": "fb0af29f5f4bbae9efda1daaf305a679df87a795904f314e0689bf5f3768483b",
+  "output_sha256": {
+    "pypi_model.npz": "bca1791990ea6d19603f9b4b06375ed5bd8107aef9281979d88f112b98a303c4",
+    "npm_model.json": "e0e78f86861847492745fa259f6d501973eb33f0b13b08e9326fa41b59c2ffe1",
+    "npm_model.npz": "18b0bb2a260108cbaae89e0b085b750b6f94c9b0f16aafd40bdef043845b03dd",
+    "pypi_model.json": "43e5bf56baa299ebe05b97b67e8f67258f50916b08eabe8cc71d74ec81bbf2ae"
+  }
+}

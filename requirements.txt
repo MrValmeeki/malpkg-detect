@@ -1,0 +1,18 @@
+# Direct dependencies actually imported by this repository, pinned to the versions
+# installed in the project .venv (Python 3.10). Transitive packages are resolved by pip.
+# Replaces an earlier system-wide freeze that listed unrelated packages (ROS 2, CUDA)
+# which were never installed in .venv. The desktop UI also needs the OS python3-tk package.
+numpy==2.2.6
+pandas==2.3.3
+scipy==1.15.3
+scikit-learn==1.7.2
+matplotlib==3.10.9
+requests==2.34.2
+packaging==26.3
+threadpoolctl==3.7.0
+tqdm==4.70.1
+
+# Only for executing notebooks/01_dataset_audit.ipynb
+notebook==7.6.3
+nbconvert==7.17.2
+ipykernel==7.3.0

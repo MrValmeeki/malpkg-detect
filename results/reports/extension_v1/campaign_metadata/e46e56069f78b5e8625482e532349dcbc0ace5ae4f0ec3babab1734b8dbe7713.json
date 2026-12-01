@@ -1,0 +1,42 @@
+{
+    "schema_version": "1.7.4",
+    "id": "pypi/2025-07-logghelper/logghelper",
+    "published": "2025-07-16T19:30:11.679235+00:00",
+    "modified": "2025-07-16T19:30:11.679248+00:00",
+    "summary": "Malicious code in logghelper (PyPI)",
+    "details": "Code attempts to download and run malware, as well as keeps ability to execute files sent via Telegram C2 channel\n\n\n---\n\nCategory: MALICIOUS - The campaign has clearly malicious intent, like infostealers.\n\n\nCampaign: 2025-07-logghelper\n\n\nReasons (based on the campaign):\n\n\n - malware\n\n\n - infostealer\n\n\n - The package contains code to exfiltrate basic data from the system, like IP or username. It has a limited risk.\n\n",
+    "affected": [
+        {
+            "package": {
+                "name": "logghelper",
+                "ecosystem": "PyPI"
+            },
+            "versions": [
+                "1.0.0"
+            ]
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://bad-packages.kam193.eu/pypi/package/logghelper"
+        }
+    ],
+    "credits": [
+        {
+            "name": "Kamil Ma\u0144kowski (kam193)",
+            "contact": [
+                "https://github.com/kam193",
+                "https://bad-packages.kam193.eu/"
+            ],
+            "type": "ANALYST"
+        }
+    ],
+    "database_specific": {
+        "iocs": {
+            "urls": [
+                "http://89.23.97.112:8080/Python.exe"
+            ]
+        }
+    }
+}

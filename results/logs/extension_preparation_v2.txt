@@ -1,0 +1,51 @@
+Grouped npm: 627 records
+Grouped pypi: 3612 records
+                         campaign_id  records  identity_units first_effective_date  selected
+2024-08-embeds-RealtekHDAudioManager       43              39           2024-10-14      True
+      2024-08-lab-artifacts-revshell       35              18           2024-08-21      True
+ 2024-09-bondonioanderas-cryptominer        6               6           2024-09-23      True
+              2025-01-mlc-ai-nightly        5               4           2025-01-21      True
+              2025-05-veriftest1asdl        7               7           2025-05-08      True
+             2026-03-roboat-addition        8               7           2026-03-31      True
+        2026-05-eth-security-auditor       10               7           2026-06-16      True
+                               experiment  seed  partition  records  positives  negatives  target_records
+pypi:2024-08-embeds-RealtekHDAudioManager     0 evaluation      437        383         54              17
+pypi:2024-08-embeds-RealtekHDAudioManager     1 evaluation      379        325         54              19
+pypi:2024-08-embeds-RealtekHDAudioManager     2 evaluation      370        316         54              16
+pypi:2024-08-embeds-RealtekHDAudioManager     3 evaluation      370        316         54              16
+pypi:2024-08-embeds-RealtekHDAudioManager     4 evaluation      390        336         54              16
+      pypi:2024-08-lab-artifacts-revshell     0 evaluation      445        391         54              20
+      pypi:2024-08-lab-artifacts-revshell     1 evaluation      454        400         54              13
+      pypi:2024-08-lab-artifacts-revshell     2 evaluation      389        335         54               9
+      pypi:2024-08-lab-artifacts-revshell     3 evaluation      444        390         54              11
+      pypi:2024-08-lab-artifacts-revshell     4 evaluation      337        283         54              11
+ pypi:2024-09-bondonioanderas-cryptominer     0 evaluation      511        457         54               3
+ pypi:2024-09-bondonioanderas-cryptominer     1 evaluation      373        319         54               3
+ pypi:2024-09-bondonioanderas-cryptominer     2 evaluation      346        292         54               3
+ pypi:2024-09-bondonioanderas-cryptominer     3 evaluation      383        329         54               3
+ pypi:2024-09-bondonioanderas-cryptominer     4 evaluation      325        271         54               3
+              pypi:2025-01-mlc-ai-nightly     0 evaluation      496        442         54               2
+              pypi:2025-01-mlc-ai-nightly     1 evaluation      396        342         54               2
+              pypi:2025-01-mlc-ai-nightly     2 evaluation      363        309         54               3
+              pypi:2025-01-mlc-ai-nightly     3 evaluation      425        371         54               2
+              pypi:2025-01-mlc-ai-nightly     4 evaluation      310        256         54               2
+              pypi:2025-05-veriftest1asdl     0 evaluation      527        473         54               3
+              pypi:2025-05-veriftest1asdl     1 evaluation      446        392         54               3
+              pypi:2025-05-veriftest1asdl     2 evaluation      354        300         54               3
+              pypi:2025-05-veriftest1asdl     3 evaluation      376        322         54               3
+              pypi:2025-05-veriftest1asdl     4 evaluation      297        243         54               3
+             pypi:2026-03-roboat-addition     0 evaluation      519        465         54               3
+             pypi:2026-03-roboat-addition     1 evaluation      401        347         54               4
+             pypi:2026-03-roboat-addition     2 evaluation      354        300         54               4
+             pypi:2026-03-roboat-addition     3 evaluation      391        337         54               4
+             pypi:2026-03-roboat-addition     4 evaluation      299        245         54               4
+        pypi:2026-05-eth-security-auditor     0 evaluation      525        471         54               4
+        pypi:2026-05-eth-security-auditor     1 evaluation      399        345         54               4
+        pypi:2026-05-eth-security-auditor     2 evaluation      352        298         54               4
+        pypi:2026-05-eth-security-auditor     3 evaluation      389        335         54               4
+        pypi:2026-05-eth-security-auditor     4 evaluation      305        251         54               3
+          npm:group_heldout_pool_updating     0 evaluation       60         28         32              28
+          npm:group_heldout_pool_updating     1 evaluation       81         50         31              50
+          npm:group_heldout_pool_updating     2 evaluation       63         31         32              31
+          npm:group_heldout_pool_updating     3 evaluation       59         27         32              27
+          npm:group_heldout_pool_updating     4 evaluation       60         28         32              28

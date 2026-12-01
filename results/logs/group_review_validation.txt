@@ -1,0 +1,40 @@
+Command: ['/home/atharv/malpkg-detect/.venv/bin/python', '-B', '-m', 'unittest', 'discover', '-s', 'tests', '-v']
+Exit status: 0
+
+test_archive_and_expansion_limits (test_bounded_reader.ReaderTests) ... ok
+test_concatenated_tar_members_are_not_silently_omitted (test_bounded_reader.ReaderTests) ... ok
+test_corrupt_tar_header_is_not_skipped_as_padding (test_bounded_reader.ReaderTests) ... ok
+test_corrupt_zip_member_does_not_produce_complete_fingerprint (test_bounded_reader.ReaderTests) ... ok
+test_decoding_counts_only_inserted_replacement_characters (test_bounded_reader.ReaderTests) ... ok
+test_file_and_total_text_limits (test_bounded_reader.ReaderTests) ... ok
+test_fingerprints_ignore_wrapper_and_order_but_preserve_multiplicity (test_bounded_reader.ReaderTests) ... ok
+test_magic_detection_and_truncated_gzip (test_bounded_reader.ReaderTests) ... ok
+test_member_and_directory_preflight_limits (test_bounded_reader.ReaderTests) ... ok
+test_no_text_and_unsupported_formats (test_bounded_reader.ReaderTests) ... ok
+test_password_protected_zip (test_bounded_reader.ReaderTests) ... ok
+test_tar_member_count_and_long_names (test_bounded_reader.ReaderTests) ... ok
+test_traversal_duplicate_and_special_members (test_bounded_reader.ReaderTests) ... ok
+test_worker_isolation_and_parent_timeout (test_bounded_reader.ReaderTests) ... ok
+test_zip_embedded_nul_is_not_silently_shortened (test_bounded_reader.ReaderTests) ... ok
+test_zip_symlink (test_bounded_reader.ReaderTests) ... ok
+test_zip_tar_parity_and_inert_payload (test_bounded_reader.ReaderTests) ... ok
+test_audit_checks_and_artifact_hashes (test_data_quality_audit.AuditRegressionTests) ... ok
+test_existing_outputs_are_protected (test_data_quality_audit.AuditRegressionTests) ... ok
+test_monthly_index_alignment (test_data_quality_audit.AuditRegressionTests) ... ok
+test_notebook_outputs_and_totals (test_data_quality_audit.AuditRegressionTests) ... ok
+test_raw_archive_integrity (test_data_quality_audit.AuditRegressionTests) ... ok
+test_distinct_key_names_are_namespaced (test_review_groups.GroupingTests) ... ok
+test_excluded_bridge_preserves_full_corpus_constraints (test_review_groups.GroupingTests) ... ok
+test_literal_identification_requires_exact_hash (test_review_groups.GroupingTests) ... ok
+test_missing_labels_do_not_merge_unknown_records (test_review_groups.GroupingTests) ... ok
+test_partial_empty_and_failed_fingerprints_do_not_create_edges (test_review_groups.GroupingTests) ... ok
+test_review_input_and_output_integrity (test_review_groups.GroupingTests) ... ok
+test_saved_groups_preserve_identity_and_cohort_constraints (test_review_groups.GroupingTests) ... ok
+test_transitive_identity_and_content_constraints (test_review_groups.GroupingTests) ... ok
+test_coverage_hashes_and_fingerprints (test_static_pipeline_outputs.PipelineOutputTests) ... ok
+test_driver_refuses_existing_output (test_static_pipeline_outputs.PipelineOutputTests) ... ok
+
+----------------------------------------------------------------------
+Ran 32 tests in 3.300s
+
+OK

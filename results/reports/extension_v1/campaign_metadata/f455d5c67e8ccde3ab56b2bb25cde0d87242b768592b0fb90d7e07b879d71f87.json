@@ -1,0 +1,20 @@
+{
+    "name": "2023-11-update-information-endpoint",
+    "ecosystem": "pypi",
+    "category": "malicious",
+    "abuse_categories": [
+        "obfuscation",
+        "override_install",
+        "typosquatting"
+    ],
+    "packages": [
+        "httprequesthub",
+        "libproxy",
+        "libsock",
+        "libsocks5",
+        "pyhttpproxifier"
+    ],
+    "created_at": "2024-08-09",
+    "ioc": [],
+    "references": []
+}

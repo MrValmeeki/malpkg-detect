@@ -1,0 +1,5 @@
+dataset,rows,exact_duplicate_rows,rows_with_any_missing_value,missing_cells_total,duplicate_package_version_pairs
+malicious_inventory,2530,0,259,259,10.0
+clusters,2458,0,255,255,10.0
+readability,2530,0,44,132,
+benign_inventory,134,0,0,0,0.0

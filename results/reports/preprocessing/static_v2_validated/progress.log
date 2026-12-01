@@ -1,0 +1,38 @@
+Command: ["/home/atharv/malpkg-detect/.venv/bin/python", "extract/preprocess_static.py", "--output", "reports/preprocessing/static_v2_validated"]
+Started UTC: 2026-11-05T04:32:12.129894+00:00
+Processed 100/2664 archives
+Processed 200/2664 archives
+Processed 300/2664 archives
+Processed 400/2664 archives
+Processed 500/2664 archives
+Processed 600/2664 archives
+Processed 700/2664 archives
+Processed 800/2664 archives
+Processed 900/2664 archives
+Processed 1000/2664 archives
+Processed 1100/2664 archives
+Processed 1200/2664 archives
+Processed 1300/2664 archives
+Processed 1400/2664 archives
+Processed 1500/2664 archives
+Processed 1600/2664 archives
+Processed 1700/2664 archives
+Processed 1800/2664 archives
+Processed 1900/2664 archives
+Processed 2000/2664 archives
+Processed 2100/2664 archives
+Processed 2200/2664 archives
+Processed 2300/2664 archives
+Processed 2400/2664 archives
+Processed 2500/2664 archives
+Processed 2600/2664 archives
+Processed 2664/2664 archives
+{
+  "status": "complete",
+  "rows": 2664,
+  "member_rows": 73303,
+  "status_counts": {
+    "ok": 2617,
+    "limit": 47
+  }
+}

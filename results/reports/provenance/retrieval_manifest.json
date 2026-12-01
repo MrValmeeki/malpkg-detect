@@ -1,0 +1,20 @@
+{
+  "recorded_utc": "2026-11-05T04:03:42.023066+00:00",
+  "revision": "6bb9b6307576c3a987f26ed301358dbab8216589",
+  "sources": [
+    {
+      "file": "datadog_README_6bb9b630.md",
+      "url": "https://raw.githubusercontent.com/DataDog/malicious-software-packages-dataset/6bb9b6307576c3a987f26ed301358dbab8216589/README.md",
+      "sha256": "a3dee525bf1068a09bf565788ad4f33f74e41db9140b87764bf70aba749bf1e7",
+      "retrieval_exit_code": 0
+    },
+    {
+      "file": "pypi_manifest_6bb9b630.json",
+      "url": "https://api.github.com/repos/DataDog/malicious-software-packages-dataset/contents/samples/pypi/manifest.json?ref=6bb9b6307576c3a987f26ed301358dbab8216589",
+      "sha256": "9fe6fd1181c68ecf0fad4c24f044fee28ad9910fc2b440912a4555c2398c9706",
+      "retrieval_exit_code": 0
+    }
+  ],
+  "manifest_accept_header": "application/vnd.github.raw+json",
+  "notes": "Raw manifest endpoint failed twice with curl exit 35; contents API succeeded. Initial sandbox README request failed with exit 6; approved retry succeeded."
+}

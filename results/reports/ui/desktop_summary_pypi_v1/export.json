@@ -1,0 +1,45 @@
+{
+  "archive_sha256": "821c030dc4636cf7c60ed87a0f2e926cd36a495123612bbbb9467ba6a663462d",
+  "utc": "2026-11-16T07:07:00.205146+00:00",
+  "archive_status": "ok",
+  "selected_text_complete": true,
+  "decision": "flag_for_review",
+  "model_score": 0.3863815915522102,
+  "threshold": 0.3411168961662727,
+  "reason": "Static model output only; neither result verifies package safety or behavior",
+  "scope": "Research pilot; presumed-negative labels; score is uncalibrated",
+  "view_coverage": {
+    "chars": 89,
+    "chars_used": 89,
+    "tokens_used": 11,
+    "chars_truncated": false,
+    "tokens_truncated": false,
+    "shingle_count": 7
+  },
+  "static_cues": {},
+  "no_execution": true,
+  "no_extraction": true,
+  "model_sha256": "bca1791990ea6d19603f9b4b06375ed5bd8107aef9281979d88f112b98a303c4",
+  "ecosystem": "pypi",
+  "package_name": "inert",
+  "package_version": null,
+  "package_identity": {
+    "package_name": "inert",
+    "package_version": null,
+    "identity_source": "archive_filename_estimate",
+    "identity_note": "Estimated from the filename; package identity is not independently verified.",
+    "metadata_status": "not_found_or_invalid"
+  },
+  "summary": {
+    "package_name": "inert",
+    "package_version": null,
+    "decision": "Flagged for review",
+    "maliciousness_score_percent": 38.64,
+    "review_threshold_percent": 34.11,
+    "score_note": "Uncalibrated model score, not a verified probability of maliciousness.",
+    "decision_explanation": "The model score (38.64%) is at or above the validation-selected review threshold (34.11%).",
+    "observed_indicators": [],
+    "evidence_note": "Static observations are review clues, not proof of malicious behavior or a causal explanation of the model score. They also occur in legitimate packages.",
+    "observation_note": "No additional review cues were recognized. A score-based flag is still possible; absence of these cues does not establish safety."
+  }
+}

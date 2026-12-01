@@ -1,0 +1,12 @@
+Command: .venv/bin/python -B -m unittest discover -s tests -v
+Date: 2026-11-05
+Exit status: 0
+
+test_audit_checks_and_artifact_hashes ... ok
+test_existing_outputs_are_protected ... ok
+test_monthly_index_alignment ... ok
+test_notebook_outputs_and_totals ... ok
+test_raw_archive_integrity ... ok
+
+Ran 5 tests in 2.921s
+OK

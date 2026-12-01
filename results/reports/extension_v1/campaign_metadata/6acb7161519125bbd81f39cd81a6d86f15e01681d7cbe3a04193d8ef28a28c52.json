@@ -1,0 +1,8 @@
+{
+    "name": "reqests-2",
+    "ecosystem": "pypi",
+    "campaign": "GENERIC-typosquatting-clone-pentest",
+    "affected_versions": [
+        "2.32.3"
+    ]
+}

@@ -1,0 +1,3 @@
+category,inventory_rows,cluster_rows,excluded_rows,excluded_fraction
+compromised_lib,28,14,14,0.5
+malicious_intent,2502,2444,58,0.023181454836131096

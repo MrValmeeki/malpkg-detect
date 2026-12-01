@@ -1,0 +1,42 @@
+{
+    "schema_version": "1.7.4",
+    "id": "pypi/2024-11-unzipxz/unzipxz",
+    "published": "2024-11-13T21:59:13Z",
+    "modified": "2024-11-13T21:59:13Z",
+    "summary": "Highly suspicious code in unzipxz (PyPI)",
+    "details": "\n\n\n---\n\nCategory: HIGHLY_SUSPICIOUS - Packages that are likely malicious, but due to the obfuscation level, lack of time or clear indicators it's hard to say what exactly they do; the highest risk of false positives.\n\n\nCampaign: 2024-11-unzipxz\n\n\nReasons (based on the campaign):\n\n",
+    "affected": [
+        {
+            "package": {
+                "name": "unzipxz",
+                "ecosystem": "PyPI"
+            },
+            "versions": [
+                "0.0.1"
+            ]
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://bad-packages.kam193.eu/pypi/package/unzipxz"
+        }
+    ],
+    "credits": [
+        {
+            "name": "Kamil Ma\u0144kowski (kam193)",
+            "contact": [
+                "https://github.com/kam193",
+                "https://bad-packages.kam193.eu/"
+            ],
+            "type": "ANALYST"
+        }
+    ],
+    "database_specific": {
+        "iocs": {
+            "urls": [
+                "https://discord.com/api/webhooks/1306243988478627911/Luq-4AG4LgS3zfqBLaxrcQywf-0l3mZlUODjFKZhAtgBLXtNM_4vkcS7GLOQi2GhRw0m"
+            ]
+        }
+    }
+}

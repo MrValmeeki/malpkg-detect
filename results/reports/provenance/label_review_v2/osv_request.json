@@ -1,0 +1,1746 @@
+{
+  "queries": [
+    {
+      "package": {
+        "name": "flagsmith-flag-engine",
+        "ecosystem": "PyPI"
+      },
+      "version": "3.3.2"
+    },
+    {
+      "package": {
+        "name": "flagsmith-flag-engine",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "trame-server",
+        "ecosystem": "PyPI"
+      },
+      "version": "3.0.3"
+    },
+    {
+      "package": {
+        "name": "trame-server",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "termcolor",
+        "ecosystem": "PyPI"
+      },
+      "version": "3.0.0"
+    },
+    {
+      "package": {
+        "name": "termcolor",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "hindsight-client",
+        "ecosystem": "PyPI"
+      },
+      "version": "0.7.0"
+    },
+    {
+      "package": {
+        "name": "hindsight-client",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "complexipy",
+        "ecosystem": "PyPI"
+      },
+      "version": "1.2.0"
+    },
+    {
+      "package": {
+        "name": "complexipy",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "alibabacloud-tea-util",
+        "ecosystem": "PyPI"
+      },
+      "version": "0.3.8"
+    },
+    {
+      "package": {
+        "name": "alibabacloud-tea-util",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "django-admin-inline-paginator",
+        "ecosystem": "PyPI"
+      },
+      "version": "0.4.0"
+    },
+    {
+      "package": {
+        "name": "django-admin-inline-paginator",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "configobj",
+        "ecosystem": "PyPI"
+      },
+      "version": "5.0.8"
+    },
+    {
+      "package": {
+        "name": "configobj",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "stream-zip",
+        "ecosystem": "PyPI"
+      },
+      "version": "0.0.61"
+    },
+    {
+      "package": {
+        "name": "stream-zip",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "pyinstaller-hooks-contrib",
+        "ecosystem": "PyPI"
+      },
+      "version": "2023.3"
+    },
+    {
+      "package": {
+        "name": "pyinstaller-hooks-contrib",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "pytest-random-order",
+        "ecosystem": "PyPI"
+      },
+      "version": "1.1.1"
+    },
+    {
+      "package": {
+        "name": "pytest-random-order",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "azure-monitor-opentelemetry",
+        "ecosystem": "PyPI"
+      },
+      "version": "1.8.1"
+    },
+    {
+      "package": {
+        "name": "azure-monitor-opentelemetry",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "py-spy",
+        "ecosystem": "PyPI"
+      },
+      "version": "0.4.1"
+    },
+    {
+      "package": {
+        "name": "py-spy",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "dep-logic",
+        "ecosystem": "PyPI"
+      },
+      "version": "0.0.4"
+    },
+    {
+      "package": {
+        "name": "dep-logic",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "vegafusion",
+        "ecosystem": "PyPI"
+      },
+      "version": "1.4.5"
+    },
+    {
+      "package": {
+        "name": "vegafusion",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "tencentcloud-sdk-python-common",
+        "ecosystem": "PyPI"
+      },
+      "version": "3.0.1466"
+    },
+    {
+      "package": {
+        "name": "tencentcloud-sdk-python-common",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "simpleeval",
+        "ecosystem": "PyPI"
+      },
+      "version": "1.0.1"
+    },
+    {
+      "package": {
+        "name": "simpleeval",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "opentelemetry-instrumentation-google-genai",
+        "ecosystem": "PyPI"
+      },
+      "version": "0.0.1.dev0"
+    },
+    {
+      "package": {
+        "name": "opentelemetry-instrumentation-google-genai",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "datadog-api-client",
+        "ecosystem": "PyPI"
+      },
+      "version": "2.9.0"
+    },
+    {
+      "package": {
+        "name": "datadog-api-client",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "jupyter-events",
+        "ecosystem": "PyPI"
+      },
+      "version": "0.9.0"
+    },
+    {
+      "package": {
+        "name": "jupyter-events",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "ncclient",
+        "ecosystem": "PyPI"
+      },
+      "version": "0.6.19"
+    },
+    {
+      "package": {
+        "name": "ncclient",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "oracledb",
+        "ecosystem": "PyPI"
+      },
+      "version": "3.4.2"
+    },
+    {
+      "package": {
+        "name": "oracledb",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "uptime-kuma-api",
+        "ecosystem": "PyPI"
+      },
+      "version": "0.9.0"
+    },
+    {
+      "package": {
+        "name": "uptime-kuma-api",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "cucumber-tag-expressions",
+        "ecosystem": "PyPI"
+      },
+      "version": "9.0.0"
+    },
+    {
+      "package": {
+        "name": "cucumber-tag-expressions",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "dspy",
+        "ecosystem": "PyPI"
+      },
+      "version": "2.5.42"
+    },
+    {
+      "package": {
+        "name": "dspy",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "darkdetect",
+        "ecosystem": "PyPI"
+      },
+      "version": "0.8.0"
+    },
+    {
+      "package": {
+        "name": "darkdetect",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "mux-python",
+        "ecosystem": "PyPI"
+      },
+      "version": "3.8.0"
+    },
+    {
+      "package": {
+        "name": "mux-python",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "livekit-plugins-turn-detector",
+        "ecosystem": "PyPI"
+      },
+      "version": "1.6.0rc1"
+    },
+    {
+      "package": {
+        "name": "livekit-plugins-turn-detector",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "crawlee",
+        "ecosystem": "PyPI"
+      },
+      "version": "1.7.2b2"
+    },
+    {
+      "package": {
+        "name": "crawlee",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "opentelemetry-instrumentation-tortoiseorm",
+        "ecosystem": "PyPI"
+      },
+      "version": "0.50b0"
+    },
+    {
+      "package": {
+        "name": "opentelemetry-instrumentation-tortoiseorm",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "langchain-openai",
+        "ecosystem": "PyPI"
+      },
+      "version": "0.1.17"
+    },
+    {
+      "package": {
+        "name": "langchain-openai",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "hl7apy",
+        "ecosystem": "PyPI"
+      },
+      "version": "1.3.5"
+    },
+    {
+      "package": {
+        "name": "hl7apy",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "lithic",
+        "ecosystem": "PyPI"
+      },
+      "version": "0.53.0"
+    },
+    {
+      "package": {
+        "name": "lithic",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "setuptools",
+        "ecosystem": "PyPI"
+      },
+      "version": "75.0.0"
+    },
+    {
+      "package": {
+        "name": "setuptools",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "mypy-boto3-cognito-idp",
+        "ecosystem": "PyPI"
+      },
+      "version": "1.34.128"
+    },
+    {
+      "package": {
+        "name": "mypy-boto3-cognito-idp",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "aws-lambda-typing",
+        "ecosystem": "PyPI"
+      },
+      "version": "2.16.2"
+    },
+    {
+      "package": {
+        "name": "aws-lambda-typing",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "azure-mgmt-maps",
+        "ecosystem": "PyPI"
+      },
+      "version": "3.0.0b1"
+    },
+    {
+      "package": {
+        "name": "azure-mgmt-maps",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "imageio",
+        "ecosystem": "PyPI"
+      },
+      "version": "2.32.0"
+    },
+    {
+      "package": {
+        "name": "imageio",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "pympler",
+        "ecosystem": "PyPI"
+      },
+      "version": "1.1"
+    },
+    {
+      "package": {
+        "name": "pympler",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "mistral-vibe",
+        "ecosystem": "PyPI"
+      },
+      "version": "2.14.0"
+    },
+    {
+      "package": {
+        "name": "mistral-vibe",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "patch-ng",
+        "ecosystem": "PyPI"
+      },
+      "version": "1.19.1"
+    },
+    {
+      "package": {
+        "name": "patch-ng",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "sqlalchemy-spanner",
+        "ecosystem": "PyPI"
+      },
+      "version": "1.17.3"
+    },
+    {
+      "package": {
+        "name": "sqlalchemy-spanner",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "dbt-clickhouse",
+        "ecosystem": "PyPI"
+      },
+      "version": "1.9.1"
+    },
+    {
+      "package": {
+        "name": "dbt-clickhouse",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "dbt-adapters",
+        "ecosystem": "PyPI"
+      },
+      "version": "1.16.4"
+    },
+    {
+      "package": {
+        "name": "dbt-adapters",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "speechbrain",
+        "ecosystem": "PyPI"
+      },
+      "version": "1.1.0"
+    },
+    {
+      "package": {
+        "name": "speechbrain",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "google-cloud-spanner",
+        "ecosystem": "PyPI"
+      },
+      "version": "3.42.0"
+    },
+    {
+      "package": {
+        "name": "google-cloud-spanner",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "textual-serve",
+        "ecosystem": "PyPI"
+      },
+      "version": "1.0.2"
+    },
+    {
+      "package": {
+        "name": "textual-serve",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "py-deviceid",
+        "ecosystem": "PyPI"
+      },
+      "version": "0.1.1"
+    },
+    {
+      "package": {
+        "name": "py-deviceid",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "jupyter-console",
+        "ecosystem": "PyPI"
+      },
+      "version": "6.6.1"
+    },
+    {
+      "package": {
+        "name": "jupyter-console",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "pulumi-postgresql",
+        "ecosystem": "PyPI"
+      },
+      "version": "3.17.0a1768284554"
+    },
+    {
+      "package": {
+        "name": "pulumi-postgresql",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "pyvisa-py",
+        "ecosystem": "PyPI"
+      },
+      "version": "0.7.2"
+    },
+    {
+      "package": {
+        "name": "pyvisa-py",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "cem",
+        "ecosystem": "PyPI"
+      },
+      "version": "1.1.0"
+    },
+    {
+      "package": {
+        "name": "cem",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "pyannoteai-sdk",
+        "ecosystem": "PyPI"
+      },
+      "version": "0.1.0"
+    },
+    {
+      "package": {
+        "name": "pyannoteai-sdk",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "cmd2",
+        "ecosystem": "PyPI"
+      },
+      "version": "2.4.3"
+    },
+    {
+      "package": {
+        "name": "cmd2",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "hunter",
+        "ecosystem": "PyPI"
+      },
+      "version": "3.9.0"
+    },
+    {
+      "package": {
+        "name": "hunter",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "solders",
+        "ecosystem": "PyPI"
+      },
+      "version": "0.14.3"
+    },
+    {
+      "package": {
+        "name": "solders",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "anywidget",
+        "ecosystem": "PyPI"
+      },
+      "version": "0.11.0"
+    },
+    {
+      "package": {
+        "name": "anywidget",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "inquirer",
+        "ecosystem": "PyPI"
+      },
+      "version": "3.1.3"
+    },
+    {
+      "package": {
+        "name": "inquirer",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "opentelemetry-instrumentation-langchain",
+        "ecosystem": "PyPI"
+      },
+      "version": "0.3.0"
+    },
+    {
+      "package": {
+        "name": "opentelemetry-instrumentation-langchain",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "dagster-webserver",
+        "ecosystem": "PyPI"
+      },
+      "version": "1.12.16rc1"
+    },
+    {
+      "package": {
+        "name": "dagster-webserver",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "types-html5lib",
+        "ecosystem": "PyPI"
+      },
+      "version": "1.1.11.5"
+    },
+    {
+      "package": {
+        "name": "types-html5lib",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "mixpanel",
+        "ecosystem": "PyPI"
+      },
+      "version": "5.1.0"
+    },
+    {
+      "package": {
+        "name": "mixpanel",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "typedload",
+        "ecosystem": "PyPI"
+      },
+      "version": "2.39"
+    },
+    {
+      "package": {
+        "name": "typedload",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "django-structlog",
+        "ecosystem": "PyPI"
+      },
+      "version": "9.0.1.dev1"
+    },
+    {
+      "package": {
+        "name": "django-structlog",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "azure-mgmt-powerbiembedded",
+        "ecosystem": "PyPI"
+      },
+      "version": "3.0.0"
+    },
+    {
+      "package": {
+        "name": "azure-mgmt-powerbiembedded",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "cuda-pathfinder",
+        "ecosystem": "PyPI"
+      },
+      "version": "0.0.0"
+    },
+    {
+      "package": {
+        "name": "cuda-pathfinder",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "supabase",
+        "ecosystem": "PyPI"
+      },
+      "version": "2.3.2"
+    },
+    {
+      "package": {
+        "name": "supabase",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "patchelf",
+        "ecosystem": "PyPI"
+      },
+      "version": "0.17.2.4"
+    },
+    {
+      "package": {
+        "name": "patchelf",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "minio",
+        "ecosystem": "PyPI"
+      },
+      "version": "7.2.8"
+    },
+    {
+      "package": {
+        "name": "minio",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "slack-sdk",
+        "ecosystem": "PyPI"
+      },
+      "version": "3.39.0"
+    },
+    {
+      "package": {
+        "name": "slack-sdk",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "mlflow-skinny",
+        "ecosystem": "PyPI"
+      },
+      "version": "3.7.0rc0"
+    },
+    {
+      "package": {
+        "name": "mlflow-skinny",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "cmsis-pack-manager",
+        "ecosystem": "PyPI"
+      },
+      "version": "0.5.0"
+    },
+    {
+      "package": {
+        "name": "cmsis-pack-manager",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "deep-translator",
+        "ecosystem": "PyPI"
+      },
+      "version": "1.11.0"
+    },
+    {
+      "package": {
+        "name": "deep-translator",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "telesignenterprise",
+        "ecosystem": "PyPI"
+      },
+      "version": "4.0.1"
+    },
+    {
+      "package": {
+        "name": "telesignenterprise",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "quart",
+        "ecosystem": "PyPI"
+      },
+      "version": "0.19.0"
+    },
+    {
+      "package": {
+        "name": "quart",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "domdf-python-tools",
+        "ecosystem": "PyPI"
+      },
+      "version": "3.7.0"
+    },
+    {
+      "package": {
+        "name": "domdf-python-tools",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "google-cloud-datastore",
+        "ecosystem": "PyPI"
+      },
+      "version": "2.24.0"
+    },
+    {
+      "package": {
+        "name": "google-cloud-datastore",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "tom-swe",
+        "ecosystem": "PyPI"
+      },
+      "version": "1.0.1"
+    },
+    {
+      "package": {
+        "name": "tom-swe",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "voichatlib",
+        "ecosystem": "PyPI"
+      },
+      "version": "0.1.3"
+    },
+    {
+      "package": {
+        "name": "voichatlib",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "oblivion-agent",
+        "ecosystem": "PyPI"
+      },
+      "version": "2.9.0"
+    },
+    {
+      "package": {
+        "name": "oblivion-agent",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "shadowpay",
+        "ecosystem": "PyPI"
+      },
+      "version": "1.0.0"
+    },
+    {
+      "package": {
+        "name": "shadowpay",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "trello-api-wrapper",
+        "ecosystem": "PyPI"
+      },
+      "version": "0.0.5"
+    },
+    {
+      "package": {
+        "name": "trello-api-wrapper",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "jphrase",
+        "ecosystem": "PyPI"
+      },
+      "version": "0.0.0"
+    },
+    {
+      "package": {
+        "name": "jphrase",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "huan",
+        "ecosystem": "PyPI"
+      },
+      "version": "0.2.0"
+    },
+    {
+      "package": {
+        "name": "huan",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "circuitpython-max734x",
+        "ecosystem": "PyPI"
+      },
+      "version": "0.1.1"
+    },
+    {
+      "package": {
+        "name": "circuitpython-max734x",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "novaxvoice",
+        "ecosystem": "PyPI"
+      },
+      "version": "0.1.0"
+    },
+    {
+      "package": {
+        "name": "novaxvoice",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "pybascule",
+        "ecosystem": "PyPI"
+      },
+      "version": "1.0.0"
+    },
+    {
+      "package": {
+        "name": "pybascule",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "image-dataset-converter-imgstats",
+        "ecosystem": "PyPI"
+      },
+      "version": "0.0.2"
+    },
+    {
+      "package": {
+        "name": "image-dataset-converter-imgstats",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "wstd2daisy",
+        "ecosystem": "PyPI"
+      },
+      "version": "0.5.0"
+    },
+    {
+      "package": {
+        "name": "wstd2daisy",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "fabra-ai",
+        "ecosystem": "PyPI"
+      },
+      "version": "2.2.5"
+    },
+    {
+      "package": {
+        "name": "fabra-ai",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "spryx-iam",
+        "ecosystem": "PyPI"
+      },
+      "version": "0.1.1"
+    },
+    {
+      "package": {
+        "name": "spryx-iam",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "framesdkpy",
+        "ecosystem": "PyPI"
+      },
+      "version": "0.3.0"
+    },
+    {
+      "package": {
+        "name": "framesdkpy",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "sigmerge",
+        "ecosystem": "PyPI"
+      },
+      "version": "0.1.0"
+    },
+    {
+      "package": {
+        "name": "sigmerge",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "trixellookupclient",
+        "ecosystem": "PyPI"
+      },
+      "version": "0.0.0"
+    },
+    {
+      "package": {
+        "name": "trixellookupclient",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "deepstrf",
+        "ecosystem": "PyPI"
+      },
+      "version": "0.1.0"
+    },
+    {
+      "package": {
+        "name": "deepstrf",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "iflow-mcp-log-analyzer-mcp",
+        "ecosystem": "PyPI"
+      },
+      "version": "0.1.8"
+    },
+    {
+      "package": {
+        "name": "iflow-mcp-log-analyzer-mcp",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "medicalsphere-hopper",
+        "ecosystem": "PyPI"
+      },
+      "version": "0.4.1"
+    },
+    {
+      "package": {
+        "name": "medicalsphere-hopper",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "vbbinarylensing",
+        "ecosystem": "PyPI"
+      },
+      "version": "3.5.0"
+    },
+    {
+      "package": {
+        "name": "vbbinarylensing",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "case-cli",
+        "ecosystem": "PyPI"
+      },
+      "version": "0.1.0"
+    },
+    {
+      "package": {
+        "name": "case-cli",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "tool-calling-llm",
+        "ecosystem": "PyPI"
+      },
+      "version": "0.0.8"
+    },
+    {
+      "package": {
+        "name": "tool-calling-llm",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "crlite-status",
+        "ecosystem": "PyPI"
+      },
+      "version": "0.0.8"
+    },
+    {
+      "package": {
+        "name": "crlite-status",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "yeaz",
+        "ecosystem": "PyPI"
+      },
+      "version": "1.0.3"
+    },
+    {
+      "package": {
+        "name": "yeaz",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "serial-motor-control",
+        "ecosystem": "PyPI"
+      },
+      "version": "0.1.0"
+    },
+    {
+      "package": {
+        "name": "serial-motor-control",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "veda-lib",
+        "ecosystem": "PyPI"
+      },
+      "version": "0.0.5"
+    },
+    {
+      "package": {
+        "name": "veda-lib",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "p7zip",
+        "ecosystem": "PyPI"
+      },
+      "version": "1.0.1"
+    },
+    {
+      "package": {
+        "name": "p7zip",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "pyimgbb",
+        "ecosystem": "PyPI"
+      },
+      "version": "0.3.0a0"
+    },
+    {
+      "package": {
+        "name": "pyimgbb",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "saluki",
+        "ecosystem": "PyPI"
+      },
+      "version": "0.0.2"
+    },
+    {
+      "package": {
+        "name": "saluki",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "pymaskinporten",
+        "ecosystem": "PyPI"
+      },
+      "version": "1.1.1"
+    },
+    {
+      "package": {
+        "name": "pymaskinporten",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "clickhouse-pool",
+        "ecosystem": "PyPI"
+      },
+      "version": "0.6.0"
+    },
+    {
+      "package": {
+        "name": "clickhouse-pool",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "lightgpt",
+        "ecosystem": "PyPI"
+      },
+      "version": "0.1.0"
+    },
+    {
+      "package": {
+        "name": "lightgpt",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "web-scraper-utils",
+        "ecosystem": "PyPI"
+      },
+      "version": "0.0.1"
+    },
+    {
+      "package": {
+        "name": "web-scraper-utils",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "city-macro-data",
+        "ecosystem": "PyPI"
+      },
+      "version": "0.1.0"
+    },
+    {
+      "package": {
+        "name": "city-macro-data",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "pylogging-ext",
+        "ecosystem": "PyPI"
+      },
+      "version": "0.2.1"
+    },
+    {
+      "package": {
+        "name": "pylogging-ext",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "airforce1",
+        "ecosystem": "PyPI"
+      },
+      "version": "0.0.0"
+    },
+    {
+      "package": {
+        "name": "airforce1",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "djangophone",
+        "ecosystem": "PyPI"
+      },
+      "version": "0.1.0"
+    },
+    {
+      "package": {
+        "name": "djangophone",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "django-auto-graphql",
+        "ecosystem": "PyPI"
+      },
+      "version": "0.1.0"
+    },
+    {
+      "package": {
+        "name": "django-auto-graphql",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "cm-cluster-on-demand-oci",
+        "ecosystem": "PyPI"
+      },
+      "version": "11.0.1.2"
+    },
+    {
+      "package": {
+        "name": "cm-cluster-on-demand-oci",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "nilmtk-s14pe",
+        "ecosystem": "PyPI"
+      },
+      "version": "0.4.0.dev1"
+    },
+    {
+      "package": {
+        "name": "nilmtk-s14pe",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "drf-orderwcast",
+        "ecosystem": "PyPI"
+      },
+      "version": "1.0.6"
+    },
+    {
+      "package": {
+        "name": "drf-orderwcast",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "speech-services-v3-1",
+        "ecosystem": "PyPI"
+      },
+      "version": "1.0.0"
+    },
+    {
+      "package": {
+        "name": "speech-services-v3-1",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "twse-api-sdk",
+        "ecosystem": "PyPI"
+      },
+      "version": "0.1.0"
+    },
+    {
+      "package": {
+        "name": "twse-api-sdk",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "ax-devil-mqtt",
+        "ecosystem": "PyPI"
+      },
+      "version": "0.1.1"
+    },
+    {
+      "package": {
+        "name": "ax-devil-mqtt",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "ai-ttsc",
+        "ecosystem": "PyPI"
+      },
+      "version": "0.0.1"
+    },
+    {
+      "package": {
+        "name": "ai-ttsc",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "pdex",
+        "ecosystem": "PyPI"
+      },
+      "version": "0.1.2"
+    },
+    {
+      "package": {
+        "name": "pdex",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "mecs",
+        "ecosystem": "PyPI"
+      },
+      "version": "1.0.2"
+    },
+    {
+      "package": {
+        "name": "mecs",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "flaminkit",
+        "ecosystem": "PyPI"
+      },
+      "version": "0.0.1"
+    },
+    {
+      "package": {
+        "name": "flaminkit",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "ecogenome",
+        "ecosystem": "PyPI"
+      },
+      "version": "1.0.0"
+    },
+    {
+      "package": {
+        "name": "ecogenome",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "bep-carta-django-util",
+        "ecosystem": "PyPI"
+      },
+      "version": "0.0.1.dev1726094324"
+    },
+    {
+      "package": {
+        "name": "bep-carta-django-util",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "graphql-dataclass",
+        "ecosystem": "PyPI"
+      },
+      "version": "1.0.6"
+    },
+    {
+      "package": {
+        "name": "graphql-dataclass",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "minblepy",
+        "ecosystem": "PyPI"
+      },
+      "version": "18"
+    },
+    {
+      "package": {
+        "name": "minblepy",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "ax520tool",
+        "ecosystem": "PyPI"
+      },
+      "version": "0.1a0"
+    },
+    {
+      "package": {
+        "name": "ax520tool",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "narecli",
+        "ecosystem": "PyPI"
+      },
+      "version": "0.2.7"
+    },
+    {
+      "package": {
+        "name": "narecli",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "apperror-py",
+        "ecosystem": "PyPI"
+      },
+      "version": "0.0.1"
+    },
+    {
+      "package": {
+        "name": "apperror-py",
+        "ecosystem": "PyPI"
+      }
+    },
+    {
+      "package": {
+        "name": "casseroles-cli",
+        "ecosystem": "PyPI"
+      },
+      "version": "1.2.7"
+    },
+    {
+      "package": {
+        "name": "casseroles-cli",
+        "ecosystem": "PyPI"
+      }
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+    "name": "ceiec",
+    "ecosystem": "pypi",
+    "campaign": "GENERIC-standard-pypi-install-pentest",
+    "affected_versions": [
+        "0.2",
+        "0.3",
+        "0.4",
+        "0.5"
+    ]
+}

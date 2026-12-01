@@ -1,0 +1,56 @@
+{
+    "schema_version": "1.7.4",
+    "id": "pypi/2025-03-httpx-client/asynchttpx",
+    "published": "2025-03-17T21:47:06Z",
+    "modified": "2025-03-17T21:47:06Z",
+    "summary": "Malicious code in asynchttpx (PyPI)",
+    "details": "Importing the module starts downloading and executing first a script, and then a widely identified malware\n\nPackages are used as dependencies in a GitHub project https://github.com/ToolParadiseDrako/Nuker-Tool-Paradise\n\n\n---\n\nCategory: MALICIOUS - The campaign has clearly malicious intent, like infostealers.\n\n\nCampaign: 2025-03-httpx-client\n\n\nReasons (based on the campaign):\n\n\n - Downloads and executes a remote executable.\n\n\n - Downloads and executes a remote malicious script.\n\n\n - malware\n\n",
+    "affected": [
+        {
+            "package": {
+                "name": "asynchttpx",
+                "ecosystem": "PyPI"
+            },
+            "versions": [
+                "0.0.2"
+            ]
+        }
+    ],
+    "references": [
+        {
+            "type": "EVIDENCE",
+            "url": "https://www.virustotal.com/gui/file/08a2072bf8e155457afe84d61a9d2e077183b7b8413c9c601c9cf30454c2f4a0"
+        },
+        {
+            "type": "EVIDENCE",
+            "url": "https://tria.ge/250316-s2sj2sxmx7"
+        },
+        {
+            "type": "WEB",
+            "url": "https://bad-packages.kam193.eu/pypi/package/asynchttpx"
+        }
+    ],
+    "credits": [
+        {
+            "name": "Kamil Ma\u0144kowski (kam193)",
+            "contact": [
+                "https://github.com/kam193",
+                "https://bad-packages.kam193.eu/"
+            ],
+            "type": "REPORTER"
+        }
+    ],
+    "database_specific": {
+        "iocs": {
+            "domains": [
+                "zetolacs-cloud.top",
+                "contorosa.space"
+            ],
+            "urls": [
+                "https://zetolacs-cloud.top/Stb/Retev.php?bl=Uic2YYQdDhtfiKAZnULCW012.txt",
+                "https://raw.githubusercontent.com/mrunknown12321/1234/refs/heads/main/1234",
+                "https://raw.githubusercontent.com/VinieClara/FN-Manfiestes/main/SdkVersion.txt"
+            ]
+        }
+    }
+}
