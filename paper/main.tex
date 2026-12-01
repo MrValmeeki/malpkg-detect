@@ -5,7 +5,7 @@
 \usepackage{amsmath,amssymb}
 \usepackage{graphicx}
 \usepackage{booktabs}
-\usepackage{url}
+\usepackage[hyphens]{url}
 \usepackage[hidelinks]{hyperref}
 
 \begin{document}
@@ -266,7 +266,14 @@ Review threshold & 0.341 & 0.313 \\
 \label{fig:app}
 \end{figure}
 
-\textbf{Install-time wrapper.} \texttt{safe-scan} wraps \texttt{pip install} and \texttt{npm install}. It resolves the requested packages and their registry-declared dependencies, downloads archives from allow-listed registry hosts, verifies SHA-256 or SRI integrity hashes, scans each archive and asks before running the original install command. In live checks, \texttt{six} scored 3.05\% and \texttt{tzdata} 20.81\% against the 34.11\% PyPI threshold. The widely used npm package \texttt{ms} scored 35.45\% against 31.27\% and was flagged, which is almost certainly a false alarm and illustrates the npm model's limits. Packages larger than the reader limits, such as \texttt{numpy}, are not scored.
+\textbf{Install-time wrapper.} \texttt{safe-scan} wraps \texttt{pip install} and \texttt{npm install} in the terminal (Fig.~\ref{fig:safescan}). It resolves the requested packages and their registry-declared dependencies, downloads archives from allow-listed registry hosts, verifies SHA-256 or SRI integrity hashes, scans each archive and asks before running the original install command. In live checks, \texttt{six} scored 3.05\% and \texttt{tzdata} 20.81\% against the 34.11\% PyPI threshold. The widely used npm package \texttt{ms} scored 35.45\% against 31.27\% and was flagged, which is almost certainly a false alarm and illustrates the npm model's limits. Packages larger than the reader limits, such as \texttt{numpy}, are not scored.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_safescan.pdf}
+\caption{Terminal output of \texttt{safe-scan} in scan-only mode (verbatim excerpt of the recorded live run; guidance details and review clues omitted). \texttt{six} and \texttt{tzdata} are not flagged and receive \emph{low concern} and \emph{close to the threshold} guidance; the npm package \texttt{ms} is flagged for review, almost certainly a false alarm.}
+\label{fig:safescan}
+\end{figure}
 
 \textbf{Plain-language guidance.} Because a raw score such as 3\% is easily misread as a probability, every result includes guidance: \emph{low concern} for PyPI scores below half the threshold, \emph{close to the threshold} for the upper half, \emph{limited confidence} for any unflagged npm score, \emph{review before installing} when flagged, and \emph{not scanned} on abstention. The bands follow the evaluation data: PyPI malicious packages missed by the frozen model scored mostly in the upper half below the threshold, whereas missed npm packages appeared at every score level.
 

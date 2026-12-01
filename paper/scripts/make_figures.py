@@ -131,3 +131,55 @@ save(fig, 'fig_npm')
 # Fig. 6: application screenshot (real capture of the desktop UI on a synthetic demo archive) ---
 shutil.copy(REPO / 'reports/ui/guidance_desktop_v1/screenshots/result.png', OUT / 'fig_app.png')
 print('copied fig_app.png')
+
+# Fig. 7: safe-scan terminal output (verbatim excerpt of the recorded live run) ---------------
+# Source log: results/logs/guidance_live_v1.txt, produced by
+#   ./safe-scan --scan-only --no-deps pip install six tzdata ; ./safe-scan --scan-only --no-deps npm install ms
+log = (REPO / 'results/logs/guidance_live_v1.txt').read_text().splitlines()
+runs = [i for i, l in enumerate(log) if l.startswith('safe-scan: resolving')]
+assert len(runs) == 2, 'unexpected log layout'
+commands = ['$ ./safe-scan --scan-only --no-deps pip install six tzdata',
+            '$ ./safe-scan --scan-only --no-deps npm install ms']
+keep_prefix = ('[', 'Result:', 'Maliciousness model score:', 'Review threshold:', 'What this means:', 'Overall:', 'Look first:')
+shown = []  # (text, style)
+for k, start in enumerate(runs):
+    end = runs[k + 1] if k + 1 < len(runs) else len(log)
+    shown.append((commands[k], 'cmd'))
+    shown.append((log[start], 'dim'))
+    for i in range(start + 1, end):
+        line = log[i]
+        if line.startswith(keep_prefix):
+            if line.startswith('['):
+                shown.append((line, 'pkg'))
+            elif line.startswith(('What this means:', 'Overall:', 'Look first:')):
+                tone = 'flag' if ('FLAG' in line or 'Review before' in line) else 'warn' if ('Close to' in line or 'Look first' in line) else 'ok'
+                shown.append((line, tone))
+            else:
+                shown.append((line, 'txt'))
+    if k == 0:
+        shown.append(('', 'txt'))
+
+
+def wrap(text, width=66):
+    out, cur = [], text
+    while len(cur) > width:
+        cut = cur.rfind(' ', 0, width)
+        cut = cut if cut > 20 else width
+        out.append(cur[:cut]); cur = '    ' + cur[cut:].lstrip()
+    return out + [cur]
+
+
+lines = [(seg, style) for text, style in shown for seg in wrap(text)]
+colors = {'cmd': '#FFFFFF', 'dim': '#9AA5B1', 'pkg': '#7FB8FF', 'txt': '#D6DCE2', 'ok': '#8FD19E', 'warn': '#F2C56B', 'flag': '#FF9E7A'}
+lh = 0.112
+fig = plt.figure(figsize=(COL, 0.18 + lh * len(lines)))
+ax = fig.add_axes([0, 0, 1, 1]); ax.axis('off'); ax.set_xlim(0, 1); ax.set_ylim(0, 1)
+ax.add_patch(FancyBboxPatch((0.005, 0.005), 0.99, 0.99, boxstyle='round,pad=0,rounding_size=0.015', fc='#161B22', ec='#161B22',
+                            transform=ax.transAxes))
+H = 0.18 + lh * len(lines)
+for j, (seg, style) in enumerate(lines):
+    ax.text(0.03, 1 - (0.09 + lh * (j + 0.75)) / H, seg, family='monospace', fontsize=5.4, color=colors[style],
+            fontweight='bold' if style in ('cmd', 'flag') else 'normal', transform=ax.transAxes)
+fig.savefig(OUT / 'fig_safescan.pdf', bbox_inches=None, pad_inches=0)
+plt.close(fig)
+print('wrote fig_safescan')
