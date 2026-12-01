@@ -109,5 +109,4 @@ from `results/extension_report_v1/final_comparison.csv`:
 **Limitations:**
 - Clean controls are *presumed* clean, not proven clean.
 - The clean test sets are small (54 per PyPI scenario).
-- Scores are uncalibrated.
 - The model reads code as text, so it does not observe behaviour.
