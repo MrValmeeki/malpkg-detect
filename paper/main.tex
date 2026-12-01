@@ -1,0 +1,299 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+\begin{document}
+
+\title{Label-Efficient Adaptation of Malicious Package Detectors to Emerging Attack Campaigns in PyPI and npm via Active Learning}
+
+% Replace the placeholders below with the real author names, department and e-mail addresses.
+\author{\IEEEauthorblockN{Atharv Babu}
+\IEEEauthorblockA{\textit{Dept. of Mechanical Engineering} \\
+\textit{Amrita School of Engineering,} \\
+Amrita Vishwa Vidyapeetham \\
+Bengaluru, India \\
+its.atrv@gmail.com}
+\and
+\IEEEauthorblockN{Rajuri Pranav}
+\IEEEauthorblockA{\textit{Dept. of Mechanical Engineering} \\
+\textit{Amrita School of Engineering,} \\
+Amrita Vishwa Vidyapeetham \\
+Bengaluru, India \\
+pranavrajuri861@gmail.com}
+\and
+\IEEEauthorblockN{Prakash Marimuthu}
+\IEEEauthorblockA{\textit{Dept. of Mechanical Engineering} \\
+\textit{Amrita School of Engineering,} \\
+Amrita Vishwa Vidyapeetham \\
+Bengaluru, India \\
+k\_prakash@blr.amrita.edu}
+}
+
+\maketitle
+
+\begin{abstract}
+Malicious packages published to open-source registries execute attacker code during routine installation, and new attack campaigns appear faster than analysts can label them. We study whether a static detector can adapt to a previously unseen campaign using only a small number of newly labelled packages. We build a bounded static-analysis pipeline that never installs, extracts or executes package code, represents source text as hashed five-token shingles, and scores packages with a logistic-regression classifier whose review threshold is selected on validation data under a 10\% false-alarm ceiling. Using 2,530 provider-labelled malicious PyPI archives, 1,575 newly acquired PyPI and npm archives and seven source-reported PyPI campaigns, we run a leakage-controlled retrospective study with 40 scenarios and 1,880 evaluations, comparing random, uncertainty, diversity and hybrid query strategies at budgets of up to 50 labels. On PyPI, diversity sampling reaches 0.993 mean target-campaign recall at 50 labels, compared with 0.760 for random querying and 0.699 for the frozen model; the advantage is concentrated in two of the seven campaigns. On npm, no strategy clearly outperforms random querying or a naive Bayes baseline. We release desktop and command-line tools that report uncalibrated scores with plain-language guidance and abstain when observation is incomplete. The results are descriptive: clean controls are presumed rather than verified, and clean evaluation sets are small.
+\end{abstract}
+
+\begin{IEEEkeywords}
+software supply chain, malicious packages, PyPI, npm, active learning, static analysis, concept drift
+\end{IEEEkeywords}
+
+%=========================================================================================
+\section{Introduction}
+
+Package registries such as PyPI and npm let developers install third-party code with a single command. That convenience is also an attack surface: Python source distributions can execute \texttt{setup.py} during installation, and npm packages can declare \texttt{preinstall} and \texttt{postinstall} scripts that run automatically~\cite{npm_scripts}. Attackers exploit these hooks and tend to publish waves of related packages, which we refer to as \emph{campaigns}. A detector trained on earlier attacks may miss a new campaign, while labelling every new package by hand is costly.
+
+Active learning addresses this cost by choosing which unlabelled examples an analyst should label next~\cite{settles2009active}. It is well established for malware detection under drift~\cite{chen2023continuous,minnei2026label}, and malicious-package detection is an active research area~\cite{gao2025malguard,montaruli2025one,guo2026cutting}. We do \emph{not} claim that active learning for malware detection is new. Our question is narrower and empirical: in a leakage-controlled retrospective setting, how quickly can a simple static package detector adapt to source-reported campaigns that it has never seen, under equal label budgets for different query strategies?
+
+This paper makes four contributions:
+\begin{itemize}
+\item A bounded, static-only observation pipeline for PyPI and npm archives that runs in resource-limited subprocesses and never installs, extracts or executes package code (Section~\ref{sec:observation}).
+\item A retrospective protocol with temporal partitions, similarity grouping and opaque oracle queries that prevents near-duplicate and label leakage (Section~\ref{sec:protocol}).
+\item A comparison of random, uncertainty, diversity and hybrid query strategies against frozen, all-pool and naive Bayes references across 40 scenarios (Section~\ref{sec:results}).
+\item Open prototype tools, including a desktop application and an install-time wrapper for \texttt{pip} and \texttt{npm}, that abstain on incomplete observations and explain uncalibrated scores in plain language (Section~\ref{sec:tools}).
+\end{itemize}
+
+%=========================================================================================
+\section{Related Work}
+
+\textbf{Active learning for malware.} Chen, Ding and Wagner combine contrastive representations with active sample selection for continuous Android malware detection~\cite{chen2023continuous}. Minnei et al.\ compare label-efficient update strategies for Android and Windows malware over time, including entropy-based and diversity-based selectors under shared label budgets~\cite{minnei2026label}. Our selectors follow standard formulations: entropy-based uncertainty sampling~\cite{settles2009active} and a greedy coverage rule related to core-set selection~\cite{sener2018active}. They are experimental controls, not new algorithms.
+
+\textbf{Malicious-package detection.} MalGuard derives graph-centrality features from API usage to detect malicious PyPI packages~\cite{gao2025malguard}; its evaluation uses a random train/test partition, which does not measure adaptation to unseen campaigns. Montaruli et al.\ study adversarial code transformations and adversarial training for package detectors~\cite{montaruli2025one}. PyGuard mines behavioural knowledge for package classification~\cite{guo2026cutting}. These works target related detection and robustness questions; their published metrics are not comparable baselines for our corpus.
+
+\textbf{Data sources.} Malicious PyPI archives come from the DataDog malicious software packages dataset~\cite{datadog_dataset}. Campaign assignments come from an independent public campaign catalogue~\cite{kam193_catalogue}, and historical clean controls come from a published benchmark of Python packages~\cite{chainguard_benchmark}. Our prior-art search was bounded and targeted; it does not establish that package-specific, campaign-held-out active learning is absent from the literature.
+
+%=========================================================================================
+\section{Data and Provenance}
+\label{sec:data}
+
+\textbf{Malicious PyPI corpus.} The base corpus contains 2,530 malicious PyPI archives from the DataDog dataset at a frozen revision~\cite{datadog_dataset}: 2,502 malicious-intent and 28 compromised-library records. These are provider labels, not independent adjudications. We verified every archive's Git blob identifier and traced identical blobs through earlier repository paths to estimate when each archive became available in the source. Fig.~\ref{fig:years} shows the resulting distribution; these timestamps are proxies, not proof of first public disclosure.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_years.pdf}
+\caption{Malicious PyPI archives by year of addition to the source dataset (all 2,530 blob identifiers verified).}
+\label{fig:years}
+\end{figure}
+
+\textbf{Additional acquisition.} We acquired 1,575 further archives: 605 PyPI challenge controls, 343 historical research controls, 407 npm challenge controls and 220 provider-labelled npm positives. Every download was checked against the registry's published integrity hash, and every attempt, including failures, was recorded. After preprocessing, 565 PyPI controls, 225 npm controls and 153 npm positives were eligible. Clean controls were screened against the PyPI JSON API~\cite{pypi_json_api} and the OSV advisory database~\cite{osv_batch}. Registry presence and the absence of advisories do not prove that code is clean, so we call these controls \emph{presumed} negatives.
+
+\textbf{Campaign labels.} Matching the public campaign catalogue~\cite{kam193_catalogue} against the local corpus links 402 records to 59 source-reported campaign identifiers; 378 have exact affected-version support. Seven campaigns satisfy the experiment's frozen feasibility rule and fall in seven distinct similarity components. They serve as PyPI adaptation targets. No comparable campaign ground truth was available for npm, so npm is evaluated as grouped pool updating. Table~\ref{tab:data} summarises the data.
+
+\begin{table}[t]
+\caption{Data Sources and Eligible Records}
+\label{tab:data}
+\centering
+\begin{tabular}{@{}lr@{}}
+\toprule
+Source & Records \\
+\midrule
+Malicious PyPI archives (DataDog) & 2,530 \\
+\quad malicious intent / compromised library & 2,502 / 28 \\
+Newly acquired archives (PyPI and npm) & 1,575 \\
+\quad eligible PyPI presumed-clean controls & 565 \\
+\quad eligible npm presumed-clean controls & 225 \\
+\quad eligible npm malicious packages & 153 \\
+Catalogue-matched malicious records & 402 \\
+Source-reported campaign identifiers matched & 59 \\
+PyPI target campaigns used in experiments & 7 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%=========================================================================================
+\section{Static Observation and Representation}
+\label{sec:observation}
+
+\textbf{Bounded reader.} Archives (ZIP, TAR, gzip/bzip2/xz TAR and wheel) are read in memory by an isolated worker process. The worker applies operating-system limits of 512\,MiB address space, 10\,s CPU time, 32 open files and a 15\,s wall-clock timeout. The reader caps the archive at 5\,MB, members at 300\,kB, total selected text at 3\,MB, expanded size at 30\,MB, member count at 5,000 and compression ratio at 200. It never installs, imports, extracts or executes package code. Omitted members and decoding replacements are recorded, and incomplete observations cause the detector to abstain rather than produce a benign verdict.
+
+\textbf{Text views.} For PyPI, the model view is the concatenated Python source, including \texttt{setup.py}. For npm, it is JavaScript and TypeScript source (\texttt{.js}, \texttt{.cjs}, \texttt{.mjs}, \texttt{.jsx}, \texttt{.ts}, \texttt{.tsx}) plus the root manifest's lifecycle scripts, which are read as inert JSON strings. Paths, dates, labels, group identifiers and wrapper metadata are never features.
+
+\textbf{Features.} Tokens matching \verb|[A-Za-z_][A-Za-z0-9_]+| are lower-cased, and at most 100,000 characters and 10,000 tokens are observed per view. Each window of five consecutive tokens (a shingle) is hashed with SHA-256, and the first 16 bits select one of 65,536 binary columns. Hash collisions are an explicit limitation. Inverse document frequency weights are fitted on historical training data only, and rows are L2-normalised. Fig.~\ref{fig:pipeline} summarises the pipeline.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_pipeline.pdf}
+\caption{Static detection pipeline and active-learning loop. Packages are read as text in a resource-limited worker; the classifier score is compared with a validation-selected threshold to flag, not flag, or abstain.}
+\label{fig:pipeline}
+\end{figure*}
+
+\textbf{Classifier.} We use logistic regression trained by stochastic gradient descent (scikit-learn \texttt{SGDClassifier}~\cite{pedregosa2011scikit}) with logistic loss, $\alpha=10^{-4}$, balanced class weights, at most 1,000 iterations and tolerance $10^{-4}$. A fixed multinomial naive Bayes model ($\alpha=1$) is an additional baseline. We chose a single, simple linear model deliberately: holding the model fixed attributes differences to the query strategy, it suits sparse hashed features, and it refits from scratch in seconds after every labelling round. We did not compare tree ensembles or neural models, so this choice is a design rationale rather than evidence of superiority.
+
+\textbf{Review threshold.} At every round the threshold maximises validation recall subject to an empirical validation false-positive rate (FPR) of at most 0.10:
+\begin{equation}
+\tau^{*} = \arg\max_{\tau:\ \mathrm{FPR}_{\mathrm{val}}(\tau)\le 0.10} \mathrm{Recall}_{\mathrm{val}}(\tau),
+\end{equation}
+with ties resolved toward the larger threshold. For the deployed models this yields $\tau^{*}=0.341$ for PyPI and $0.313$ for npm. Scores are uncalibrated and are not probabilities of maliciousness.
+
+%=========================================================================================
+\section{Experimental Protocol}
+\label{sec:protocol}
+
+\textbf{Temporal partitions.} The protocol was frozen before any model was fitted. Historical training uses positives available before 2024, validation uses new groups observed from January to June 2024, and target campaigns first appear locally from July 2024 onward. Historical positives are dated by the later of their discovery date and the source-addition date of an identical blob.
+
+\textbf{Grouping and leakage control.} Canonical package identities and exact-content fingerprints define identity units. These are combined conservatively with similarity components linking records whose five-token Jaccard similarity is at least 0.8. Targets and linked groups are quarantined from historical partitions. For each PyPI campaign and each of five seeds, the target campaign is divided between an adaptation pool and a fixed evaluation set so that canonical identities and exact-content units never cross partitions. npm uses five seeded, stratified group folds: 40\% training and 20\% each for validation, pool and evaluation. Table~\ref{tab:scenarios} lists partition sizes.
+
+\begin{table}[t]
+\caption{Scenario Sizes (Range Across Scenarios)}
+\label{tab:scenarios}
+\centering
+\begin{tabular}{@{}lcc@{}}
+\toprule
+ & PyPI & npm \\
+\midrule
+Scenarios (campaigns $\times$ seeds) & $7\times5=35$ & $1\times5=5$ \\
+Historical training labels & 1,423 & 146--171 \\
+Adaptation pool records & 437--667 & 69--98 \\
+Evaluation records & 297--527 & 59--81 \\
+Presumed negatives per evaluation & 54 & 31--32 \\
+Maximum added labels & 50 & 50 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Query strategies.} Each round selects a batch of $b=5$ pool packages, up to 50 added labels. \emph{Random} samples uniformly. \emph{Uncertainty} ranks pool packages by the binary entropy of the model score $p$,
+\begin{equation}
+H(p) = -p\log p-(1-p)\log(1-p).
+\end{equation}
+\emph{Diversity} greedily selects the pool package least similar to anything already labelled,
+\begin{equation}
+x^{*} = \arg\min_{x\in\mathcal{U}} \max_{z\in\mathcal{L}} \cos(x,z),
+\end{equation}
+and adds each selection to the covered set $\mathcal{L}$ before choosing the next. \emph{Hybrid} applies the diversity rule within the $5b$ most uncertain candidates. Ties are broken by opaque hashed identifiers.
+
+\textbf{Oracle and accounting.} Selectors receive only feature vectors and opaque identifiers. A separate oracle reveals pool labels, rejects repeated or out-of-pool queries, and charges every label, including clean packages and duplicates. After each batch, the model is refitted from scratch on the historical data plus all acquired labels, and the threshold is re-selected. References are the frozen historical model (0 added labels), naive Bayes (0 added labels) and all-pool updating (every pool label).
+
+\textbf{Metrics.} We report \emph{target recall} (recall on the held-out target campaign; for npm, overall malicious recall), overall recall, empirical FPR on presumed negatives and average precision. All metrics are averaged equally across scenarios. Labels-to-target counts the first budget at which target recall is at least 0.8 with empirical FPR at most 0.10, censored at 50.
+
+%=========================================================================================
+\section{Results}
+\label{sec:results}
+
+The completed run contains 1,880 evaluations across 40 scenarios, with 8,000 charged strategy queries. Table~\ref{tab:main} reports the final comparison and Fig.~\ref{fig:curves} the learning curves.
+
+\begin{table}[t]
+\caption{Final Comparison: Adaptive Strategies at 50 Added Labels; References at Their Only Budget}
+\label{tab:main}
+\centering
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+ & Strategy & Target rec. & Recall & FPR & AP \\
+\midrule
+PyPI & Frozen & 0.699 & 0.802 & 0.070 & 0.992 \\
+ & Naive Bayes & 0.502 & 0.530 & 0.023 & 0.991 \\
+ & Random & 0.760 & 0.816 & 0.054 & 0.993 \\
+ & Uncertainty & 0.707 & 0.813 & 0.065 & 0.993 \\
+ & Diversity & \textbf{0.993} & 0.812 & 0.041 & 0.994 \\
+ & Hybrid & 0.749 & 0.814 & 0.061 & 0.993 \\
+ & All-pool & 0.998 & 0.840 & 0.036 & 0.994 \\
+\midrule
+npm & Frozen & 0.642 & 0.642 & 0.069 & 0.848 \\
+ & Naive Bayes & 0.677 & 0.677 & 0.069 & 0.879 \\
+ & Random & \textbf{0.684} & 0.684 & 0.106 & 0.852 \\
+ & Uncertainty & 0.669 & 0.669 & 0.088 & 0.852 \\
+ & Diversity & 0.655 & 0.655 & 0.113 & 0.851 \\
+ & Hybrid & 0.655 & 0.655 & 0.106 & 0.851 \\
+ & All-pool & 0.669 & 0.669 & 0.119 & 0.852 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_learning_curves.pdf}
+\caption{Learning curves. Left: PyPI mean target-campaign recall over 7 campaigns and 5 seeds. Right: npm mean malicious recall over 5 seeds. Horizontal lines mark the frozen model and all-pool updating.}
+\label{fig:curves}
+\end{figure*}
+
+\textbf{PyPI.} Diversity sampling reaches 0.993 mean target recall at 50 labels, compared with 0.760 for random querying, 0.707 for uncertainty, 0.749 for hybrid and 0.699 for the frozen model, at an empirical FPR of 0.041. Its curve rises sharply between 25 and 35 labels, once selections reach the unfamiliar campaign code. The normalised area under the target-recall curve is 0.827 for diversity, 0.757 for random, 0.728 for uncertainty and 0.719 for hybrid. Diversity met the success criterion (target recall $\ge 0.8$, FPR $\le 0.10$) within 50 labels in all 35 PyPI scenarios, compared with 71.4\% for random, 65.7\% for hybrid and 57.1\% for uncertainty. Target recall is not overall accuracy: overall malicious recall for diversity is 0.812.
+
+\textbf{Per-campaign view.} Fig.~\ref{fig:campaigns} shows that the advantage is concentrated. Five campaigns reach near-perfect target recall under every strategy, whereas \texttt{2026-03-roboat-addition} and \texttt{2026-05-eth-security-auditor} reach 1.000 only with diversity (random: 0.100 and 0.267). The paired campaign-level bootstrap difference between diversity and random at 50 labels is $+0.233$ with a descriptive 95\% interval of $[0.000, 0.514]$ over seven campaign means. At 20 labels the difference is $-0.044$ $[-0.224, 0.129]$. These intervals are descriptive rather than confirmatory.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_per_campaign.pdf}
+\caption{PyPI target-campaign recall at 50 added labels, per campaign (mean of 5 seeds). Two campaigns drive the diversity advantage.}
+\label{fig:campaigns}
+\end{figure}
+
+\textbf{npm.} No strategy clearly wins on npm (Fig.~\ref{fig:npm}). Random querying gives the highest recall, 0.684, against 0.642 for the frozen model, but its mean FPR of 0.106 exceeds the 10\% design ceiling. Naive Bayes reaches 0.677 recall at 0.069 FPR without any added labels. No strategy met the success criterion in any npm scenario. Because npm lacks campaign ground truth, these results describe grouped pool updating rather than campaign adaptation.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_npm.pdf}
+\caption{npm recall and empirical FPR at 50 added labels (references at their only budget). The dashed line marks the 10\% validation design ceiling.}
+\label{fig:npm}
+\end{figure}
+
+\textbf{Deployed models.} The tools ship the frozen first-seed models, selected before outcomes were known. Table~\ref{tab:app} reports their held-out metrics.
+
+\begin{table}[t]
+\caption{Models Shipped in the Tools (Frozen, Seed 0, No Added Labels)}
+\label{tab:app}
+\centering
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Metric & PyPI$^{\dagger}$ & npm \\
+\midrule
+Recall & 0.754 & 0.714 \\
+Precision & 0.991 & 0.833 \\
+Empirical FPR & 0.056 & 0.125 \\
+Average precision & 0.993 & 0.821 \\
+Review threshold & 0.341 & 0.313 \\
+\bottomrule
+\multicolumn{3}{@{}l}{\footnotesize $^{\dagger}$Mean over the 7 campaign evaluation sets.}
+\end{tabular}
+\end{table}
+
+%=========================================================================================
+\section{Prototype Tools}
+\label{sec:tools}
+
+\textbf{Desktop application.} A Tkinter application (Fig.~\ref{fig:app}) scans a local archive with a PyPI/npm switch. It shows a colour-coded verdict, a score gauge drawn against the review threshold, review clues with file and line locations, and a JSON report. Review clues are presentation-only lexical observations, such as process-launch, network, decoding, dynamic-code and environment-variable APIs, URL literals and install hooks. They never enter the model.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_app.png}
+\caption{Desktop application scanning a harmless synthetic demo package built for testing. The score (35.05\%) exceeds the PyPI threshold (34.11\%), so the package is flagged for review with plain-language guidance.}
+\label{fig:app}
+\end{figure}
+
+\textbf{Install-time wrapper.} \texttt{safe-scan} wraps \texttt{pip install} and \texttt{npm install}. It resolves the requested packages and their registry-declared dependencies, downloads archives from allow-listed registry hosts, verifies SHA-256 or SRI integrity hashes, scans each archive and asks before running the original install command. In live checks, \texttt{six} scored 3.05\% and \texttt{tzdata} 20.81\% against the 34.11\% PyPI threshold. The widely used npm package \texttt{ms} scored 35.45\% against 31.27\% and was flagged, which is almost certainly a false alarm and illustrates the npm model's limits. Packages larger than the reader limits, such as \texttt{numpy}, are not scored.
+
+\textbf{Plain-language guidance.} Because a raw score such as 3\% is easily misread as a probability, every result includes guidance: \emph{low concern} for PyPI scores below half the threshold, \emph{close to the threshold} for the upper half, \emph{limited confidence} for any unflagged npm score, \emph{review before installing} when flagged, and \emph{not scanned} on abstention. The bands follow the evaluation data: PyPI malicious packages missed by the frozen model scored mostly in the upper half below the threshold, whereas missed npm packages appeared at every score level.
+
+\textbf{Integrity and testing.} Model files are plain numeric arrays with checksums and are loaded without pickle. The runtime reader, representation and predictor source files must match hashes recorded in the model metadata. The repository's 98 automated tests pass. They recompute reported metrics, check oracle accounting and artifact hashes, and verify non-execution and abstention.
+
+%=========================================================================================
+\section{Threats to Validity}
+
+\textbf{Small, presumed-clean negative sets.} Each PyPI evaluation contains 54 presumed negatives and each npm evaluation 31--32. Even with zero observed false positives, the one-sided exact 95\% upper bound~\cite{clopper1934use} with 54 independent clean examples is $1-0.05^{1/54}\approx0.054$. Label uncertainty and within-group dependence make this optimistic. The 10\% FPR ceiling is a design choice, not an operational guarantee.
+
+\textbf{Prevalence.} Evaluation sets are mostly malicious; a constant-positive predictor would already achieve average precision of 0.86 on PyPI and 0.50 on npm. High average precision must be read against these controls.
+
+\textbf{Concentrated effect.} The PyPI diversity advantage is driven by two of seven campaigns, and five seeds do not create independent campaigns. A larger set of independently adjudicated campaigns is needed before any general label-saving claim.
+
+\textbf{Temporal and label assumptions.} Source-addition timestamps are proxies for availability. Campaign labels come from a public catalogue and were not re-adjudicated by multiple analysts. Grouping uses the full corpus retrospectively and is available only to the evaluator.
+
+\textbf{Representation and scope.} The model reads lexical patterns and does not observe behaviour. Hashing collisions, token limits and unsupported content can hide payloads, and large packages are excluded. Only one model family was studied, and the scores are uncalibrated.
+
+%=========================================================================================
+\section{Conclusion}
+
+We presented a static, never-execute pipeline for malicious-package detection in PyPI and npm, together with a leakage-controlled retrospective study of active-learning adaptation. On seven source-reported PyPI campaigns, diversity sampling raised mean target-campaign recall from 0.699 to 0.993 with 50 added labels, compared with 0.760 for random querying. The gain is concentrated in campaigns whose code differs most from historical data. On npm, no strategy clearly beat random querying or naive Bayes. Future work should add independently reviewed clean packages for low-FPR evaluation, calibrate scores, obtain npm campaign labels and evaluate prospectively on future data.
+
+\section*{Data and Code Availability}
+All experiments were static; no package code was installed or executed. Experiment manifests record parameters, seeds, commands and input and output hashes. Raw malicious archives are not redistributed. Reproduction requires the same source dataset revision and the recorded environment.
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}

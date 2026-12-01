@@ -1,0 +1,129 @@
+% Bibliography for the MalPkg IEEE paper.
+% Every entry was checked against its primary source on 2026-12-01
+% (arXiv abstract pages, USENIX, JMLR, UW-Madison MINDS, arXiv/ICLR listing,
+% Biometrika records, GitHub, and the official PyPI, OSV and npm documentation).
+
+@inproceedings{chen2023continuous,
+  author    = {Yizheng Chen and Zhoujie Ding and David Wagner},
+  title     = {Continuous Learning for {Android} Malware Detection},
+  booktitle = {Proc. 32nd USENIX Security Symposium (USENIX Security 23)},
+  address   = {Anaheim, CA, USA},
+  publisher = {USENIX Association},
+  pages     = {1127--1144},
+  year      = {2023},
+  url       = {https://www.usenix.org/conference/usenixsecurity23/presentation/chen-yizheng}
+}
+
+@misc{minnei2026label,
+  author       = {Luca Minnei and Cristian Manca and Giorgio Piras and Angelo Sotgiu and Maura Pintor and Daniele Ghiani and Davide Maiorca and Giorgio Giacinto and Battista Biggio},
+  title        = {Label-efficient Training Updates for Malware Detection over Time},
+  howpublished = {arXiv preprint arXiv:2603.28396},
+  year         = {2026},
+  url          = {https://arxiv.org/abs/2603.28396}
+}
+
+@misc{gao2025malguard,
+  author       = {Xingan Gao and Xiaobing Sun and Sicong Cao and Kaifeng Huang and Di Wu and Xiaolei Liu and Xingwei Lin and Yang Xiang},
+  title        = {{MalGuard}: Towards Real-Time, Accurate, and Actionable Detection of Malicious Packages in {PyPI} Ecosystem},
+  howpublished = {arXiv preprint arXiv:2506.14466},
+  year         = {2025},
+  url          = {https://arxiv.org/abs/2506.14466}
+}
+
+@misc{montaruli2025one,
+  author       = {Biagio Montaruli and Luca Compagna and Serena Elisa Ponta and Davide Balzarotti},
+  title        = {One Detector Fits All: Robust and Adaptive Detection of Malicious Packages from {PyPI} to Enterprises},
+  howpublished = {arXiv preprint arXiv:2512.04338},
+  year         = {2025},
+  url          = {https://arxiv.org/abs/2512.04338}
+}
+
+@misc{guo2026cutting,
+  author       = {Wenbo Guo and Chengwei Liu and Ming Kang and Yiran Zhang and Jiahui Wu and Zhengzi Xu and Vinay Sachidananda and Yang Liu},
+  title        = {Cutting the {Gordian} Knot: Detecting Malicious {PyPI} Packages via a Knowledge-Mining Framework},
+  howpublished = {arXiv preprint arXiv:2601.16463},
+  year         = {2026},
+  url          = {https://arxiv.org/abs/2601.16463}
+}
+
+@techreport{settles2009active,
+  author      = {Burr Settles},
+  title       = {Active Learning Literature Survey},
+  institution = {University of Wisconsin--Madison},
+  type        = {Computer Sciences Technical Report},
+  number      = {1648},
+  year        = {2009}
+}
+
+@inproceedings{sener2018active,
+  author    = {Ozan Sener and Silvio Savarese},
+  title     = {Active Learning for Convolutional Neural Networks: A Core-Set Approach},
+  booktitle = {Proc. Int. Conf. Learning Representations (ICLR)},
+  year      = {2018},
+  url       = {https://arxiv.org/abs/1708.00489}
+}
+
+@article{pedregosa2011scikit,
+  author  = {Fabian Pedregosa and Ga{\"e}l Varoquaux and Alexandre Gramfort and Vincent Michel and Bertrand Thirion and Olivier Grisel and Mathieu Blondel and Peter Prettenhofer and Ron Weiss and Vincent Dubourg and Jake Vanderplas and Alexandre Passos and David Cournapeau and Matthieu Brucher and Matthieu Perrot and {\'E}douard Duchesnay},
+  title   = {Scikit-learn: Machine Learning in {P}ython},
+  journal = {Journal of Machine Learning Research},
+  volume  = {12},
+  number  = {85},
+  pages   = {2825--2830},
+  year    = {2011}
+}
+
+@article{clopper1934use,
+  author  = {C. J. Clopper and E. S. Pearson},
+  title   = {The Use of Confidence or Fiducial Limits Illustrated in the Case of the Binomial},
+  journal = {Biometrika},
+  volume  = {26},
+  number  = {4},
+  pages   = {404--413},
+  year    = {1934},
+  doi     = {10.2307/2331986}
+}
+
+@misc{datadog_dataset,
+  author       = {{DataDog}},
+  title        = {Malicious Software Packages Dataset},
+  howpublished = {GitHub repository, commit 6bb9b6307576c3a987f26ed301358dbab8216589},
+  url          = {https://github.com/DataDog/malicious-software-packages-dataset}
+}
+
+@misc{kam193_catalogue,
+  author       = {Kamil Ma{\'n}kowski},
+  title        = {Bad Packages: A Collection of Malicious Package Campaigns},
+  howpublished = {Web catalogue; campaign data at github.com/kam193/package-campaigns, commit f025ac124cc85f80b3a10f9fd32bd51216994ca6},
+  url          = {https://bad-packages.kam193.eu/}
+}
+
+@misc{chainguard_benchmark,
+  author       = {John Speed Meyers and Zachary Newman},
+  title        = {Taming Bad {Python} Packages: Assessing {Python} Malware Detectors with a Benchmark Dataset},
+  howpublished = {Chainguard Unchained blog},
+  month        = aug,
+  year         = {2023},
+  url          = {https://www.chainguard.dev/unchained/taming-bad-python-packages-assessing-python-malware-detectors-with-a-benchmark-dataset}
+}
+
+@misc{pypi_json_api,
+  author       = {{PyPI}},
+  title        = {{JSON} {API}},
+  howpublished = {PyPI documentation},
+  url          = {https://docs.pypi.org/api/json/}
+}
+
+@misc{osv_batch,
+  author       = {{OSV}},
+  title        = {{POST} /v1/querybatch},
+  howpublished = {OSV API documentation},
+  url          = {https://google.github.io/osv.dev/post-v1-querybatch/}
+}
+
+@misc{npm_scripts,
+  author       = {{npm Docs}},
+  title        = {Scripts},
+  howpublished = {npm CLI v11 documentation},
+  url          = {https://docs.npmjs.com/cli/v11/using-npm/scripts/}
+}
