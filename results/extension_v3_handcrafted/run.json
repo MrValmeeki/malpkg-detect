@@ -1,0 +1,56 @@
+{
+  "utc_started": "2026-12-10T16:06:01.766466+00:00",
+  "utc_finished": "2026-12-10T16:11:57.000681+00:00",
+  "budget": 100,
+  "features": [
+    "n_process_api",
+    "n_network_api",
+    "n_socket_api",
+    "n_decode_api",
+    "n_dynamic_code_api",
+    "n_dynamic_import_api",
+    "n_environment_api",
+    "n_packaging_setup_api",
+    "n_url_literal",
+    "n_long_base64_alphabet_literal",
+    "n_file_write_mode_literal",
+    "setup_process_api",
+    "setup_network_api",
+    "setup_socket_api",
+    "setup_decode_api",
+    "setup_dynamic_code_api",
+    "setup_dynamic_import_api",
+    "setup_environment_api",
+    "setup_packaging_setup_api",
+    "setup_url_literal",
+    "setup_long_base64_alphabet_literal",
+    "setup_file_write_mode_literal",
+    "n_files",
+    "n_python_files",
+    "has_setup_py",
+    "python_chars",
+    "ast_nodes",
+    "parse_failures",
+    "signals_truncated",
+    "n_distinct_tags"
+  ],
+  "models": [
+    "handcrafted_rf",
+    "handcrafted_lr"
+  ],
+  "run": "extension_v3",
+  "input_sha256": {
+    "reports/extension_v3/handcrafted_features.csv": "3fae31772eb95589f78d0f7a14fb1d2ad3fc2b1288d8ca4a3943f459784df84c",
+    "results/extension_v3/splits.csv.gz": "764e29f19823644ef42a74159c58705feb5c0470d34eaea3b1c31e81f898b71b",
+    "results/extension_v3/base_splits.csv": "23168a1325bc302a38140e6b9d256f3001c8c57342c3a68cb615f3ae8888c014",
+    "results/extension_v3/queries.csv": "129c50fdc654738b85d79fde0998ae72965b44f0d8385009b703482fc6413856"
+  },
+  "code_sha256": {
+    "eval/handcrafted_baseline_v3.py": "4f56bca18e64a3cab8d971c443b228f6a65c542c987e363d564f29458fb65a1d",
+    "eval/run_extension_v3.py": "9c6dfa115bad594be758c26130158b1414e3b4b65606710f91db78e38bd64f79",
+    "models/pilot.py": "0705056a68fa98bee787a1dde51806cc65613ce013ea962eb95f3fea1bb8b47b"
+  },
+  "output_sha256": {
+    "metrics": "7bec833a3357dcc75133768b1d6919491ecdf800519c92f66e6608f50f08344f"
+  }
+}

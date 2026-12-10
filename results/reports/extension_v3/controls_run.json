@@ -1,0 +1,11 @@
+{
+  "utc_finished": "2026-12-05T17:28:49.113114+00:00",
+  "seed": 20261205,
+  "sample": 14000,
+  "per_period": 3000,
+  "counts": {
+    "historical": 3000,
+    "recent": 3000
+  },
+  "population": 957080
+}

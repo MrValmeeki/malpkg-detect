@@ -1,0 +1,36 @@
+{
+  "utc_started": "2026-12-10T16:56:36.517645+00:00",
+  "utc_finished": "2026-12-10T17:05:05.676609+00:00",
+  "budget": 100,
+  "config": {
+    "model": {
+      "family": "SGDClassifier",
+      "loss": "log_loss",
+      "alpha": 0.0001,
+      "max_iter": 1000,
+      "tol": 0.0001,
+      "class_weight": "balanced",
+      "average": false
+    }
+  },
+  "replication": {
+    "rows_compared": 620,
+    "expected": 620,
+    "max_abs_difference": 1.1102230246251565e-16,
+    "ok": true
+  },
+  "input_sha256": {
+    "results/extension_v3/splits.csv.gz": "764e29f19823644ef42a74159c58705feb5c0470d34eaea3b1c31e81f898b71b",
+    "results/extension_v3/base_splits.csv": "23168a1325bc302a38140e6b9d256f3001c8c57342c3a68cb615f3ae8888c014",
+    "results/extension_v3/queries.csv": "129c50fdc654738b85d79fde0998ae72965b44f0d8385009b703482fc6413856"
+  },
+  "code_sha256": {
+    "eval/optional_v3.py": "f91482edb180529d532a45e0a1bc633b48e1acd557cf4f606b72a8c7efdc0067",
+    "eval/run_extension_v3.py": "9c6dfa115bad594be758c26130158b1414e3b4b65606710f91db78e38bd64f79",
+    "models/pilot.py": "0705056a68fa98bee787a1dde51806cc65613ce013ea962eb95f3fea1bb8b47b"
+  },
+  "output_sha256": {
+    "metrics": "4c5cd56d1197813cea0d6fe6f804a5679441bcc7e35b59712abd4dbc7b239d43",
+    "calibration": "a5828c67fe36954882792d81e916be42c5eb7590d916186770d01558dd0c039e"
+  }
+}

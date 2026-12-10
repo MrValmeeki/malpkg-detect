@@ -1,0 +1,73 @@
+%% Elsevier (elsarticle) version for Computers & Security / Journal of Systems and Software.
+%% Shares every section, figure, table and the bibliography with main.tex (IEEE version).
+%% Build: tectonic -X compile main_elsevier.tex
+\documentclass[preprint,12pt]{elsarticle}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage[hyphens]{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage{lineno}
+\linenumbers
+\input{guarddog_numbers}
+\newlength{\figw}\setlength{\figw}{0.72\textwidth}
+% Shrink tables written for the IEEE two-column layout to the text width when needed.
+\usepackage{adjustbox}
+\setlength{\emergencystretch}{3em}
+\let\oldtabular\tabular\let\endoldtabular\endtabular
+\renewenvironment{tabular}{\begin{adjustbox}{max width=\linewidth}\oldtabular}{\endoldtabular\end{adjustbox}}
+
+\journal{Computers \& Security}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{Does Active Learning Help Malicious-Package Detectors Adapt to New Attack Families? A Re-evaluation on PyPI}
+
+\author[amrita]{Atharv Babu}
+\author[amrita]{Rajuri Pranav}
+\author[amrita]{Prakash Marimuthu\corref{cor}}
+\ead{k_prakash@blr.amrita.edu}
+\cortext[cor]{Corresponding author.}
+\affiliation[amrita]{organization={Department of Mechanical Engineering, Amrita School of Engineering, Bengaluru, Amrita Vishwa Vidyapeetham},
+            country={India}}
+
+\begin{abstract}
+\input{sections/abstract_short}
+\end{abstract}
+
+\begin{highlights}
+\input{sections/highlights}
+\end{highlights}
+
+\begin{keyword}
+software supply chain security \sep malicious packages \sep PyPI \sep active learning \sep concept drift \sep evaluation methodology \sep static analysis
+\end{keyword}
+
+\end{frontmatter}
+
+\input{sections/intro}
+\input{sections/related}
+\input{sections/data}
+\input{sections/method}
+\input{sections/results}
+\input{sections/discussion}
+\input{sections/tools}
+\input{sections/threats}
+\input{sections/conclusion}
+
+\section*{CRediT authorship contribution statement}
+% AUTHORS: fill in from https://www.elsevier.com/researcher/author/policies-and-guidelines/credit-author-statement
+\textbf{Atharv Babu:} [roles]. \textbf{Rajuri Pranav:} [roles]. \textbf{Prakash Marimuthu:} [roles].
+
+\section*{Declaration of competing interest}
+% AUTHORS: confirm.
+The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+\input{sections/ack}
+
+\bibliographystyle{elsarticle-num}
+\bibliography{refs}
+
+\end{document}

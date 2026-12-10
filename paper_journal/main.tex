@@ -1,0 +1,42 @@
+\documentclass[journal]{IEEEtran}
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage[hyphens]{url}
+\usepackage[hidelinks]{hyperref}
+\input{guarddog_numbers}
+\newlength{\figw}\setlength{\figw}{\columnwidth}
+
+\begin{document}
+
+\title{Does Active Learning Help Malicious-Package Detectors Adapt to New Attack Families? A Re-evaluation on PyPI}
+
+\author{Atharv Babu, Rajuri Pranav and Prakash Marimuthu%
+\thanks{The authors are with the Department of Mechanical Engineering, Amrita School of Engineering, Bengaluru, Amrita Vishwa Vidyapeetham, India (e-mail: its.atrv@gmail.com; pranavrajuri861@gmail.com; k\_prakash@blr.amrita.edu).}}
+
+\maketitle
+
+\begin{abstract}
+\input{sections/abstract}
+\end{abstract}
+
+\begin{IEEEkeywords}
+software supply chain security, malicious packages, PyPI, active learning, concept drift, evaluation methodology, static analysis
+\end{IEEEkeywords}
+
+\input{sections/intro}
+\input{sections/related}
+\input{sections/data}
+\input{sections/method}
+\input{sections/results}
+\input{sections/discussion}
+\input{sections/tools}
+\input{sections/threats}
+\input{sections/conclusion}
+\input{sections/ack}
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}

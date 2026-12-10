@@ -1,0 +1,40 @@
+%=========================================================================================
+\section{Background and Related Work}
+\label{sec:related}
+
+\subsection{Attacks through package registries}
+Open registries let anyone publish code that other developers install with one command. Ohm et al.\ catalogued real supply-chain attacks and showed that most malicious packages trigger their payload at installation time~\cite{ohm2020backstabber}. Ladisa et al.\ organised the attack surface into a taxonomy of more than one hundred attack vectors~\cite{ladisa2023sok}, and studies of npm show how dense dependency graphs and a small set of maintainer accounts amplify the reach of a single compromised package~\cite{zimmermann2019small,zahan2022weak}. Registry-level threats such as typosquatting and dependency confusion have been measured across ecosystems~\cite{taylor2020typosquatting,regthreats2023}. Python source distributions execute \texttt{setup.py} at install time and npm runs declared lifecycle scripts~\cite{npm_scripts}, which is why install-time containment~\cite{wyss2022wolf,ferreira2021permission} and pre-install scanning are both pursued. Attackers publish in waves of related packages; we call such a wave a \emph{campaign}. Recent empirical work on PyPI data-exfiltration packages documents this repetition and variation in detail~\cite{silentthieves2026}.
+
+\subsection{Detecting malicious packages}
+\textbf{Rule-based and differential analysis.} Early detectors flagged suspicious updates from changes in package behaviour~\cite{garrett2019suspicious,diffstatic2023}. MalOSS combined metadata, static and dynamic analysis and reported hundreds of previously unknown malicious packages~\cite{duan2021maloss}. LastPyMile compares a package with its source repository to locate injected code~\cite{vu2021lastpymile}, and Vu et al.\ evaluated PyPI's own malware checks, finding that rule-based scanners produce large numbers of false alarms on benign packages~\cite{vu2023badsnakes}. Industrial rule sets such as DataDog's GuardDog encode Semgrep and metadata heuristics~\cite{guarddog}; we use GuardDog as a rule baseline. Ohm and Stuke review practical detectors and their limitations~\cite{ohm2023sok}.
+
+\textbf{Machine-learning detectors.} Amalfi trains classifiers on hand-crafted static features of npm packages, adds a reproducer and clone detector, and retrains as new samples arrive~\cite{sejfia2022amalfi}. Ladisa et al.\ studied whether features and models transfer between npm and PyPI~\cite{ladisa2023crosslanguage}; Cerebro models malicious behaviour as API-call sequences shared across the two ecosystems and retrains with newly confirmed packages from a live monitoring system~\cite{zhang2025cerebro}. Halder et al.\ detect malicious packages from metadata alone~\cite{halder2024memptec}, and Samaana et al.\ combine metadata, code and textual features for PyPI~\cite{samaana2025ml}. Graph- and sequence-based approaches include SpiderScan~\cite{spiderscan2024}, DONAPI~\cite{huang2024donapi}, MalGuard, which derives sensitive APIs by graph centrality~\cite{gao2025malguard}, and PyGuard, which mines behavioural knowledge from existing tools' errors~\cite{guo2026cutting}. Dynamic and hybrid systems include OSCAR, deployed on an industrial mirror~\cite{zheng2024oscar}, and DySec~\cite{mehedi2026dysec}. Clustering installation scripts~\cite{clusterinstall2026}, multimodal cross-language fusion~\cite{clampd2026} and large language models~\cite{zahan2025socketai,llmupdates2025} are recent directions. Montaruli et al.\ study adversarial robustness and adaptation of package detectors from PyPI to enterprise settings, and tune their detector to low false-positive rates (0.1\% for registry maintainers)~\cite{montaruli2025one}.
+
+\textbf{Evaluation bias in package detection.} Two recent studies share our evaluation concerns. On 3,330 npm and PyPI versions, a group-aware protocol that keeps package versions, maintainers and name-similarity families together lowered the accuracy of a metadata detector by about 5.7 points relative to a naive split, and a model with AUC-ROC 0.98 reached only about 4\% precision at 0.1\% prevalence~\cite{metabias2026}. A second study examines how version context and the construction of benign controls affect machine-learning detection of malicious package updates~\cite{versionctx2026}. These findings motivate our group-aware splits, our uniformly sampled clean population and our low-FPR operating points.
+
+\subsection{Concept drift and label-efficient updating in malware detection}
+Malware classifiers age as attackers change. Transcend detects drifting samples with conformal evaluation~\cite{jordaney2017transcend,barbero2022transcending}; TESSERACT shows that spatial and temporal bias inflate published results and that experiments must respect time and realistic class ratios~\cite{pendlebury2019tesseract}, a point generalised by the pitfalls catalogued by Arp et al.~\cite{arp2022dos} and earlier by Allix et al.~\cite{allix2015relevant}. Active learning chooses which unlabelled samples an analyst should label~\cite{settles2009active,ren2021survey}. It has been applied to Windows malware~\cite{nissim2014novel}, combined with contrastive representations for Android~\cite{chen2023continuous}, compared under shared label budgets for Android and Windows~\cite{minnei2026label}, and used to adapt Windows detectors to real drifted malware with few samples~\cite{chen2025windrift}. Our query strategies are standard: entropy-based uncertainty~\cite{settles2009active}, information density~\cite{settles2008density}, core-set-style coverage~\cite{sener2018active} and BADGE~\cite{ash2020badge}.
+
+\subsection{Positioning}
+Table~\ref{tab:positioning} contrasts this study with the closest work. To our knowledge, no prior study evaluates label-efficient adaptation of a package detector to \emph{held-out} attack families under temporal, group-aware splits, with a uniformly sampled clean population and low-FPR operating points. The individual ingredients (static detection, retraining, active learning, drift-aware evaluation) are not new; the contribution is the evaluation and what it reveals.
+
+\begin{table*}[t]
+\caption{Comparison with closest related work, as described in each paper. \checkmark: addressed; $\circ$: partly; --: not addressed.}
+\label{tab:positioning}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Work & Ecosystem & Held-out families & Temporal split & Uniform clean sample & Low-FPR (1\%) & Label budget study \\
+\midrule
+Amalfi~\cite{sejfia2022amalfi} & npm & -- & $\circ$ & $\circ$ & -- & -- \\
+Cerebro~\cite{zhang2025cerebro} & npm, PyPI & -- & $\circ$ & $\circ$ & -- & $\circ$ (retraining) \\
+MalGuard~\cite{gao2025malguard} & PyPI & -- & $\circ$ & -- & -- & -- \\
+Montaruli et al.~\cite{montaruli2025one} & PyPI, enterprise & -- & $\circ$ & $\circ$ & \checkmark & -- \\
+Chen et al.~\cite{chen2023continuous} & Android & -- & \checkmark & $\circ$ & $\circ$ & \checkmark \\
+Minnei et al.~\cite{minnei2026label} & Android, Windows & -- & \checkmark & -- & \checkmark & \checkmark \\
+\textbf{This work} & PyPI & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark \\
+\bottomrule
+\end{tabular}
+\end{table*}

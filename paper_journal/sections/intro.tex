@@ -1,0 +1,23 @@
+%=========================================================================================
+\section{Introduction}
+
+Package registries such as PyPI and npm let developers install third-party code with a single command, and that convenience is an attack surface: a Python source distribution can run \texttt{setup.py} during installation and an npm package can declare install scripts that run automatically~\cite{npm_scripts,ohm2020backstabber}. Attackers exploit these hooks at scale and publish in waves of related packages. A detector trained on earlier attacks may miss a new wave, and labelling every new upload by hand is impossible, so a practical question for registry defenders is how quickly a detector can be brought up to date on a new attack family with a few analyst labels.
+
+Active learning addresses exactly this cost~\cite{settles2009active}, and it is well studied for Android and Windows malware under drift~\cite{chen2023continuous,minnei2026label,chen2025windrift}. Malicious-package detectors, however, are usually evaluated on random train/test splits of a curated dataset~\cite{gao2025malguard,samaana2025ml}, with small or hand-picked benign sets, at operating points far from those a registry could tolerate. Evaluation choices of this kind are known to inflate results in security machine learning~\cite{pendlebury2019tesseract,arp2022dos} and, more recently, in package detection specifically~\cite{metabias2026}.
+
+In an earlier, unpublished pilot version of this work (v1) we built a static, never-execute detector and a leakage-controlled protocol, and found that diversity sampling raised recall on seven held-out PyPI campaigns from 0.70 to 0.99 with 50 labels, well ahead of random querying (0.76). That study had three weaknesses that this paper addresses: it used 565 presumed-clean packages, only 54 per evaluation set; it had seven targets, with the advantage concentrated in two; and it evaluated at a 10\% false-positive rate, which no registry could deploy.
+
+This article re-examines the question with a much harder evaluation. We first reproduce the pilot results exactly from the raw archives. We then add 4,428 uniformly sampled PyPI packages to the clean population (nearly nine times its original size), widen the targets to 31 attack families that first appear after mid-2024, evaluate at a 1\% false-positive rate, and compare seven query strategies and four classifiers, together with a rule-based scanner, using family-level statistics.
+
+The answer changes. With a realistic clean population, a detector trained on history catches about half of the new families' records at 1\% FPR; 100 analyst labels raise this to between 0.59 and 0.71 depending on the strategy, against 0.93 if the whole pool is labelled. No strategy is reliably better than another across families, and diversity sampling, the pilot's winner, ranks sixth of seven. A controlled ablation shows why: the pilot's advantage depended on adaptation pools that were mostly malicious; with a realistic pool, farthest-first coverage spends its budget on unusual clean packages.
+
+\textbf{Contributions.}
+\begin{itemize}
+\item \emph{A replicable, static evaluation pipeline} for PyPI archives (the released tools also read npm archives) that never installs or executes code, whose recorded pilot results we reproduce bit-for-bit from the raw data (Sections~\ref{sec:observation}, \ref{sec:rq1}).
+\item \emph{A harder, open benchmark for adaptation}: 31 temporally held-out attack families, a uniformly sampled clean population of 4,988 packages with group-aware splits, and 1\% FPR operating points (Sections~\ref{sec:data}, \ref{sec:design}).
+\item \emph{An empirical comparison} of seven query strategies, four classifiers, a hand-crafted-feature baseline, a pretrained code-model baseline and the GuardDog rule scanner, with family-level non-parametric statistics, showing that label-efficient adaptation helps modestly and that no strategy dominates (Sections~\ref{sec:rq2}, \ref{sec:rq3}).
+\item \emph{A mechanism}: a pool-composition ablation showing that the benefit of diversity sampling depends on the share of malicious packages in the adaptation pool, a factor that curated evaluations silently control (Section~\ref{sec:rq4}).
+\item \emph{Open tools and artefacts}: a desktop scanner, an install-time wrapper for \texttt{pip} and \texttt{npm}, all manifests, and the scripts for every baseline (Sections~\ref{sec:tools}, \ref{sec:availability}).
+\end{itemize}
+
+We do not claim that active learning or any selector used here is new. The contribution is the evaluation and what it reveals about how adaptation results for package detectors should be measured.

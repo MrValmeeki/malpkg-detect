@@ -1,0 +1,81 @@
+{
+  "status": "complete",
+  "utc_started": "2026-12-05T20:01:32.378425+00:00",
+  "budgets": [
+    0,
+    10,
+    20,
+    30,
+    40,
+    50,
+    60,
+    70,
+    80,
+    90,
+    100
+  ],
+  "batch": 10,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "strategies": [
+    "random",
+    "uncertainty",
+    "diversity",
+    "hybrid"
+  ],
+  "fpr_points": {
+    "fpr10": 0.1,
+    "fpr01": 0.01
+  },
+  "code_sha256": {
+    "eval/run_extension_v3.py": "9c6dfa115bad594be758c26130158b1414e3b4b65606710f91db78e38bd64f79",
+    "models/pilot.py": "0705056a68fa98bee787a1dde51806cc65613ce013ea962eb95f3fea1bb8b47b"
+  },
+  "data": {
+    "controls_total": 4993,
+    "controls_suspect_dropped": 1,
+    "controls_used": 4988,
+    "control_groups": 4956,
+    "controls_by_period": {
+      "historical": 2791,
+      "recent": 2197
+    },
+    "positives": 2164,
+    "positive_families": 362,
+    "positives_by_period": {
+      "historical": 1221,
+      "future": 831,
+      "validation": 112
+    },
+    "targets": 31,
+    "targets_by_source": {
+      "similarity_family": 18,
+      "catalogue": 13
+    },
+    "ablation": {
+      "v1_controls_only": true,
+      "controls_used": 564,
+      "by_period": {
+        "recent": 286,
+        "historical": 278
+      }
+    }
+  },
+  "utc_finished": "2026-12-05T20:09:06.876842+00:00",
+  "evaluations": 3680,
+  "output_sha256": {
+    "scenarios.csv": "9132411e10e216acde86773dab080124307e026485801bfc2c8974d53ee5fadb",
+    "novelty.csv": "8ad12a2751e3313f9303757e8aff2ea01aa9a88108e7c18c483131872d7940e4",
+    "families.csv": "4504f4738a12010eaa8f2d6ba4e878dc2439cb9c8832c2bd4456fe139e7686ca",
+    "targets.csv": "843476cea3845259dee12cccc3105371215704573a1af0830727db44cc0a73c2",
+    "splits.csv.gz": "854fd3c66a74944086cdd090227ac9d61aa2f5dd6012207e0c8febebbf8305bd",
+    "metrics.csv": "fbf119b08ebdcb53f6430385095865a22d9c3763ebeb6eca6a6cf327781ed58e",
+    "queries.csv": "8bb1ad13ebcab699977706e8a5e3750a25bb7c361449a677a9d6e7b6eb25727c",
+    "base_splits.csv": "149bf0c6dec688ec7c8cb9e163de99aa021ffcc3f213756d3ddeb9a96d06aad8"
+  }
+}

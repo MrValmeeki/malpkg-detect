@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this software or data, please cite it as below."
+title: "MalPkg: static malicious-package detection and label-efficient adaptation to new attack families (PyPI)"
+authors:
+  - family-names: Babu
+    given-names: Atharv
+  - family-names: Pranav
+    given-names: Rajuri
+  - family-names: Marimuthu
+    given-names: Prakash
+    affiliation: "Amrita Vishwa Vidyapeetham, Bengaluru, India"
+repository-code: "https://github.com/MrValmeeki/malpkg-detect"
+keywords:
+  - software supply chain security
+  - malicious packages
+  - PyPI
+  - active learning
+  - static analysis

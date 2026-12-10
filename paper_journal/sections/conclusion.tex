@@ -1,0 +1,9 @@
+%=========================================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+
+We revisited label-efficient adaptation of a static malicious-package detector to new attack families. The results of our earlier pilot reproduce exactly from the raw data, but they do not survive a realistic evaluation. Against 4,988 uniformly sampled clean PyPI packages and 31 temporally held-out families, a detector trained on history finds about half of the new families' records at 1\% FPR, 100 analyst labels raise this to 0.59--0.71, and no query strategy is reliably better than another. Frozen pretrained code embeddings and a hand-crafted-feature forest are stronger without labels, the latter largely because malicious packages are small, but neither gains more from 100 labels than the shingle model. The earlier advantage of diversity sampling depended on adaptation pools that were mostly malicious. Future work should evaluate fine-tuned code models and other richer representations under the same protocol, obtain independently adjudicated family labels, extend the protocol to npm once family ground truth exists for it, and test adaptation prospectively on the live upload stream.
+
+\section*{Data and Code Availability}
+\label{sec:availability}
+All experiments were static; no package code was installed or executed. Code, manifests (seeds, parameters, input and output hashes), inventories with download URLs and SHA-256 digests, splits, per-scenario metrics and figure scripts are available at \url{https://github.com/MrValmeeki/malpkg-detect}; \texttt{EXTENSION\_V3.md} lists the commands. Raw malicious archives are not redistributed; they are available from the DataDog dataset at the recorded commit.

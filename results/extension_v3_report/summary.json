@@ -1,0 +1,57 @@
+{
+  "friedman": {
+    "statistic": 11.87499999999998,
+    "p": 0.06481620712176817,
+    "n_targets": 31,
+    "mean_ranks": {
+      "k-means repr.": 3.5483870967741935,
+      "Hybrid": 3.596774193548387,
+      "BADGE": 3.838709677419355,
+      "Uncertainty": 3.903225806451613,
+      "Random": 4.241935483870968,
+      "Diversity": 4.419354838709677,
+      "Density-weighted unc.": 4.451612903225806
+    },
+    "nemenyi_cd": 1.6181259171865976
+  },
+  "novelty": {
+    "spearman_gain": 0.28589424236650346,
+    "p_gain": 0.11896712837132442,
+    "spearman_frozen": -0.3432644581711136,
+    "p_frozen": 0.058680925883299366,
+    "n": 31
+  },
+  "final_budget": 100,
+  "scenarios": 155,
+  "targets": 31,
+  "pool_size_range": [
+    1680,
+    1921
+  ],
+  "eval_negatives_range": [
+    879,
+    881
+  ],
+  "data": {
+    "controls_total": 4993,
+    "controls_suspect_dropped": 1,
+    "controls_used": 4988,
+    "control_groups": 4956,
+    "controls_by_period": {
+      "historical": 2791,
+      "recent": 2197
+    },
+    "positives": 2164,
+    "positive_families": 362,
+    "positives_by_period": {
+      "historical": 1221,
+      "future": 831,
+      "validation": 112
+    },
+    "targets": 31,
+    "targets_by_source": {
+      "similarity_family": 18,
+      "catalogue": 13
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "utc_started": "2026-12-10T15:48:28.590843+00:00",
+  "utc_finished": "2026-12-10T16:03:25.673633+00:00",
+  "inventory_sha256": "741e41788a1ce22a34d9d21c0db92e0344982229564e8cdce313920dc3358a66",
+  "records": 6000,
+  "counts": {
+    "already_present": 13,
+    "downloaded": 5987
+  }
+}

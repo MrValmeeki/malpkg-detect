@@ -1,0 +1,59 @@
+{
+  "utc_started": "2026-12-08T11:42:52.470456+00:00",
+  "utc_finished": "2026-12-08T11:50:21.866718+00:00",
+  "budget": 100,
+  "features": [
+    "n_process_api",
+    "n_network_api",
+    "n_socket_api",
+    "n_decode_api",
+    "n_dynamic_code_api",
+    "n_dynamic_import_api",
+    "n_environment_api",
+    "n_packaging_setup_api",
+    "n_url_literal",
+    "n_long_base64_alphabet_literal",
+    "n_file_write_mode_literal",
+    "setup_process_api",
+    "setup_network_api",
+    "setup_socket_api",
+    "setup_decode_api",
+    "setup_dynamic_code_api",
+    "setup_dynamic_import_api",
+    "setup_environment_api",
+    "setup_packaging_setup_api",
+    "setup_url_literal",
+    "setup_long_base64_alphabet_literal",
+    "setup_file_write_mode_literal",
+    "n_files",
+    "n_python_files",
+    "has_setup_py",
+    "python_chars",
+    "ast_nodes",
+    "parse_failures",
+    "signals_truncated",
+    "n_distinct_tags"
+  ],
+  "models": [
+    "handcrafted_rf",
+    "handcrafted_lr"
+  ],
+  "run": "ablation",
+  "input_sha256": {
+    "reports/extension_v3/handcrafted_features.csv": "e8a5d02d24fea1b576bb3a4b6973a737245d8c24e0bc252f153bf1983fb026d1",
+    "results/extension_v3_ablation_s0/splits.csv.gz": "854fd3c66a74944086cdd090227ac9d61aa2f5dd6012207e0c8febebbf8305bd",
+    "results/extension_v3_ablation_s0/base_splits.csv": "149bf0c6dec688ec7c8cb9e163de99aa021ffcc3f213756d3ddeb9a96d06aad8",
+    "results/extension_v3_ablation_s0/queries.csv": "8bb1ad13ebcab699977706e8a5e3750a25bb7c361449a677a9d6e7b6eb25727c",
+    "results/extension_v3_ablation_s1/splits.csv.gz": "c0c439aef0d07d6ae2d5890e29122c6c837c503ba3ddbe8522e44168458c1a24",
+    "results/extension_v3_ablation_s1/base_splits.csv": "149bf0c6dec688ec7c8cb9e163de99aa021ffcc3f213756d3ddeb9a96d06aad8",
+    "results/extension_v3_ablation_s1/queries.csv": "f11fe38e180e9d4731d01c9c96dc3e9286b83658907d6a72c8db5032a27b948c"
+  },
+  "code_sha256": {
+    "eval/handcrafted_baseline_v3.py": "4f56bca18e64a3cab8d971c443b228f6a65c542c987e363d564f29458fb65a1d",
+    "eval/run_extension_v3.py": "9c6dfa115bad594be758c26130158b1414e3b4b65606710f91db78e38bd64f79",
+    "models/pilot.py": "0705056a68fa98bee787a1dde51806cc65613ce013ea962eb95f3fea1bb8b47b"
+  },
+  "output_sha256": {
+    "metrics": "77c2df0e35a7442eb015352e2d4000773b6aa7bd5ba8468de0892f2983710a51"
+  }
+}

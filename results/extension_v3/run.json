@@ -1,0 +1,70 @@
+{
+  "status": "complete",
+  "utc_started": "2026-12-05T18:03:04.347714+00:00",
+  "budgets": [
+    0,
+    10,
+    20,
+    30,
+    40,
+    50,
+    60,
+    70,
+    80,
+    90,
+    100
+  ],
+  "batch": 10,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "strategies": [
+    "random",
+    "uncertainty",
+    "diversity",
+    "hybrid",
+    "density_uncertainty",
+    "badge",
+    "kmeans"
+  ],
+  "fpr_points": {
+    "fpr10": 0.1,
+    "fpr01": 0.01
+  },
+  "code_sha256": {
+    "eval/run_extension_v3.py": "c9cf9fcf3b59c8022a8ce7a117dcdd480c917db67a8a56b4cfbb273d430e1b27",
+    "models/pilot.py": "0705056a68fa98bee787a1dde51806cc65613ce013ea962eb95f3fea1bb8b47b"
+  },
+  "data": {
+    "controls_total": 4993,
+    "controls_suspect_dropped": 1,
+    "controls_used": 4988,
+    "control_groups": 4956,
+    "controls_by_period": {
+      "historical": 2791,
+      "recent": 2197
+    },
+    "positives": 2164,
+    "positive_families": 362,
+    "positives_by_period": {
+      "historical": 1221,
+      "future": 831,
+      "validation": 112
+    },
+    "targets": 31,
+    "targets_by_source": {
+      "similarity_family": 18,
+      "catalogue": 13
+    }
+  },
+  "utc_finished": "2026-12-05T20:00:22.613563+00:00",
+  "evaluations": 14105,
+  "shards": [
+    "extension_v3_s0",
+    "extension_v3_s1"
+  ]
+}

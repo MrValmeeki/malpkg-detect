@@ -1,0 +1,146 @@
+%=========================================================================================
+\section{Results}
+\label{sec:results}
+
+\subsection{RQ1: The pilot results reproduce exactly}
+\label{sec:rq1}
+Starting from the raw archives (the DataDog dataset at its frozen commit and every control re-downloaded and hash-verified), we re-ran the full v1 pipeline. All intermediate tables (coverage, similarity edges, the experiment index, split summaries and target feasibility) are byte-identical to the recorded ones, and all 1,880 evaluations match the recorded metrics to within $1.1\times10^{-16}$. Table~\ref{tab:v1} restates the v1 headline: on the seven catalogue campaigns, diversity sampling reached 0.993 mean target recall after 50 labels against 0.760 for random querying, with the advantage concentrated in two campaigns. The rest of this section asks whether that result survives a realistic clean population, more families and a stricter operating point.
+
+\begin{table}[t]
+\caption{v1 replication (7 catalogue campaigns $\times$ 5 seeds, 54 presumed-clean packages per evaluation set, threshold at 10\% validation FPR). Identical to the recorded pilot results.}
+\label{tab:v1}
+\centering
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Strategy (50 labels) & Target recall & Overall recall & FPR \\
+\midrule
+Frozen (0 labels) & 0.699 & 0.802 & 0.070 \\
+Random & 0.760 & 0.816 & 0.054 \\
+Uncertainty & 0.707 & 0.813 & 0.065 \\
+Diversity & \textbf{0.993} & 0.812 & 0.041 \\
+Hybrid & 0.749 & 0.814 & 0.061 \\
+All-pool & 0.998 & 0.840 & 0.036 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{RQ2: Frozen detection at realistic false-alarm rates}
+\label{sec:rq2}
+With 879 presumed-clean packages in every evaluation set, the thresholds selected on validation data hold their nominal false-alarm rates: the frozen logistic model's empirical FPR is 0.8\% at the 1\% point and 11.0\% at the 10\% point (Table~\ref{tab:main}). At 1\% FPR the frozen model flags 51\% of all future malicious records and 51\% of target-family records on average; at 10\% FPR it flags 76\%. The families split sharply: twelve of the 31 are caught almost completely (frozen target recall $\ge 0.9$), while eleven are missed entirely at 1\% FPR.
+
+Translated to a registry stream in which 1\% of uploads are malicious, the 1\% operating point yields a precision of about 0.40, so roughly three of every five alerts would be false; at the 10\% operating point precision falls to about 0.07. The v1 evaluation, with 54 negatives per set, could not resolve either figure.
+
+Fig.~\ref{fig:models} compares classifiers on the same features. A linear SVM is the strongest frozen model (target recall 0.61 at 1\% FPR, against 0.51 for logistic regression, 0.44 for LightGBM and 0.36 for naive Bayes). \GDsentence
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\figw]{figures/fig_v3_models.pdf}
+\caption{Target-family recall at the 1\% validation-FPR threshold for each classifier: frozen, after 100 labels chosen by random or diversity sampling, and after all-pool updating; GuardDog's rules are frozen. Means over 31 target families (5 seeds each). GuardDog's discrete score overshoots the threshold (realised evaluation FPR 1.8\%; learned models 0.3--1.3\%). Random and diversity acquire the same label sets for every classifier, because they do not depend on the model.}
+\label{fig:models}
+\end{figure}
+
+\textbf{Hand-crafted features.} Table~\ref{tab:handcrafted} adds the hand-crafted-feature baselines. Among detectors without pretraining, the random forest is the strongest frozen one: it flags 67\% of target-family records at the 1\% threshold (realised FPR 0.7\%), against 51\% for logistic regression on shingles (13 families better, 5 worse; Wilcoxon $p=0.085$) and 61\% for the linear SVM ($p=0.46$); at a matched 1\% evaluation FPR it detects 71\% of target records against 52\% (logistic regression, $p=0.023$ uncorrected). At the 10\% threshold it flags 90\% frozen and 93\% after 100 random labels, more than GuardDog (88\%). With the whole pool labelled, however, it falls behind the shingle models (0.90 against 0.93 and 0.97). Most of the forest's advantage comes from package size. Malicious packages in our data are small (median 1,708 characters of Python, against about 14,000 for the clean controls), and without the six size-related descriptors the forest drops to 0.52 frozen, no better than logistic regression on shingles, and is lower than the full forest in every setting (17 families worse, 5 better after 100 random labels, $p=0.028$; all-pool $p=0.002$). Size is a legitimate signal, since many payloads are small droppers, but it is partly an artefact of our size-limited eligibility rules and is easy for an attacker to change, so we do not read these results as evidence that hand-crafted features generalise better to new families.
+
+\textbf{Pretrained code model.} UniXcoder embeddings with a logistic head are the strongest frozen detector (Table~\ref{tab:handcrafted}): they flag 73\% of target-family records at the 1\% threshold (realised FPR 0.8\%), against 51\% for logistic regression on shingles (15 families better, 1 worse; $p=0.005$), 61\% for the linear SVM ($p=0.10$) and 67\% for the hand-crafted forest ($p=0.080$), and their frozen average precision is the highest (0.92, against 0.84 for both shingle models). Labels help them little: 100 random or diversity labels change target recall by at most 0.02, and 100 labels chosen by uncertainty sampling in embedding space raise it by 0.06 to 0.79 ($p=0.11$; 3 families better, none worse). With the whole pool labelled they reach 0.85, below logistic regression (0.93, $p=0.068$) and the linear SVM (0.97, $p=0.018$) on shingles. At the 10\% threshold they do not beat GuardDog (0.83 frozen, 0.88 after uncertainty sampling, against 0.88). A general-purpose encoder thus transfers better to unseen families without labels, while the sparse lexical models, with far more features, learn more once many labels are available.
+
+\begin{table}[t]
+\caption{Hand-crafted-feature and pretrained-code-model baselines against shingle models and GuardDog (31 families $\times$ 5 seeds). Target recall at the 1\% validation-FPR threshold: frozen, after 100 labels (random, diversity) and all-pool; realised evaluation FPR and threshold-free target TPR at 1\% evaluation FPR for the frozen model. Means over families.}
+\label{tab:handcrafted}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+ & \multicolumn{4}{c}{Target recall @1\% FPR} & \multicolumn{2}{c}{Frozen} \\
+Model & Frozen & Rand. & Div. & All & FPR & TPR$_t$ \\
+\midrule
+Shingles, log.\ reg. & 0.514 & 0.589 & 0.617 & 0.930 & 0.008 & 0.521 \\
+Shingles, linear SVM & 0.611 & 0.706 & 0.710 & \textbf{0.969} & 0.009 & 0.601 \\
+GuardDog rules & 0.663 & -- & -- & -- & 0.018 & 0.524 \\
+Hand-crafted, log.\ reg. & 0.653 & 0.642 & 0.652 & 0.720 & 0.012 & 0.606 \\
+Hand-crafted, forest & 0.670 & 0.732 & 0.714 & 0.901 & 0.007 & 0.713 \\
+Hand-crafted, forest, no size & 0.517 & 0.612 & 0.534 & 0.804 & 0.016 & 0.483 \\
+UniXcoder, log.\ reg. & \textbf{0.730} & \textbf{0.745} & \textbf{0.730} & 0.847 & 0.008 & \textbf{0.728} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{RQ3: Label-efficient adaptation to unseen families}
+\label{sec:rq3}
+
+\begin{table*}[t]
+\caption{v3 main comparison: 31 target families $\times$ 5 seeds, logistic regression, 100 added labels (references at their only budget). Target recall at the validation thresholds, evaluation FPR at the 1\% threshold, threshold-free TPR at 1\% evaluation FPR for all malicious records, standardised partial AUC (FPR $\le$ 1\%), precision implied at 1\% prevalence and normalised area under the learning curve (nAUC, target recall at 1\% FPR, 0--100 labels). Means over families; 95\% bootstrap interval over families for the primary metric.}
+\label{tab:main}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+Strategy & \multicolumn{2}{c}{Target recall @1\% FPR} & Target recall @10\% & FPR @1\% & TPR@1\% (all) & pAUC$_{0.01}$ & Prec.\ @1\% prev. & nAUC \\
+\midrule
+Frozen (0 labels) & 0.514 & [0.36, 0.67] & 0.758 & 0.008 & 0.508 & 0.730 & 0.40 & -- \\
+Random & 0.589 & [0.45, 0.73] & 0.796 & 0.008 & 0.527 & 0.739 & 0.41 & 0.554 \\
+Uncertainty & 0.634 & [0.48, 0.78] & 0.803 & 0.014 & 0.519 & 0.736 & 0.32 & 0.564 \\
+Density-weighted unc. & 0.591 & [0.44, 0.74] & 0.814 & 0.007 & 0.521 & 0.741 & 0.48 & 0.537 \\
+Diversity & 0.617 & [0.46, 0.76] & 0.770 & 0.009 & 0.536 & 0.737 & 0.37 & 0.574 \\
+Hybrid & 0.673 & [0.52, 0.81] & 0.797 & 0.013 & 0.519 & 0.738 & 0.32 & 0.587 \\
+BADGE & 0.633 & [0.49, 0.77] & 0.819 & 0.010 & 0.529 & 0.743 & 0.38 & 0.565 \\
+k-means representatives & \textbf{0.708} & [0.58, 0.82] & \textbf{0.840} & 0.012 & 0.537 & 0.746 & 0.38 & \textbf{0.625} \\
+All-pool ($\approx$1,860 labels) & 0.930 & [0.85, 0.99] & 0.968 & 0.013 & 0.605 & 0.774 & 0.33 & -- \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_v3_main.pdf}
+\caption{(a) Mean target-family recall at the 1\% validation-FPR threshold as analyst labels are added (31 families, seeds averaged within each family). Dotted: frozen model; dashed: all-pool updating ($\approx$1,860 labels). (b) Mean rank of the seven strategies at 100 labels; strategies closer than the Nemenyi critical difference (bar) are not distinguishable at $\alpha=0.05$.}
+\label{fig:main}
+\end{figure*}
+
+Table~\ref{tab:main} and Fig.~\ref{fig:main} give the main result. Every strategy improves on the frozen model, but slowly: after 100 labels mean target recall at 1\% FPR rises from 0.51 to between 0.59 (random, density-weighted uncertainty) and 0.71 ($k$-means representatives), while labelling the entire pool ($\approx$1,860 labels) reaches 0.93. Overall malicious TPR at 1\% evaluation FPR barely moves (0.51 to 0.52--0.54), so the gains are specific to the new families rather than a general improvement.
+
+\textbf{No strategy is reliably better.} A Friedman test across the seven strategies over the 31 families is not significant ($\chi^2=11.9$, $p=0.065$); all mean ranks lie within the Nemenyi critical difference of 1.62 (Fig.~\ref{fig:main}b). Diversity in particular, the winner of the pilot study, ranks sixth of seven. Its paired difference from random is $+0.028$ in target recall at 1\% FPR (5 wins, 8 losses, 18 ties; Wilcoxon $p=0.97$) and $-0.025$ at 10\% FPR. Compared with the frozen model, diversity gains $+0.10$ (5 wins, 1 loss), which is nominally significant ($p=0.046$) but not after Holm correction ($p=0.32$). The same holds for the threshold-free target TPR at 1\% evaluation FPR. Most families are ties because they are either caught by every strategy, including the frozen model, or missed by all of them: 10 families reach full recall without any labels, while for 5 of the 11 families that the frozen model misses entirely, 100 labels chosen by random, uncertainty or diversity sampling never recover a target record in any seed; all-pool updating recovers four of these five.
+
+\textbf{Results hold across classifiers.} Because random and diversity selections are model-independent, the same acquired label sets can train the other classifiers (Fig.~\ref{fig:models}). For every shingle classifier, 100 labels add 4--11 points of target recall and all-pool updating adds 36--45; diversity and random remain within a few points of each other (linear SVM 0.710 vs.\ 0.706; LightGBM 0.533 vs.\ 0.489; naive Bayes 0.438 vs.\ 0.470). The hand-crafted forest gains less from labels (0.67 to 0.71--0.73 after 100, 0.90 with all of the pool), and the hand-crafted logistic regression gains almost nothing (Table~\ref{tab:handcrafted}).
+
+\textbf{Further variants.} Three variants of the logistic model change one factor each, on the same splits and label sets (the 16-bit baseline reproduces Table~\ref{tab:main} exactly). \emph{Wider hashing} (20 bits, about one million columns) changes little: target recall at 1\% FPR rises by at most 0.02 in any setting, with no significant difference over families (Wilcoxon $p\ge0.28$). \emph{Self-training}, which adds pool packages scoring above the 1\% threshold as pseudo-malicious and those below the pool median as pseudo-clean (97\% and 97--98\% correct), raises target recall at the 1\% threshold from 0.51 to 0.59 frozen and from 0.59 to 0.68 on top of 100 random labels ($p=0.008$ and $p=0.007$), but it also raises the realised FPR in every family (to 1.4\% and 1.6\%); at a matched 1\% evaluation FPR the gains are 0.05 and 0.06 ($p=0.066$ and $p=0.041$, uncorrected). \emph{Calibration}: the raw SGD probabilities underestimate risk (mean score 0.14 against an evaluation prevalence of 0.26; expected calibration error 0.14). Platt scaling or isotonic regression fitted on the validation set halves the error (0.07; Brier score 0.14 to 0.10) without changing any ranking-based result, so calibrated scores could be shown to analysts as probabilities, with the caveat that prevalence in a live stream is far lower.
+
+\subsection{RQ4: Why the pilot result does not transfer}
+\label{sec:rq4}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_v3_pool_ablation.pdf}
+\caption{Pool-composition ablation. Same 31 target families, splits, features and model; only the clean controls differ. (a) Only the 565 pilot-study controls: pools are 75\% malicious and evaluation sets contain 114 clean packages. (b) The full uniform clean population: pools are 28\% malicious and evaluation sets contain 879 clean packages. Target recall at the 10\% validation-FPR threshold (the 1\% threshold cannot be estimated from the roughly 56 validation controls available in (a)).}
+\label{fig:ablation}
+\end{figure*}
+
+\textbf{Pool composition explains the difference.} We repeated the v3 experiment with the same 31 targets, splits, features and model, but with only the 565 pilot-study controls (Fig.~\ref{fig:ablation}). Pools then become 75\% malicious, as in v1 (86\%), and diversity sampling again leads: 0.909 mean target recall at 10\% FPR after 100 labels, against 0.849 for random, 0.859 for hybrid and 0.791 for uncertainty (5 wins and 2 losses against random; Wilcoxon $p=0.11$). With the uniform clean population, the pool is 28\% malicious and diversity falls to 0.770, below random (0.796). The hand-crafted forest shows the same reversal: with the pilot controls diversity beats random at 10\% FPR (0.956 vs.\ 0.913; 7 wins, 1 loss, $p=0.067$), and with the uniform population it loses (0.871 vs.\ 0.929; 2 wins, 6 losses, $p=0.036$).
+
+\textbf{Where the labels go.} Table~\ref{tab:queries} shows the composition of the queried packages. Farthest-first coverage selects the packages least like anything already labelled. When the pool is mostly malicious, those outliers are mostly new malicious code (79\% of diversity's queries in v1). When the pool reflects the registry's long tail of ordinary packages, the outliers are mostly unusual clean packages: only 17\% of diversity's queries in v3 are malicious, fewer than random's 30\%. Uncertainty-based strategies, by contrast, query malicious packages over 90\% of the time in every setting. In all settings fewer than 2.5\% of queries hit the target family itself, because target families are small (median 4 records in a pool of 1,859); the gains in Table~\ref{tab:main} come mostly from labelling other new malicious code that shares features with the target.
+
+\begin{table}[t]
+\caption{Share of queried packages that are malicious, and that belong to the target family, by strategy and setting (all budgets).}
+\label{tab:queries}
+\centering
+\small
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+ & \multicolumn{2}{c}{v1 (7 targets)} & \multicolumn{2}{c}{v3 ablation} & \multicolumn{2}{c}{v3 (uniform)} \\
+Strategy & mal. & target & mal. & target & mal. & target \\
+\midrule
+Random & 0.85 & 0.018 & 0.74 & 0.013 & 0.30 & 0.005 \\
+Uncertainty & 0.99 & 0.009 & 0.94 & 0.011 & 0.93 & 0.017 \\
+Diversity & 0.79 & 0.023 & 0.52 & 0.006 & 0.17 & 0.001 \\
+Hybrid & 0.95 & 0.019 & 0.83 & 0.011 & 0.81 & 0.015 \\
+Density-weighted & -- & -- & -- & -- & 0.98 & 0.017 \\
+BADGE & -- & -- & -- & -- & 0.56 & 0.009 \\
+$k$-means repr. & -- & -- & -- & -- & 0.85 & 0.011 \\
+Pool share & 0.86 & 0.017 & 0.75 & -- & 0.28 & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Novelty.} The frozen model's target recall falls as the target family becomes more novel relative to the training data (Spearman $\rho=-0.34$, $p=0.059$, $n=31$), and diversity's gain over random rises with novelty ($\rho=0.29$, $p=0.12$), but neither association is significant with 31 families, and all targets are highly novel by this measure (median 0.94).

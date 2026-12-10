@@ -1,0 +1,73 @@
+%=========================================================================================
+\section{Static Observation and Representation}
+\label{sec:observation}
+
+\textbf{Bounded reader.} Archives (ZIP, TAR, gzip/bzip2/xz TAR and wheel) are read in memory by an isolated worker process with operating-system limits of 512\,MiB address space, 10\,s CPU time, 32 open files and a 15\,s wall-clock timeout. The reader caps the archive at 5\,MB, members at 300\,kB, total selected text at 3\,MB, expanded size at 30\,MB, member count at 5,000 and compression ratio at 200. It never installs, imports, extracts to disk or executes package code. Omitted members and decoding replacements are recorded; an incomplete observation makes the detector abstain rather than return a benign verdict.
+
+\textbf{Text view and features.} For PyPI, the model view is the concatenated Python source, including \texttt{setup.py}; for npm it is JavaScript/TypeScript source plus the root manifest's lifecycle scripts, read as inert strings. Paths, dates, labels and metadata are never features. Tokens matching \verb|[A-Za-z_][A-Za-z0-9_]+| are lower-cased; at most 100,000 characters and 10,000 tokens are observed. Each window of five consecutive tokens is hashed with SHA-256~\cite{broder1997resemblance}, and the first 16 bits select one of 65,536 binary columns~\cite{weinberger2009hashing}. Inverse document frequencies are fitted on each scenario's historical training data only, and rows are L2-normalised. Fig.~\ref{fig:pipeline} summarises the pipeline.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_pipeline.pdf}
+\caption{Static detection pipeline and active-learning loop. Packages are read as text in a resource-limited worker; the classifier score is compared with a validation-selected threshold to flag, not flag, or abstain.}
+\label{fig:pipeline}
+\end{figure*}
+
+\textbf{Primary classifier.} Logistic regression trained by stochastic gradient descent (scikit-learn \texttt{SGDClassifier}~\cite{pedregosa2011scikit}; logistic loss, $\alpha=10^{-4}$, balanced class weights, at most 1,000 iterations, tolerance $10^{-4}$). It is refitted from scratch after every labelling round. Holding the classifier fixed attributes differences to the query strategy; Section~\ref{sec:models} tests whether conclusions hold for other classifiers.
+
+\textbf{Operating points.} A detector that screens every upload must run at a low false-alarm rate. At every round we select two thresholds on validation data,
+\begin{equation}
+\tau^{*}_{c} = \arg\max_{\tau:\ \mathrm{FPR}_{\mathrm{val}}(\tau)\le c} \mathrm{Recall}_{\mathrm{val}}(\tau), \qquad c \in \{0.10,\ 0.01\},
+\end{equation}
+with ties resolved toward the larger threshold. The 10\% point reproduces the pilot protocol; the 1\% point is the primary operating point of this study. Scores are uncalibrated and are not probabilities of maliciousness.
+
+%=========================================================================================
+\section{Study Design}
+\label{sec:design}
+
+\subsection{Research questions}
+\begin{itemize}
+\item[\textbf{RQ1}] \emph{Reproducibility.} Do the recorded pilot results reproduce exactly from the raw archives?
+\item[\textbf{RQ2}] \emph{Frozen detection at realistic false-alarm rates.} How much new malicious code does a detector trained on history catch at 1\% FPR against a uniform clean population, and how do linear, tree and rule-based detectors compare?
+\item[\textbf{RQ3}] \emph{Label-efficient adaptation.} With up to 100 analyst labels, which query strategy best recovers an unseen attack family, and is any difference statistically reliable across families?
+\item[\textbf{RQ4}] \emph{When does it help?} Does the benefit of a strategy depend on how novel the target family is, and where do the labels go?
+\end{itemize}
+
+\subsection{Protocols}
+\textbf{v1 (replication).} The pilot protocol (7 targets $\times$ 5 seeds, 565 presumed-clean controls, 54 per evaluation set, budgets 0--50 in batches of 5, threshold at 10\% validation FPR) is re-run unchanged from the raw archives to answer RQ1.
+
+\textbf{v3 (this study).} Every scenario is a pair (target family $t$, seed $s$), giving $31\times5=155$ scenarios:
+\begin{itemize}
+\item \emph{Training:} all historical positives and 80\% of historical control groups.
+\item \emph{Validation:} validation-period positives and the remaining 20\% of historical control groups.
+\item \emph{Pool and evaluation:} the target's identity units are split 60/40 between pool and evaluation; all other future families are split 60/40 as whole families; recent control groups are split 60/40 as whole groups. Splits are deterministic functions of the seed and of hashed identifiers.
+\end{itemize}
+Each pool contains 1,680--1,921 packages (median 1,859), of which 69--78\% are presumed clean, and each evaluation set contains 879--881 presumed-clean controls, sixteen times as many as v1. Budgets run from 0 to 100 added labels in batches of 10.
+
+\textbf{Oracle and accounting.} Selectors see only feature vectors and opaque hashed identifiers. A separate oracle reveals pool labels, rejects repeated or out-of-pool queries and charges every label, clean or malicious. After each batch the model is refitted on the training data plus all acquired labels and both thresholds are re-selected. References are the frozen model (0 added labels) and all-pool updating (every pool label).
+
+\subsection{Query strategies}
+Each round selects $b=10$ pool packages.
+\begin{itemize}
+\item \emph{Random}: uniform sampling.
+\item \emph{Uncertainty}: highest binary entropy $H(p)$ of the model score~\cite{settles2009active}.
+\item \emph{Density-weighted uncertainty}: $H(p)$ multiplied by the cosine similarity of the package to the pool centroid~\cite{settles2008density}.
+\item \emph{Diversity}: greedy farthest-first coverage, $x^{*}=\arg\min_{x\in\mathcal{U}}\max_{z\in\mathcal{L}}\cos(x,z)$, where $\mathcal{L}$ contains the training data and everything selected so far~\cite{sener2018active}.
+\item \emph{Hybrid}: diversity restricted to the $5b$ most uncertain candidates.
+\item \emph{BADGE}: $k$-means++ seeding on logistic-loss gradient embeddings $(p-\hat{y})\,x$~\cite{ash2020badge}.
+\item \emph{k-means representatives}: $k=b$ clusters of the pool, taking the member nearest each centre.
+\end{itemize}
+Random and diversity do not depend on the model, so the label sets they acquire can be reused to train other classifiers.
+
+\subsection{Other detectors}
+\label{sec:models}
+On the same features we train multinomial naive Bayes, a linear SVM (hinge-loss SGD) and LightGBM~\cite{ke2017lightgbm} (300 trees on the 2,048 columns with the highest $\chi^2$ score on the training data). Each is evaluated frozen, after the random and diversity label sets at 100 labels, and after all-pool updating. As a rule-based reference we run the source-code rules of GuardDog~3.2.0~\cite{guarddog}, DataDog's open-source package scanner, on the same files; its score is the number of distinct threat rules that fire plus 0.1 times the number of capability rules, thresholded on the same validation data. GuardDog's rules are maintained by the same organisation that curates the malicious dataset, which may favour it.
+
+As a hand-crafted-feature baseline in the style of Amalfi~\cite{sejfia2022amalfi} and MalGuard~\cite{gao2025malguard}, we compute 30 static features per package with the same isolated, bounded inspector: counts of eleven kinds of suspicious API use and literal (process, network, socket, decoding, dynamic code, dynamic import, environment and packaging-setup calls, URLs, long base64-alphabet strings and file-write modes), the same eleven counts restricted to \texttt{setup.py}, the number of distinct kinds present, and seven structural descriptors (files, Python files, presence of \texttt{setup.py}, Python characters, AST nodes, parse failures and truncation). We train a random forest (300 trees, balanced class weights) and a standardised logistic regression on $\log(1+x)$ of these features, with the same splits, label sets, validation thresholds and metrics as above. Because the structural descriptors other than the presence of \texttt{setup.py} grow with or depend on package size, we also train the forest without those six (24 features; ``no size''). We also test three variants of the logistic model: 20-bit instead of 16-bit hashing, self-training on pseudo-labelled pool packages, and probability calibration on the validation set (Section~\ref{sec:rq3}).
+
+As a pretrained-representation baseline, we embed the same Python text view with UniXcoder~\cite{guo2022unixcoder} (\texttt{microsoft/unixcoder-base}, weights frozen, CPU inference): the first four windows of 510 tokens per package are encoded and mean-pooled, the window vectors are averaged and the 768-dimensional result is L2-normalised. A logistic regression ($C=10$, balanced class weights) on these embeddings is evaluated frozen, with the reused random and diversity label sets, after all-pool updating, and with uncertainty sampling run in embedding space (batches of 10 up to 100 labels), on the same splits, thresholds and metrics.
+
+\subsection{Metrics and statistics}
+\textbf{Metrics.} Our primary metric is \emph{target recall at the 1\% validation threshold}: the fraction of held-out target-family records flagged. We also report the empirical evaluation FPR at that threshold, the threshold-free TPR at 1\% evaluation FPR (for all malicious records and for the target alone), standardised partial AUC up to 1\% FPR~\cite{mcclish1989pauc}, average precision~\cite{davis2006pr,saito2015pr} and the precision implied at an assumed 1\% malicious prevalence, $\pi\,\mathrm{TPR}/(\pi\,\mathrm{TPR}+(1-\pi)\,\mathrm{FPR})$.
+
+\textbf{Statistics.} The unit of analysis is the target family: seed results are averaged within a family before testing, because seeds of the same family are not independent. We compare diversity against every other strategy with two-sided Wilcoxon signed-rank tests~\cite{wilcoxon1945} over the 31 families, adjusted with Holm's procedure~\cite{holm1979simple}, report win/tie/loss counts and bootstrap 95\% intervals of the mean paired difference, and compare all seven strategies jointly with a Friedman test~\cite{friedman1937} and mean ranks with the Nemenyi critical difference~\cite{demsar2006statistical}. Novelty of a target is $1-\overline{\max_{z\in\text{train}}\cos(x,z)}$ over its evaluation records; we relate it to the diversity$-$random gain with Spearman's $\rho$.

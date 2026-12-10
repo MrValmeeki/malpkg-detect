@@ -1,0 +1,14 @@
+{
+  "utc_started": "2026-12-10T16:43:56.785857+00:00",
+  "utc_finished": "2026-12-10T16:55:09.507376+00:00",
+  "records": 6000,
+  "eligible": 4428,
+  "mismatches_vs_recorded_coverage": 0,
+  "mismatch_examples": [],
+  "output_sha256": "f10af52c3fee64174b7d320ff82c8135c63f8e855bc3fd76b9cddd308abb61b6",
+  "code_sha256": {
+    "extract/rebuild_control_signatures_v3.py": "89028c8c7fbce49b97c421294ee7c0329304722a2132c717518d68aa2243648a",
+    "extract/inspect_source.py": "6d3d0ae5db17e133955a86c1bf133cc8d424ebe764f9eb3a6462342cda13b845",
+    "extract/bounded_reader.py": "6536e9bd224f582ff593c1d318377732a639ea17a22720fa388a6195b65ee5c6"
+  }
+}

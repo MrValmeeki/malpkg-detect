@@ -1,0 +1,53 @@
+%=========================================================================================
+\section{Data}
+\label{sec:data}
+
+Table~\ref{tab:data} summarises every source. All raw archives were obtained from public sources at frozen revisions, checked against registry or Git integrity hashes, and processed only by the bounded static reader of Section~\ref{sec:observation}.
+
+\subsection{Malicious packages}
+The malicious corpus contains 2,530 PyPI archives from the DataDog malicious software packages dataset at a frozen commit~\cite{datadog_dataset}: 2,502 labelled \emph{malicious intent} and 28 \emph{compromised library}. These are provider labels, not independent adjudications. For each archive we verified its Git blob identifier and traced identical blobs back through earlier repository paths; the date at which a record became available to a defender (its \emph{effective date}) is the later of the provider's discovery date and the first commit that added an identical blob. Fig.~\ref{fig:years} shows the resulting distribution. After bounded reading, 2,164 PyPI archives have a complete, non-empty Python view and are eligible.
+
+\subsection{Attack families}
+\label{sec:families}
+A detector should be evaluated on attacks it has never seen, so we need to know which malicious records belong together. We combine four relations: (i) source-reported campaign identifiers from a public catalogue~\cite{kam193_catalogue}, which match 402 corpus records to 59 campaigns; (ii) canonical package identity; (iii) exact equality of the Python content fingerprint; and (iv) code similarity, linking records whose five-token-shingle Jaccard similarity is at least 0.8. The connected components of the union of these relations are \emph{families}. The 2,164 eligible PyPI positives form 362 families. A family's period is determined by its \emph{earliest} effective date, so no family ever straddles a temporal boundary: 1,221 positives (families first seen before 2024) are historical, 112 (first seen January--June 2024) are validation data, and 831 (first seen from July 2024) are future data.
+
+A future family is an adaptation \emph{target} if it has at least three eligible records and at least two identity units, which is the minimum needed to place unseen package identities on both sides of a pool/evaluation split. Thirty-one families qualify: 13 carry a catalogue campaign label and 18 are uncatalogued similarity families. The pilot study used seven catalogue campaigns selected under a stricter rule; six of them remain targets here, and one (\texttt{2024-08-lab-artifacts-revshell}) is excluded because the family union links it to a similar record that became available in June 2024, which places the whole family in the validation period.
+
+\subsection{Clean controls}
+\label{sec:controls}
+The weakest point of most package-detection evaluations is the benign side: small, curated, or drawn from popular packages that look nothing like the long tail of a registry. We therefore assembled three control sets.
+\begin{itemize}
+\item \textbf{Popular (v1):} 605 archives sampled from the 15,000 most-downloaded PyPI projects, 287 eligible.
+\item \textbf{Benchmark (v1):} 343 archives from an independent 2023 random sample of PyPI~\cite{chainguard_benchmark}, 278 eligible.
+\item \textbf{Uniform (new):} a uniform random sample of 14,000 project names from the full PyPI simple index~\cite{pypi_simple_index} (958,264 projects at collection), excluding every name in the malicious corpus and the other control sets. Each sampled project was randomly assigned to one period and contributed at most one source distribution: a release uploaded before 2024 (\emph{historical}) or from July 2024 onward (\emph{recent}). Releases for which PyPI's JSON API lists any advisory were skipped, every download was checked against PyPI's SHA-256 digest, and collection stopped at 3,000 archives per period. Of these 6,000 archives, 2,515 historical and 1,913 recent ones are eligible.
+\end{itemize}
+Controls were grouped by project name, content fingerprint and 0.8-Jaccard similarity; one control whose code was near-identical to a malicious record was removed as suspect, and four controls whose group spanned both periods were dropped. In total 4,988 presumed-clean controls are used: 2,791 historical (training and validation) and 2,197 recent (pool and evaluation). Presence on PyPI and the absence of advisories do not prove that code is clean, so we call these controls \emph{presumed} negatives throughout.
+
+\begin{table}[t]
+\caption{Data sources and eligible records (all PyPI).}
+\label{tab:data}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Source & Acquired & Eligible \\
+\midrule
+DataDog malicious PyPI archives~\cite{datadog_dataset} & 2,530 & 2,164 \\
+\quad historical / validation / future & & 1,221 / 112 / 831 \\
+\quad families (all / target) & & 362 / 31 \\
+Popular controls (v1) & 605 & 287 \\
+2023 benchmark controls (v1)~\cite{chainguard_benchmark} & 343 & 278 \\
+Uniform PyPI controls, historical (new) & 3,000 & 2,515 \\
+Uniform PyPI controls, recent (new) & 3,000 & 1,913 \\
+Controls used after grouping (hist.\ / recent) & & 2,791 / 2,197 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\figw]{figures/fig_years.pdf}
+\caption{Malicious PyPI archives by year of addition to the source dataset (all 2,530 blob identifiers verified).}
+\label{fig:years}
+\end{figure}

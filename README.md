@@ -33,6 +33,9 @@ This project does three things:
 | `data/` | Small data samples (inventories) and `DATASETS.md` with links to the full datasets |
 | `results/` | Metric tables, learning curves, figures, logs, screenshots; `results/reports/` holds data-quality, provenance and preprocessing evidence |
 | `paper/` | Draft paper (added separately) |
+| `paper_journal/` | Journal manuscript (v3 re-evaluation): LaTeX source and PDFs in IEEE and Elsevier layouts |
+| `EXTENSION_V3.md` | Commands, parameters and outputs of the v3 re-evaluation |
+| `CITATION.cff` | How to cite this repository |
 | `slides/` | Presentation (`.pptx` and `.pdf`) |
 
 `code/data`, `code/results` and `code/reports` are links to the top-level folders, so the scripts find their
@@ -86,7 +89,7 @@ The pipeline entry points, in order, are:
 Every run writes a `run.json` manifest with its seeds, parameters and output hashes. Only use these scripts in an
 isolated research environment, and never install or run the downloaded packages.
 
-## Main results
+## Main results (v1 pilot)
 
 Recall on the new (held-out) PyPI campaign after 50 added labels. These are means over 7 campaigns × 5 seeds,
 from `results/extension_report_v1/final_comparison.csv`:
@@ -110,3 +113,34 @@ from `results/extension_report_v1/final_comparison.csv`:
 - Clean controls are *presumed* clean, not proven clean.
 - The clean test sets are small (54 per PyPI scenario).
 - The model reads code as text, so it does not observe behaviour.
+
+## Journal re-evaluation (v3)
+
+The pilot results above use a small curated clean set. The journal manuscript in `paper_journal/` re-evaluates
+the same question on PyPI only (npm was dropped because it has no family ground truth):
+
+- 4,988 presumed-clean packages, 4,428 of them drawn uniformly from the PyPI index;
+- 31 attack families first seen after June 2024, each held out in turn, 5 seeds each (155 scenarios);
+- thresholds chosen on validation data at 1% and 10% false-positive rate;
+- family-level Wilcoxon and Friedman tests.
+
+Target-family recall at the 1% FPR threshold, mean over 31 families (from `results/extension_v3*`):
+
+| Model | Frozen | Random, 100 labels | Diversity, 100 labels | All pool labelled |
+|---|---|---|---|---|
+| Shingles, logistic regression | 0.514 | 0.589 | 0.617 | 0.930 |
+| Shingles, linear SVM | 0.611 | 0.706 | 0.710 | 0.969 |
+| Hand-crafted features, random forest | 0.670 | 0.732 | 0.714 | 0.901 |
+| Hand-crafted, random forest, no size features | 0.517 | 0.612 | 0.534 | 0.804 |
+| UniXcoder embeddings, logistic regression | 0.730 | 0.745 | 0.730 | 0.847 |
+| GuardDog rules (frozen) | 0.663 | – | – | – |
+
+- 100 labels help modestly. No query strategy is reliably better than another (Friedman p = 0.065), and
+  diversity sampling ranks sixth of seven.
+- The pilot's diversity advantage returns only when the adaptation pool is mostly malicious, as with the small
+  curated clean set (pool-composition ablation).
+- The hand-crafted forest's advantage comes mostly from package size.
+- Frozen UniXcoder embeddings are the best detector without labels but gain little from 100 labels.
+
+Every run writes a `run.json` manifest; `EXTENSION_V3.md` lists the commands.
+
