@@ -135,6 +135,7 @@ def main():
         novelty=nov, frozen=frozen_rec, random=at('random', final_budget)['fpr01_target_recall'],
         diversity=at('diversity', final_budget)['fpr01_target_recall'], uncertainty=at('uncertainty', final_budget)['fpr01_target_recall'],
         all_pool=at('all_pool')['fpr01_target_recall']))
+    pt.index = pt.index.str.strip()  # one source family name carries a trailing space
     pt.sort_values('novelty').to_csv(OUT / 'per_target.csv')
 
     summary.update(final_budget=int(final_budget), scenarios=len(scen), targets=int(scen.target.nunique()),

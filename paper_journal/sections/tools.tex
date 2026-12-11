@@ -2,11 +2,5 @@
 \section{Prototype Tools}
 \label{sec:tools}
 
-The detector ships as a desktop application, a JSON command-line scanner and \texttt{safe-scan}, an install-time wrapper for \texttt{pip} and \texttt{npm}. \texttt{safe-scan} resolves the requested packages and their registry-declared dependencies, downloads archives only from allow-listed registry hosts, verifies SHA-256 or SRI integrity hashes, scans each archive and asks before running the original install command (Fig.~\ref{fig:safescan}). Every result carries plain-language guidance (\emph{low concern}, \emph{close to the threshold}, \emph{limited confidence}, \emph{review before installing}, \emph{not scanned}) because a raw score such as 3\% is easily misread as a probability. Model files are plain numeric arrays loaded without \texttt{pickle}, and the runtime reader and predictor must match hashes recorded in the model metadata. The tools ship the frozen first-seed v1 models; Section~\ref{sec:rq2} shows why their scores should be read as triage signals rather than verdicts.
+The detector ships as a desktop application, a JSON command-line scanner and \texttt{safe-scan}, an install-time wrapper for \texttt{pip} and \texttt{npm}. \texttt{safe-scan} resolves the requested packages and their registry-declared dependencies, downloads archives only from allow-listed registry hosts, verifies SHA-256 or SRI integrity hashes, scans each archive and asks before running the original install command. Every result carries plain-language guidance (\emph{low concern}, \emph{close to the threshold}, \emph{limited confidence}, \emph{review before installing}, \emph{not scanned}) because a raw score such as 3\% is easily misread as a probability. Model files are plain numeric arrays loaded without \texttt{pickle}, and the runtime reader and predictor must match hashes recorded in the model metadata. The tools ship the frozen first-seed v1 (pilot) models, not models trained under the v3 protocol, and in a recorded run they flagged the popular npm package \texttt{ms}, almost certainly a false alarm; Section~\ref{sec:rq2} shows why their scores should be read as triage signals rather than verdicts.
 
-\begin{figure}[t]
-\centering
-\includegraphics[width=\figw]{figures/fig_safescan.pdf}
-\caption{Terminal output of \texttt{safe-scan} in scan-only mode (excerpt of a recorded live run). \texttt{six} and \texttt{tzdata} are not flagged; the npm package \texttt{ms} is flagged for review, almost certainly a false alarm.}
-\label{fig:safescan}
-\end{figure}

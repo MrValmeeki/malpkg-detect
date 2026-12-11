@@ -179,3 +179,15 @@ Wilcoxon tests over 31 families:
 - Uncertainty against frozen: +0.058, p = 0.11.
 
 These numbers are in the paper: Table `tab:handcrafted`, the RQ2 paragraph "Pretrained code model", and the method, discussion, threats, abstract and conclusion.
+
+### 4.w Faculty corrections before submission (2026-12-11)
+
+- **Figure 2:** `paper_v3/scripts/make_pipeline_figure.py` regenerates `fig_pipeline.pdf` with the v3 loop: batches of 10 up to 100 labels, both thresholds re-selected.
+- **Friedman p in Fig. 4b:**
+  - `eval/make_figures_v3.py` now prints p with three decimals (0.065).
+  - The removed style helper was replaced by a small local style (sizes, spines, panel letters).
+  - Only `fig_v3_main` was regenerated. `fig_v3_models` and `fig_v3_pool_ablation` are unchanged.
+- **Trailing space in a family name:** `eval/report_extension_v3.py` strips target names in `per_target.csv`, where the name was `"2025-02-tiksing "`.
+  - The report was re-run into a temporary folder. Every other report file is byte-identical to the recorded one, so only `per_target.csv` was replaced.
+  - The trailing space remains in the upstream run files (`results/extension_v3/*.csv`). They were not rewritten, so their manifest hashes stay valid.
+- **Precision definition:** it uses recall on all malicious evaluation records (`fpr01_recall`, not target recall) with the realised FPR, computed per scenario and then averaged. See `run_extension_v3.operating_metrics`.

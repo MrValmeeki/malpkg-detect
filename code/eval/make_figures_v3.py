@@ -1,7 +1,20 @@
 """Paper figures for extension v3 (writes paper_v3/figures/fig_v3_*.pdf/png)."""
 # Optional house-style hooks; the figures are drawn with matplotlib defaults when they are no-ops.
-apply_figure_style = lambda **k: None  # noqa: E731
-set_frame = panel_letter = goodness_arrow = lambda *a, **k: None  # noqa: E731
+def apply_figure_style(sizes=(9, 8, 7)):
+    """Small-figure style: title/label/tick sizes in points, no top/right spines."""
+    import matplotlib.pyplot as _plt
+    big, mid, small = sizes
+    _plt.rcParams.update({'font.size': mid, 'axes.titlesize': mid, 'axes.labelsize': mid, 'xtick.labelsize': small,
+                          'ytick.labelsize': small, 'legend.fontsize': small, 'axes.spines.top': False,
+                          'axes.spines.right': False, 'savefig.bbox': 'tight', 'savefig.pad_inches': 0.02,
+                          'pdf.fonttype': 42, 'lines.linewidth': 1.2, 'lines.markersize': 3})
+
+
+def panel_letter(ax, letter, dx=-0.1, dy=1.02):
+    ax.text(dx, dy, letter, transform=ax.transAxes, fontsize=9, fontweight='bold', va='bottom', ha='left')
+
+
+set_frame = goodness_arrow = lambda *a, **k: None  # noqa: E731
 panel_crops = lambda *a, **k: {}  # noqa: E731
 render_check = lambda *a, **k: dict.fromkeys(("overlaps", "outside", "cut", "small", "on_data"), ())  # noqa: E731
 
@@ -84,7 +97,7 @@ b.text(best + cd / 2, -1.6, f'Nemenyi CD = {cd:.2f}', ha='center', va='top', fon
 b.set_ylim(-2.3, len(order) - 0.5)
 b.set_xlim(1, 7)
 b.set_xlabel('Mean rank at 100 labels (1 = best)')
-b.set_title(f"Friedman p = {summ['friedman']['p']:.2f}, n = {summ['friedman']['n_targets']} families", loc='left')
+b.set_title(f"Friedman p = {summ['friedman']['p']:.3f}, n = {summ['friedman']['n_targets']} families", loc='left')
 panel_letter(b, 'b', dx=-0.62)
 check(fig, 'fig_v3_main', 7.2)
 plt.close(fig)
