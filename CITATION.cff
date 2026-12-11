@@ -9,6 +9,7 @@ authors:
   - family-names: Marimuthu
     given-names: Prakash
     affiliation: "Amrita Vishwa Vidyapeetham, Bengaluru, India"
+doi: "10.5281/zenodo.25076256"
 repository-code: "https://github.com/MrValmeeki/malpkg-detect"
 keywords:
   - software supply chain security

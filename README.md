@@ -1,5 +1,7 @@
 # MalPkg: catching malicious packages before you install them
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25076256.svg)](https://doi.org/10.5281/zenodo.25076256)
+
 **Label-efficient adaptation of malicious package detectors to emerging attack campaigns in PyPI and npm via active learning**
 
 Team: Atharv Babu (BL.EN.U4RAE24065) and Rajuri Pranav (BL.EN.U4RAE24046)
