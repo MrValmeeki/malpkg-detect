@@ -21,7 +21,7 @@ The weakest point of most package-detection evaluations is the benign side: smal
 \item \textbf{Benchmark (v1):} 343 archives from an independent 2023 random sample of PyPI~\cite{chainguard_benchmark}, 278 eligible.
 \item \textbf{Uniform (new):} a uniform random sample of 14,000 project names from the full PyPI simple index~\cite{pypi_simple_index} (958,264 projects at collection), excluding every name in the malicious corpus and the other control sets. Each sampled project was randomly assigned to one period and contributed at most one source distribution: a release uploaded before 2024 (\emph{historical}) or from July 2024 onward (\emph{recent}). Releases for which PyPI's JSON API lists any advisory were skipped, every download was checked against PyPI's SHA-256 digest, and collection stopped at 3,000 archives per period. Of these 6,000 archives, 2,515 historical and 1,913 recent ones are eligible.
 \end{itemize}
-Controls were grouped by project name, content fingerprint and 0.8-Jaccard similarity; one control whose code was near-identical to a malicious record was removed as suspect, and four controls whose group spanned both periods were dropped. In total 4,988 presumed-clean controls are used: 2,791 historical (training and validation) and 2,197 recent (pool and evaluation). Presence on PyPI and the absence of advisories do not prove that code is clean, so we call these controls \emph{presumed} negatives throughout.
+Controls were grouped by project name, content fingerprint and 0.8-Jaccard similarity; one control whose code was near-identical to a malicious record was removed as suspect, and four controls whose group spanned both periods were dropped. In total 4,988 presumed-clean controls are used: 2,791 historical (training and validation) and 2,197 recent (pool and evaluation). Being on PyPI with no advisory against it does not show that a package is clean, so throughout the paper these controls are called \emph{presumed} negatives.
 
 \begin{table}[t]
 \caption{Data sources and eligible records (all PyPI).}
@@ -48,6 +48,6 @@ Controls used after grouping (hist.\ / recent) & & 2,791 / 2,197 \\
 \begin{figure}[t]
 \centering
 \includegraphics[width=\figw]{figures/fig_years.pdf}
-\caption{Malicious PyPI archives by year of addition to the source dataset (all 2,530 blob identifiers verified).}
+\caption{Number of malicious PyPI archives per year in which they were added to the source dataset; the blob identifiers of all 2,530 archives were verified.}
 \label{fig:years}
 \end{figure}

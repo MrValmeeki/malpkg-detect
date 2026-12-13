@@ -2,18 +2,18 @@
 \section{Static Observation and Representation}
 \label{sec:observation}
 
-\textbf{Bounded reader.} Archives (ZIP, TAR, gzip/bzip2/xz TAR and wheel) are read in memory by an isolated worker process with operating-system limits of 512\,MiB address space, 10\,s CPU time, 32 open files and a 15\,s wall-clock timeout. The reader caps the archive at 5\,MB, members at 300\,kB, total selected text at 3\,MB, expanded size at 30\,MB, member count at 5,000 and compression ratio at 200. It never installs, imports, extracts to disk or executes package code. Omitted members and decoding replacements are recorded; an incomplete observation makes the detector abstain rather than return a benign verdict.
+\textbf{Bounded reader.} A separate worker process opens each archive in memory; ZIP, wheel and TAR files (plain or compressed with gzip, bzip2 or xz) are supported. The operating system limits this worker to 512\,MiB of address space, 10\,s of CPU, 32 open files and 15\,s of wall-clock time. Further caps apply to the archive (5\,MB), to any single member (300\,kB), to the selected text in total (3\,MB), to the expanded size (30\,MB), to the number of members (5,000) and to the compression ratio (200). Package code is never installed, imported, extracted to disk or run. Omitted members and decoding replacements are recorded; an incomplete observation makes the detector abstain rather than return a benign verdict.
 
-\textbf{Text view and features.} For PyPI, the model view is the concatenated Python source, including \texttt{setup.py}; for npm it is JavaScript/TypeScript source plus the root manifest's lifecycle scripts, read as inert strings. Paths, dates, labels and metadata are never features. Tokens matching \verb|[A-Za-z_][A-Za-z0-9_]+| are lower-cased; at most 100,000 characters and 10,000 tokens are observed. Each window of five consecutive tokens (a shingle~\cite{broder1997resemblance}) is hashed with SHA-256~\cite{nist2015fips1804}, and the first 16 bits select one of 65,536 binary columns~\cite{weinberger2009hashing}. Inverse document frequencies are fitted on each scenario's historical training data only, and rows are L2-normalised. Fig.~\ref{fig:pipeline} summarises the pipeline.
+\textbf{Text view and features.} A PyPI package is represented by all of its Python source joined together, \texttt{setup.py} included; an npm package by its JavaScript/TypeScript source plus the root manifest's lifecycle scripts, read as inert strings. Paths, dates, labels and metadata are never features. Tokens matching \verb|[A-Za-z_][A-Za-z0-9_]+| are lower-cased; at most 100,000 characters and 10,000 tokens are observed. We slide a five-token window over the token sequence; each window (a shingle~\cite{broder1997resemblance}) is hashed with SHA-256~\cite{nist2015fips1804}, and its first 16 bits pick one of 65,536 binary columns~\cite{weinberger2009hashing}. Inverse document frequencies come from the historical training data of the scenario alone, and every row is scaled to unit L2 norm. Fig.~\ref{fig:pipeline} gives an overview.
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig_pipeline.pdf}
-\caption{Static detection pipeline and active-learning loop. Packages are read as text in a resource-limited worker; the classifier score is compared with a validation-selected threshold to flag, not flag, or abstain.}
+\caption{Overview of the static detector and the active-learning loop. A resource-limited worker reads each package as text, and the classifier's score is checked against a threshold chosen on validation data, giving one of three outcomes: flag, no flag or abstain.}
 \label{fig:pipeline}
 \end{figure*}
 
-\textbf{Primary classifier.} Logistic regression trained by stochastic gradient descent (scikit-learn \texttt{SGDClassifier}~\cite{pedregosa2011scikit}; logistic loss, $\alpha=10^{-4}$, balanced class weights, at most 1,000 iterations, tolerance $10^{-4}$). It is refitted from scratch after every labelling round. Holding the classifier fixed attributes differences to the query strategy; Section~\ref{sec:models} tests whether conclusions hold for other classifiers.
+\textbf{Primary classifier.} The main model is a logistic regression fitted with stochastic gradient descent (\texttt{SGDClassifier} from scikit-learn~\cite{pedregosa2011scikit}, logistic loss, $\alpha=10^{-4}$, class weights balanced, up to 1,000 iterations, tolerance $10^{-4}$). It is refitted from scratch after every labelling round. Holding the classifier fixed attributes differences to the query strategy; Section~\ref{sec:models} tests whether conclusions hold for other classifiers.
 
 \textbf{Operating points.} A detector that screens every upload must run at a low false-alarm rate. At every round we select two thresholds on validation data,
 \begin{equation}
@@ -44,7 +44,7 @@ with ties resolved toward the larger threshold. The 10\% point reproduces the pi
 \end{itemize}
 Each pool contains 1,680--1,921 packages (median 1,859), of which 69--78\% are presumed clean, and each evaluation set contains 879--881 presumed-clean controls, sixteen times as many as v1. Budgets run from 0 to 100 added labels in batches of 10.
 
-\textbf{Oracle and accounting.} Selectors see only feature vectors and opaque hashed identifiers. A separate oracle reveals pool labels, rejects repeated or out-of-pool queries and charges every label, clean or malicious. After each batch the model is refitted on the training data plus all acquired labels and both thresholds are re-selected. References are the frozen model (0 added labels) and all-pool updating (every pool label).
+\textbf{Oracle and accounting.} A query strategy works only with feature vectors and opaque hashed identifiers. Labels are held by a separate oracle, which answers only for pool packages, refuses repeated or out-of-pool queries, and counts every label against the budget whether the package is clean or malicious. After each batch the model is refitted on the training data plus all acquired labels and both thresholds are re-selected. References are the frozen model (0 added labels) and all-pool updating (every pool label).
 
 \subsection{Query strategies}
 Each round selects $b=10$ pool packages.
