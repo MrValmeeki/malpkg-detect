@@ -6,6 +6,8 @@
 |---|---|
 | `MalPkg_Journal_IEEE.pdf` | Compiled manuscript, IEEE journal layout (`main.tex`, IEEEtran) |
 | `MalPkg_Journal_IEEEAccess.pdf` | Same manuscript in the IEEE Access layout (`main_access.tex`, ieeeaccess class) |
+| `MalPkg_Journal_IEEEAccess_review.docx` | Word copy of the IEEE Access version for review and comments (pandoc conversion, `scripts/build_docx.sh`); the LaTeX build is authoritative |
+| `figures/gagraphic.png` | Graphical abstract (660 x 295 px; caption in `figures/gagraphic_caption.txt`; `scripts/make_graphical_abstract.py`) |
 | `MalPkg_Journal_Elsevier.pdf` | Same manuscript in the Elsevier layout (`main_elsevier.tex`, elsarticle) for Computers & Security / JSS |
 | `sections/` | Text shared by both versions (abstracts, sections, highlights, declarations) |
 | `figures/` | Figures; `code/eval/make_figures_v3.py` regenerates the v3 figures from `results/` |

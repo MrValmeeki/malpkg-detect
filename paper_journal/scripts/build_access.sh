@@ -22,7 +22,7 @@ s = s.replace(old, '  \\definecolor{accessblue}{cmyk}{1,0.3,0,0.2}%\n', 1)
 open(p, 'w').write(s)
 PY
 (cd "$B" && "$TECTONIC" -X compile --keep-logs --keep-intermediates main_access.tex >/dev/null)
-cp "$B/main_access.pdf" "$B/main_access.bbl" "$OUT/"; cp "$B/main_access.log" "$P/main_access.log"
+cp "$B/main_access.pdf" "$B/main_access.bbl" "$OUT/"; cp "$B/main_access.log" "$B/main_access.aux" "$P/"
 cp "$B/main_access.pdf" "$P/main_access.pdf"
 rm -rf "$B"
 echo "built $P/main_access.pdf; upload folder $OUT"
