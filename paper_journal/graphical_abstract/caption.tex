@@ -1,0 +1,18 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.15in]{geometry}
+\usepackage{xcolor}
+\usepackage{fontspec}
+\setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\begin{document}
+\vspace*{0.6in}
+\begin{center}
+{\Large\bfseries Graphical Abstract Caption}\\[6pt]
+{\small\itshape\color[gray]{0.35}Does Active Learning Help Malicious-Package Detectors Adapt to New Attack Families? A Re-evaluation on PyPI}
+\end{center}
+\vspace{10pt}
+\setlength{\emergencystretch}{2em}
+{\linespread{1.15}\selectfont\noindent
+An earlier pilot, evaluated with only 54 clean packages per test set, found that diversity-based active learning raised recall on new PyPI attack campaigns from 0.70 to 0.99 with 50 analyst labels. This study re-evaluates that claim with a static pipeline that never runs package code (bounded in-memory reader, hashed five-token shingles, logistic regression, plus three further classifiers, hand-crafted and UniXcoder baselines and the GuardDog scanner) on a realistic benchmark: 2,530 malicious archives, 31 attack families first seen after June 2024, 4,988 presumed-clean packages (4,428 drawn uniformly from PyPI), group-aware temporal splits and 155 scenarios, with thresholds set at a 1\% false-positive rate. At this operating point a detector trained on history finds 51\% of new-family records; 100 labels raise this to 0.59--0.71, against 0.93 with the whole pool labelled, and no query strategy is reliably better than another (Friedman $p=0.065$; diversity sampling ranks sixth of seven). A pool-composition ablation shows that diversity sampling leads only when the adaptation pool is mostly malicious, which argues for evaluating such detectors against a realistic clean population at low false-positive rates.\par}
+\end{document}

@@ -1,6 +1,7 @@
 """Flatten main_access.tex into paper_docx.tex for pandoc: inline sections, number figures/tables as in the PDF,
 resolve \\ref from main_access.aux, use PNG figures. Run inside the docx build folder."""
-import re
+import re, sys
+NUMBER = '--number' in sys.argv  # write I./A. into heading text (for templates without heading numbering)
 aux=open('main_access.aux').read()
 lab={}
 for m in re.finditer(r'\\newlabel\{([^}]*)\}\{\{(?:\\mbox\s*\{)?([^}]*)\}',aux): lab[m.group(1)]=m.group(2)
@@ -17,7 +18,9 @@ def head(m):
     if star: return m.group(0)
     if kind=='section': sec[0]+=1; sec[1]=0
     else: sec[1]+=1
-    return m.group(0)  # the Word template numbers headings itself
+    if not NUMBER: return m.group(0)  # the IEEE Access Word template numbers headings itself
+    num=roman[sec[0]-1] if kind=='section' else chr(64+sec[1])
+    return f'\\{kind}{{{num}. {title}}}'
 body=re.sub(r'\\(section|subsection)(\*?)\{((?:[^{}]|\{[^{}]*\})*)\}',head,body)
 fig=[0]; tab=[0]
 def env(m):
@@ -28,6 +31,10 @@ def env(m):
 body=re.sub(r'\\begin\{(figure\*?|table\*?)\}.*?\\end\{\1\}',env,body,flags=re.S)
 body=re.sub(r'\\ref\{([^}]*)\}',lambda m: lab[m.group(1)],body)
 body=re.sub(r'(figures/[A-Za-z0-9_]+)\.pdf',r'\1.png',body)
+# pandoc drops the caption of table* floats (starred), and of floats where sizing commands sit between it and the tabular
+body=re.sub(r'\\setlength\{\\tabcolsep\}\{[^}]*\}','',body)
+body=re.sub(r'\\(footnotesize|small|scriptsize)\b','',body)
+body=body.replace('\\begin{table*}','\\begin{table}').replace('\\end{table*}','\\end{table}')
 body=re.sub(r'\\includegraphics\[width=(0\.92)?\\figw\]',r'\\includegraphics[width=0.5\\textwidth]',body)
 abstract=open('sections/abstract_access.tex').read()
 kw=re.search(r'\\begin\{keywords\}(.*?)\\end\{keywords\}',main,re.S).group(1).strip()
