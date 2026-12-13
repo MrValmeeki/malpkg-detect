@@ -29,6 +29,29 @@ All-pool & 0.998 & 0.840 & 0.036 \\
 \label{sec:rq2}
 With 879 presumed-clean packages in every evaluation set, the thresholds selected on validation data hold their nominal false-alarm rates: the frozen logistic model's empirical FPR is 0.8\% at the 1\% point and 11.0\% at the 10\% point (Table~\ref{tab:main}). At 1\% FPR the frozen model flags 51\% of all future malicious records and 51\% of target-family records on average; at 10\% FPR it flags 76\%. The families split sharply: twelve of the 31 are caught almost completely (frozen target recall $\ge 0.9$), while eleven are missed entirely at 1\% FPR.
 
+\begin{table*}[t]
+\caption{v3 main comparison: 31 target families $\times$ 5 seeds, logistic regression, 100 added labels (references at their only budget). Target recall at the validation thresholds, evaluation FPR at the 1\% threshold, threshold-free TPR at 1\% evaluation FPR for all malicious records, standardised partial AUC (FPR $\le$ 1\%), precision implied at 1\% prevalence (computed per scenario, then averaged; Section~\ref{sec:metrics}), average precision over all malicious records (AP) and normalised area under the learning curve (nAUC, target recall at 1\% FPR, 0--100 labels). Means over families; 95\% bootstrap interval over families for the primary metric.}
+\label{tab:main}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+Strategy & \multicolumn{2}{c}{Target recall @1\% FPR} & Target recall @10\% & FPR @1\% & TPR@1\% (all) & pAUC$_{0.01}$ & Prec.\ @1\% prev. & AP & nAUC \\
+\midrule
+Frozen (0 labels) & 0.514 & [0.36, 0.67] & 0.758 & 0.008 & 0.508 & 0.730 & 0.40 & 0.842 & -- \\
+Random & 0.589 & [0.45, 0.73] & 0.796 & 0.008 & 0.527 & 0.739 & 0.41 & 0.850 & 0.554 \\
+Uncertainty & 0.634 & [0.48, 0.78] & 0.803 & 0.014 & 0.519 & 0.736 & 0.32 & 0.850 & 0.564 \\
+Density-weighted unc. & 0.591 & [0.44, 0.74] & 0.814 & 0.007 & 0.521 & 0.741 & 0.48 & 0.848 & 0.537 \\
+Diversity & 0.617 & [0.46, 0.76] & 0.770 & 0.009 & 0.536 & 0.737 & 0.37 & 0.853 & 0.574 \\
+Hybrid & 0.673 & [0.52, 0.81] & 0.797 & 0.013 & 0.519 & 0.738 & 0.32 & 0.853 & 0.587 \\
+BADGE & 0.633 & [0.49, 0.77] & 0.819 & 0.010 & 0.529 & 0.743 & 0.38 & 0.853 & 0.565 \\
+k-means representatives & \textbf{0.708} & [0.58, 0.82] & \textbf{0.840} & 0.012 & 0.537 & 0.746 & 0.38 & 0.854 & \textbf{0.625} \\
+All-pool ($\approx$1,860 labels) & 0.930 & [0.85, 0.99] & 0.968 & 0.013 & 0.605 & 0.774 & 0.33 & 0.882 & -- \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
 Translated to a registry stream in which 1\% of uploads are malicious, the 1\% operating point yields a precision of about 0.40, so roughly three of every five alerts would be false; at the 10\% operating point precision falls to about 0.07. The v1 evaluation, with 54 negatives per set, could not resolve either figure.
 
 Fig.~\ref{fig:models} compares classifiers on the same features. A linear SVM is the strongest frozen model (target recall 0.61 at 1\% FPR, against 0.51 for logistic regression, 0.44 for LightGBM and 0.36 for naive Bayes). \GDsentence
@@ -41,8 +64,6 @@ Fig.~\ref{fig:models} compares classifiers on the same features. A linear SVM is
 \end{figure}
 
 \textbf{Hand-crafted features.} Table~\ref{tab:handcrafted} adds the hand-crafted-feature baselines. Among detectors without pretraining, the random forest is the strongest frozen one: it flags 67\% of target-family records at the 1\% threshold (realised FPR 0.7\%), against 51\% for logistic regression on shingles (13 families better, 5 worse; Wilcoxon $p=0.085$) and 61\% for the linear SVM ($p=0.46$); at a matched 1\% evaluation FPR it detects 71\% of target records against 52\% (logistic regression, $p=0.023$ uncorrected). At the 10\% threshold it flags 90\% frozen and 93\% after 100 random labels, more than GuardDog (88\%). With the whole pool labelled, however, it falls behind the shingle models at the 1\% threshold (0.90 against 0.93 and 0.97). Most of the forest's advantage comes from package size. Malicious packages in our data are small (median 1,708 characters of Python, against about 14,000 for the clean controls), and without the six size-related descriptors the forest drops to 0.52 frozen, no better than logistic regression on shingles, and is lower than the full forest in every setting (17 families worse, 5 better after 100 random labels, $p=0.028$; all-pool $p=0.002$). Size is a legitimate signal, since many payloads are small droppers, but it is partly an artefact of our size-limited eligibility rules and is easy for an attacker to change, so we do not read these results as evidence that hand-crafted features generalise better to new families.
-
-\textbf{Pretrained code model.} UniXcoder embeddings with a logistic head are the strongest frozen detector (Table~\ref{tab:handcrafted}): they flag 73\% of target-family records at the 1\% threshold (realised FPR 0.8\%), against 51\% for logistic regression on shingles (15 families better, 1 worse; $p=0.005$), 61\% for the linear SVM ($p=0.10$) and 67\% for the hand-crafted forest ($p=0.080$), and their frozen average precision is the highest (0.92, against 0.84 for both shingle models). Labels help them little: 100 random or diversity labels change target recall by at most 0.02, and 100 labels chosen by uncertainty sampling in embedding space raise it by 0.06 to 0.79 ($p=0.11$; 3 families better, none worse). With the whole pool labelled they reach 0.85, below logistic regression (0.93, $p=0.068$) and the linear SVM (0.97, $p=0.018$) on shingles. At the 10\% threshold they do not beat GuardDog (0.83 frozen, 0.88 after uncertainty sampling, against 0.88). A general-purpose encoder thus transfers better to unseen families without labels, while the sparse lexical models, with far more features, learn more once many labels are available.
 
 \begin{table}[t]
 \caption{Hand-crafted-feature and pretrained-code-model baselines against shingle models and GuardDog (31 families $\times$ 5 seeds). Target recall at the 1\% validation-FPR threshold: frozen, after 100 labels (random, diversity) and all-pool; realised evaluation FPR and threshold-free target TPR at 1\% evaluation FPR for the frozen model. Means over families.}
@@ -66,31 +87,10 @@ UniXcoder, log.\ reg. & \textbf{0.730} & \textbf{0.745} & \textbf{0.730} & 0.847
 \end{tabular}
 \end{table}
 
+\textbf{Pretrained code model.} UniXcoder embeddings with a logistic head are the strongest frozen detector (Table~\ref{tab:handcrafted}): they flag 73\% of target-family records at the 1\% threshold (realised FPR 0.8\%), against 51\% for logistic regression on shingles (15 families better, 1 worse; $p=0.005$), 61\% for the linear SVM ($p=0.10$) and 67\% for the hand-crafted forest ($p=0.080$), and their frozen average precision is the highest (0.92, against 0.84 for both shingle models). Labels help them little: 100 random or diversity labels change target recall by at most 0.02, and 100 labels chosen by uncertainty sampling in embedding space raise it by 0.06 to 0.79 ($p=0.11$; 3 families better, none worse). With the whole pool labelled they reach 0.85, below logistic regression (0.93, $p=0.068$) and the linear SVM (0.97, $p=0.018$) on shingles. At the 10\% threshold they do not beat GuardDog (0.83 frozen, 0.88 after uncertainty sampling, against 0.88). A general-purpose encoder thus transfers better to unseen families without labels, while the sparse lexical models, with far more features, learn more once many labels are available.
+
 \subsection{RQ3: Label-efficient adaptation to unseen families}
 \label{sec:rq3}
-
-\begin{table*}[t]
-\caption{v3 main comparison: 31 target families $\times$ 5 seeds, logistic regression, 100 added labels (references at their only budget). Target recall at the validation thresholds, evaluation FPR at the 1\% threshold, threshold-free TPR at 1\% evaluation FPR for all malicious records, standardised partial AUC (FPR $\le$ 1\%), precision implied at 1\% prevalence (computed per scenario, then averaged; Section~\ref{sec:metrics}), average precision over all malicious records (AP) and normalised area under the learning curve (nAUC, target recall at 1\% FPR, 0--100 labels). Means over families; 95\% bootstrap interval over families for the primary metric.}
-\label{tab:main}
-\centering
-\footnotesize
-\setlength{\tabcolsep}{3.5pt}
-\begin{tabular}{@{}lccccccccc@{}}
-\toprule
-Strategy & \multicolumn{2}{c}{Target recall @1\% FPR} & Target recall @10\% & FPR @1\% & TPR@1\% (all) & pAUC$_{0.01}$ & Prec.\ @1\% prev. & AP & nAUC \\
-\midrule
-Frozen (0 labels) & 0.514 & [0.36, 0.67] & 0.758 & 0.008 & 0.508 & 0.730 & 0.40 & 0.842 & -- \\
-Random & 0.589 & [0.45, 0.73] & 0.796 & 0.008 & 0.527 & 0.739 & 0.41 & 0.850 & 0.554 \\
-Uncertainty & 0.634 & [0.48, 0.78] & 0.803 & 0.014 & 0.519 & 0.736 & 0.32 & 0.850 & 0.564 \\
-Density-weighted unc. & 0.591 & [0.44, 0.74] & 0.814 & 0.007 & 0.521 & 0.741 & 0.48 & 0.848 & 0.537 \\
-Diversity & 0.617 & [0.46, 0.76] & 0.770 & 0.009 & 0.536 & 0.737 & 0.37 & 0.853 & 0.574 \\
-Hybrid & 0.673 & [0.52, 0.81] & 0.797 & 0.013 & 0.519 & 0.738 & 0.32 & 0.853 & 0.587 \\
-BADGE & 0.633 & [0.49, 0.77] & 0.819 & 0.010 & 0.529 & 0.743 & 0.38 & 0.853 & 0.565 \\
-k-means representatives & \textbf{0.708} & [0.58, 0.82] & \textbf{0.840} & 0.012 & 0.537 & 0.746 & 0.38 & 0.854 & \textbf{0.625} \\
-All-pool ($\approx$1,860 labels) & 0.930 & [0.85, 0.99] & 0.968 & 0.013 & 0.605 & 0.774 & 0.33 & 0.882 & -- \\
-\bottomrule
-\end{tabular}
-\end{table*}
 
 \begin{figure*}[t]
 \centering
