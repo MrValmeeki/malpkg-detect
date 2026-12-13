@@ -45,7 +45,7 @@ open('paper_docx.tex','w').write(open('guarddog_numbers.tex').read()+r'''
 \maketitle
 \noindent ATHARV BABU\textsuperscript{1}, RAJURI PRANAV\textsuperscript{1}, AND PRAKASH MARIMUTHU\textsuperscript{2}
 
-\noindent \textsuperscript{1}Amrita School of Engineering, Bengaluru, Amrita Vishwa Vidyapeetham, India (e-mail: its.atrv@gmail.com; pranavrajuri861@gmail.com)
+\noindent \textsuperscript{1}Amrita School of Engineering, Bengaluru, Amrita Vishwa Vidyapeetham, India (e-mail: bl.en.u4rae24065@bl.students.amrita.edu; bl.en.u4rae24046@bl.students.amrita.edu)
 
 \noindent \textsuperscript{2}Department of Mechanical Engineering, Amrita School of Engineering, Bengaluru, Amrita Vishwa Vidyapeetham, India (e-mail: k\_prakash@blr.amrita.edu)
 

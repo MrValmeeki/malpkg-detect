@@ -10,7 +10,7 @@ json.dump({
     'title': title,
     'authors': [['Atharv Babu', '1', ', '], ['Rajuri Pranav', '1', ', '], ['Prakash Marimuthu', '2', '']],
     'affiliations': [['1', 'Amrita School of Engineering, Amrita Vishwa Vidyapeetham, Bengaluru, Karnataka-560035, India '
-                            '(e-mail: its.atrv@gmail.com; pranavrajuri861@gmail.com)'],
+                            '(e-mail: bl.en.u4rae24065@bl.students.amrita.edu; bl.en.u4rae24046@bl.students.amrita.edu)'],
                      ['2', 'Department of Mechanical Engineering, Amrita School of Engineering, Amrita Vishwa Vidyapeetham, '
                             'Bengaluru, Karnataka-560035, India (e-mail: k_prakash@blr.amrita.edu)']],
     'corresponding': 'Corresponding author: Prakash Marimuthu (e-mail: k_prakash@blr.amrita.edu).',
