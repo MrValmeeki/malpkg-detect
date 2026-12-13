@@ -11,7 +11,7 @@ TECTONIC="${TECTONIC:-$HOME/.local/share/tectonic/tectonic}"
 rm -rf "$OUT"; mkdir -p "$OUT/sections" "$OUT/figures"
 cp "$P"/ieeeaccess_template/* "$OUT/"; rm -f "$OUT/README.txt"
 cp "$P/main_access.tex" "$P/refs.bib" "$P/guarddog_numbers.tex" "$OUT/"
-cp "$P"/sections/*.tex "$OUT/sections/"; cp "$P"/figures/* "$OUT/figures/"; rm -f "$OUT"/figures/gagraphic*
+cp "$P"/sections/*.tex "$OUT/sections/"; cp "$P"/figures/* "$OUT/figures/"; rm -f "$OUT"/figures/gagraphic* "$OUT"/figures/graphical_abstract_full*
 B="$(mktemp -d)"; cp -r "$OUT"/. "$B/"
 python3 - "$B/ieeeaccess.cls" <<'PY'
 import sys, re
