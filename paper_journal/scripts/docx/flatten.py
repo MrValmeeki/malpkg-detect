@@ -43,9 +43,11 @@ open('paper_docx.tex','w').write(open('guarddog_numbers.tex').read()+r'''
 \title{Does Active Learning Help Malicious-Package Detectors Adapt to New Attack Families? A Re-evaluation on PyPI}
 \begin{document}
 \maketitle
-\noindent ATHARV BABU\textsuperscript{1}, RAJURI PRANAV\textsuperscript{1}, AND PRAKASH MARIMUTHU\textsuperscript{1}
+\noindent ATHARV BABU\textsuperscript{1}, RAJURI PRANAV\textsuperscript{1}, AND PRAKASH MARIMUTHU\textsuperscript{2}
 
-\noindent \textsuperscript{1}Department of Mechanical Engineering, Amrita School of Engineering, Bengaluru, Amrita Vishwa Vidyapeetham, India (e-mail: its.atrv@gmail.com; pranavrajuri861@gmail.com; k\_prakash@blr.amrita.edu)
+\noindent \textsuperscript{1}Amrita School of Engineering, Bengaluru, Amrita Vishwa Vidyapeetham, India (e-mail: its.atrv@gmail.com; pranavrajuri861@gmail.com)
+
+\noindent \textsuperscript{2}Department of Mechanical Engineering, Amrita School of Engineering, Bengaluru, Amrita Vishwa Vidyapeetham, India (e-mail: k\_prakash@blr.amrita.edu)
 
 \noindent Corresponding author: Prakash Marimuthu (e-mail: k\_prakash@blr.amrita.edu).
 

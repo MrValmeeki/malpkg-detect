@@ -8,10 +8,11 @@ kw = re.search(r'\\begin\{keywords\}(.*?)\\end\{keywords\}', m, re.S).group(1).s
 title = re.search(r'\\title\{(.*?)\}\n', m).group(1)
 json.dump({
     'title': title,
-    'authors': [['Atharv Babu', '1', ', '], ['Rajuri Pranav', '1', ', '], ['Prakash Marimuthu', '1', '']],
-    'affiliations': [['1', 'Department of Mechanical Engineering, Amrita School of Engineering, Amrita Vishwa Vidyapeetham, '
-                            'Bengaluru, Karnataka-560035, India (e-mail: its.atrv@gmail.com; pranavrajuri861@gmail.com; '
-                            'k_prakash@blr.amrita.edu)']],
+    'authors': [['Atharv Babu', '1', ', '], ['Rajuri Pranav', '1', ', '], ['Prakash Marimuthu', '2', '']],
+    'affiliations': [['1', 'Amrita School of Engineering, Amrita Vishwa Vidyapeetham, Bengaluru, Karnataka-560035, India '
+                            '(e-mail: its.atrv@gmail.com; pranavrajuri861@gmail.com)'],
+                     ['2', 'Department of Mechanical Engineering, Amrita School of Engineering, Amrita Vishwa Vidyapeetham, '
+                            'Bengaluru, Karnataka-560035, India (e-mail: k_prakash@blr.amrita.edu)']],
     'corresponding': 'Corresponding author: Prakash Marimuthu (e-mail: k_prakash@blr.amrita.edu).',
     'funding': 'This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.',
     'abstract': ab, 'keywords': kw,
